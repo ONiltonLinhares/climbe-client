@@ -27,6 +27,7 @@
 import LoginForm from '@/components/auth/LoginForm.vue'
 import AnimatedText from '@/components/auth/AnimatedText.vue'
 import RegisterForm from '@/components/auth/RegisterForm.vue'
+
 import { ref } from 'vue'
 const activeForm = ref('login')
 

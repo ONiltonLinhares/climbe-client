@@ -51,6 +51,9 @@
         ></span>
         {{ isLoading ? 'ACESSANDO...' : 'ACESSAR' }}
       </button>
+      <div class="text-center mt-4">
+        <GoogleLoginButton @loginSuccess="handleSuccessfulGoogleLogin" />
+      </div>
 
       <div class="text-center mt-4 register-link">
         <p>É sócio e ainda não tem acesso?</p>
@@ -64,7 +67,7 @@
 
 <script setup>
 import { ref, reactive } from 'vue'
-
+import GoogleLoginButton from './GoogleLoginButton.vue'
 const emit = defineEmits(['showRegister'])
 
 const formData = reactive({
