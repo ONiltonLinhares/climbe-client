@@ -2,7 +2,7 @@
   <div class="login-form-container">
     <form @submit.prevent="handleSubmit" class="login-form" novalidate>
       <img src="/public/img/climbe-logo.png" alt="Climb Logo" class="brand-logo mb-4" />
-      <h2 class="form-title mb-4">Portal do Sócio.</h2>
+      <h2 class="form-title mb-4">Portal do Sócio</h2>
 
       <div class="form-group mb-3">
         <input

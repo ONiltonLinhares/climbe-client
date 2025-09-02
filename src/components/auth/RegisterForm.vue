@@ -2,7 +2,7 @@
   <div class="register-form-container">
     <form @submit.prevent class="login-form" novalidate>
       <img src="/public/img/climbe-logo.png" alt="Climb Logo" class="brand-logo mb-4" />
-      <h2 class="form-title mb-4">Criar Acesso.</h2>
+      <h2 class="form-title mb-4">Criar Acesso</h2>
 
       <div class="form-group mb-3">
         <input type="text" class="form-control" id="floatingName" placeholder=" " required />

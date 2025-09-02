@@ -89,7 +89,7 @@ onMounted(() => {
 
 /* Cursor de digitação */
 .cursor {
-  color: #7AC1BD;
+  color: #7ac1bd;
   opacity: 1;
   /* Animação de piscar */
   animation: blink 0.7s infinite;

@@ -24,9 +24,9 @@
 </template>
 
 <script setup>
-import LoginForm from '@/components/LoginForm.vue'
-import AnimatedText from '@/components/AnimatedText.vue'
-import RegisterForm from '@/components/RegisterForm.vue'
+import LoginForm from '@/components/auth/LoginForm.vue'
+import AnimatedText from '@/components/auth/AnimatedText.vue'
+import RegisterForm from '@/components/auth/RegisterForm.vue'
 import { ref } from 'vue'
 const activeForm = ref('login')
 
@@ -138,11 +138,12 @@ function changeToLogin() {
   /* Altura do feixe de luz */
 
   /* O gradiente que cria o feixe de luz azul claro */
-  background: linear-gradient(to bottom,
-      transparent,
-      rgb(122, 193, 189),
-      /* Azul bem claro e brilhante (light blue) */
-      transparent);
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgb(122, 193, 189),
+    /* Azul bem claro e brilhante (light blue) */ transparent
+  );
 
   /* A animação que fará o feixe descer */
   animation: scan-line 3s infinite linear;
