@@ -1,7 +1,7 @@
 <template>
   <div class="login-page-wrapper">
     <video autoplay muted loop playsinline class="background-video">
-      <source src="/public/video/climbeVideo.mp4" type="video/mp4">
+      <source src="/public/video/climbeVideo.mp4" type="video/mp4" />
       Seu navegador não suporta vídeos HTML5.
     </video>
     <div class="overlay"></div>
@@ -9,8 +9,8 @@
     <Transition name="fade" appear>
       <div class="content-container">
         <div class="form-column">
-          <LoginForm v-if="activeForm === 'login'" @showRegister="activeForm = 'register'" />
-          <RegisterForm v-else @showRegister="activeForm = 'login'" />
+          <LoginForm v-if="activeForm === 'login'" @showRegister="changeToRegister" />
+          <RegisterForm v-else @showRegister="changeToLogin" />
         </div>
 
         <div class="divider"></div>
@@ -24,11 +24,18 @@
 </template>
 
 <script setup>
-import LoginForm from '@/components/LoginForm.vue';
-import AnimatedText from '@/components/AnimatedText.vue';
-import RegisterForm from '@/components/RegisterForm.vue';
-import { ref } from 'vue';
-const activeForm = ref("login");
+import LoginForm from '@/components/LoginForm.vue'
+import AnimatedText from '@/components/AnimatedText.vue'
+import RegisterForm from '@/components/RegisterForm.vue'
+import { ref } from 'vue'
+const activeForm = ref('login')
+
+function changeToRegister() {
+  activeForm.value = 'register'
+}
+function changeToLogin() {
+  activeForm.value = 'login'
+}
 </script>
 
 <style scoped>
@@ -97,22 +104,63 @@ const activeForm = ref("login");
 
 /* ===================================== */
 /* ESTILO DA DIVISÓRIA ATUALIZADO AQUI */
+/* ===================================== */
+/* ESTILO DA DIVISÓRIA FUTURISTA */
 .divider {
   width: 2px;
   align-self: stretch;
   margin: 0 30px;
   border-radius: 2px;
+  background: rgba(0, 212, 255, 0.2);
+  /* Linha de base mais sutil, quase transparente */
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+  /* Um brilho suave e constante */
+
+  /* Essencial para posicionar o feixe de luz (::after) dentro da divisória */
+  position: relative;
+
+  /* Esconde o feixe de luz quando ele sai dos limites da linha */
+  overflow: hidden;
+}
+
+/* O "Feixe de Luz" que vai ser animado */
+.divider::after {
+  content: '';
+  /* Pseudo-elementos precisam disso para existir */
+  position: absolute;
+  top: -10%;
+  /* Começa um pouco acima do topo */
+  left: -50%;
+  /* Centraliza o feixe na linha */
+  width: 200%;
+  /* Mais largo que a linha para um brilho suave dos lados */
+  height: 20px;
+  /* Altura do feixe de luz */
+
+  /* O gradiente que cria o feixe de luz azul claro */
   background: linear-gradient(to bottom,
       transparent,
-      #00d4ff,
+      rgb(122, 193, 189),
+      /* Azul bem claro e brilhante (light blue) */
       transparent);
-  box-shadow:
-    0 0 5px #00d4ff,
-    0 0 10px #00d4ff,
-    0 0 15px rgba(0, 212, 255, 0.5);
 
-  /* LINHA DE ANIMAÇÃO ADICIONADA */
-  animation: pulse-glow 4s infinite ease-in-out;
+  /* A animação que fará o feixe descer */
+  animation: scan-line 3s infinite linear;
+}
+
+/* ===================================== */
+
+/* KEYFRAMES DA ANIMAÇÃO "SCAN-LINE" */
+@keyframes scan-line {
+  0% {
+    top: -10%;
+    /* Começa acima */
+  }
+
+  100% {
+    top: 110%;
+    /* Termina totalmente abaixo, garantindo um ciclo suave */
+  }
 }
 
 /* ===================================== */

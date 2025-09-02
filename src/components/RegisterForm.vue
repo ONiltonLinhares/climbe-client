@@ -1,12 +1,12 @@
 <template>
   <div class="register-form-container">
     <form @submit.prevent class="login-form" novalidate>
-      <img src="/public/img/climbe-logo.png" alt="Climb Logo" class="brand-logo mb-4">
+      <img src="/public/img/climbe-logo.png" alt="Climb Logo" class="brand-logo mb-4" />
       <h2 class="form-title mb-4">Criar Acesso.</h2>
 
       <div class="form-group mb-3">
         <input type="text" class="form-control" id="floatingName" placeholder=" " required />
-        <label for="floatingName">Digite seu nome completo</label>
+        <label for="floatingName"> Nome completo</label>
       </div>
 
       <div class="form-group mb-3">
@@ -15,15 +15,23 @@
       </div>
 
       <div class="form-group mb-4">
-        <input type="password" class="form-control" id="floatingPassword" placeholder=" " required />
-        <label for="floatingPassword">Crie uma senha</label>
+        <input
+          type="password"
+          class="form-control"
+          id="floatingPassword"
+          placeholder=" "
+          required
+        />
+        <label for="floatingPassword">Digite uma senha</label>
       </div>
 
-      <button type="submit" class="w-100 btn btn-acessar">CRIAR CONTA</button>
+      <button type="submit" class="w-100 btn btn-acessar">SOLICITAR ACESSO</button>
 
       <div class="text-center mt-4 register-link">
         <p>Já possui uma conta?</p>
-        <a href="#" @click.prevent="$emit('showLogin')" class="text-decoration-none">Clique aqui</a>
+        <a href="#" @click.prevent="emit('showRegister')" class="text-decoration-none"
+          >Clique aqui</a
+        >
       </div>
     </form>
   </div>
@@ -31,7 +39,7 @@
 
 <script setup>
 // Define o evento que este componente pode emitir
-defineEmits(['showLogin']);
+const emit = defineEmits(['showRegister'])
 </script>
 
 <style scoped>
@@ -94,8 +102,8 @@ defineEmits(['showLogin']);
   transition: all 0.3s ease;
 }
 
-.form-control:focus+label,
-.form-control:not(:placeholder-shown)+label {
+.form-control:focus + label,
+.form-control:not(:placeholder-shown) + label {
   top: 10px;
   font-size: 0.75rem;
   color: rgba(255, 255, 255, 0.8);
@@ -110,7 +118,10 @@ defineEmits(['showLogin']);
   font-size: 1.2rem;
   font-weight: 600;
   border-radius: 8px;
-  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.2s ease;
 }
 
 .btn-acessar:hover {

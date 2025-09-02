@@ -1,12 +1,19 @@
 <template>
   <div class="login-form-container">
     <form @submit.prevent="handleSubmit" class="login-form" novalidate>
-      <img src="/public/img/climbe-logo.png" alt="Climb Logo" class="brand-logo mb-4">
+      <img src="/public/img/climbe-logo.png" alt="Climb Logo" class="brand-logo mb-4" />
       <h2 class="form-title mb-4">Portal do Sócio.</h2>
 
       <div class="form-group mb-3">
-        <input type="email" class="form-control" :class="{ 'is-invalid': emailError }" id="floatingEmail"
-          placeholder=" " v-model="formData.email" required />
+        <input
+          type="email"
+          class="form-control"
+          :class="{ 'is-invalid': emailError }"
+          id="floatingEmail"
+          placeholder=" "
+          v-model="formData.email"
+          required
+        />
         <label for="floatingEmail">Digite seu email</label>
         <div v-if="emailError" class="invalid-feedback">
           {{ emailError }}
@@ -14,8 +21,15 @@
       </div>
 
       <div class="form-group mb-4">
-        <input type="password" class="form-control" :class="{ 'is-invalid': passwordError }" id="floatingPassword"
-          placeholder=" " v-model="formData.password" required />
+        <input
+          type="password"
+          class="form-control"
+          :class="{ 'is-invalid': passwordError }"
+          id="floatingPassword"
+          placeholder=" "
+          v-model="formData.password"
+          required
+        />
         <label for="floatingPassword">Digite sua senha</label>
         <div v-if="passwordError" class="invalid-feedback">
           {{ passwordError }}
@@ -29,81 +43,83 @@
       </Transition>
 
       <button type="submit" class="w-100 btn btn-acessar" :disabled="isLoading">
-        <span v-if="isLoading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+        <span
+          v-if="isLoading"
+          class="spinner-border spinner-border-sm"
+          role="status"
+          aria-hidden="true"
+        ></span>
         {{ isLoading ? 'ACESSANDO...' : 'ACESSAR' }}
       </button>
 
       <div class="text-center mt-4 register-link">
         <p>É sócio e ainda não tem acesso?</p>
-        <a href="#" @click.prevent="changeToRegisterForm" class="text-decoration-none">Clique aqui</a>
+        <a href="#" @click.prevent="emit('showRegister')" class="text-decoration-none"
+          >Clique aqui</a
+        >
       </div>
     </form>
   </div>
 </template>
 
 <script setup>
-import { ref, reactive } from 'vue';
+import { ref, reactive } from 'vue'
+
+const emit = defineEmits(['showRegister'])
 
 const formData = reactive({
   email: '',
-  password: ''
-});
+  password: '',
+})
 
-const isLoading = ref(false);
-const emailError = ref('');
-const passwordError = ref('');
-const generalError = ref('');
+const isLoading = ref(false)
+const emailError = ref('')
+const passwordError = ref('')
+const generalError = ref('')
 
 const validateForm = () => {
-  emailError.value = '';
-  passwordError.value = '';
-  generalError.value = '';
-  let isValid = true;
+  emailError.value = ''
+  passwordError.value = ''
+  generalError.value = ''
+  let isValid = true
 
   if (!formData.email) {
-    emailError.value = 'O campo de email é obrigatório.';
-    isValid = false;
+    emailError.value = 'O campo de email é obrigatório.'
+    isValid = false
   } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-    emailError.value = 'Por favor, insira um endereço de email válido.';
-    isValid = false;
+    emailError.value = 'Por favor, insira um endereço de email válido.'
+    isValid = false
   }
 
   if (!formData.password) {
-    passwordError.value = 'O campo de senha é obrigatório.';
-    isValid = false;
+    passwordError.value = 'O campo de senha é obrigatório.'
+    isValid = false
   } else if (formData.password.length < 8) {
-    passwordError.value = 'A senha deve ter pelo menos 8 caracteres.';
-    isValid = false;
+    passwordError.value = 'A senha deve ter pelo menos 8 caracteres.'
+    isValid = false
   }
 
-  return isValid;
-};
+  return isValid
+}
 
 const handleSubmit = () => {
   if (!validateForm()) {
-    return;
+    return
   }
 
-  isLoading.value = true;
-  generalError.value = '';
+  isLoading.value = true
+  generalError.value = ''
 
   setTimeout(() => {
-    if (formData.email === "admin@exemplo.com" && formData.password === "senha1234") {
-      console.log('Login bem-sucedido:', formData);
+    if (formData.email === 'admin@exemplo.com' && formData.password === 'senha1234') {
+      console.log('Login bem-sucedido:', formData)
       // Aqui você redirecionaria o usuário ou emitiria um evento de sucesso
     } else {
-      generalError.value = 'Credenciais inválidas. Por favor, tente novamente.';
+      generalError.value = 'Credenciais inválidas. Por favor, tente novamente.'
     }
-    isLoading.value = false;
-  }, 2000);
-};
-
-const emit = defineEmits(["showRegister"])
-function changeToRegisterForm() {
-  emit("showRegister")
+    isLoading.value = false
+  }, 2000)
 }
-
-
 </script>
 
 <style scoped>
@@ -165,8 +181,8 @@ function changeToRegisterForm() {
   transition: all 0.3s ease;
 }
 
-.form-control:focus+label,
-.form-control:not(:placeholder-shown)+label {
+.form-control:focus + label,
+.form-control:not(:placeholder-shown) + label {
   top: 10px;
   font-size: 0.75rem;
   color: rgba(255, 255, 255, 0.8);
@@ -181,7 +197,10 @@ function changeToRegisterForm() {
   font-size: 1.2rem;
   font-weight: 600;
   border-radius: 8px;
-  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.2s ease;
 }
 
 .btn-acessar:hover {
