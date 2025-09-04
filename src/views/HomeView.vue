@@ -119,10 +119,7 @@ function changeToLogin() {
   width: 200%;
   height: 20px;
 
-  background: linear-gradient(to bottom,
-      transparent,
-      rgb(122, 193, 189),
-      transparent);
+  background: linear-gradient(to bottom, transparent, rgb(122, 193, 189), transparent);
 
   animation: scan-line 3s infinite linear;
 }

@@ -15,7 +15,13 @@
       </div>
 
       <div class="form-group mb-4">
-        <input type="password" class="form-control" id="floatingPassword" placeholder=" " required />
+        <input
+          type="password"
+          class="form-control"
+          id="floatingPassword"
+          placeholder=" "
+          required
+        />
         <label for="floatingPassword">Digite uma senha</label>
       </div>
 
@@ -23,7 +29,9 @@
 
       <div class="text-center mt-4 register-link">
         <p>Já possui uma conta?</p>
-        <a href="#" @click.prevent="emit('showRegister')" class="text-decoration-none">Clique aqui</a>
+        <a href="#" @click.prevent="emit('showRegister')" class="text-decoration-none"
+          >Clique aqui</a
+        >
       </div>
     </form>
   </div>
@@ -92,8 +100,8 @@ const emit = defineEmits(['showRegister'])
   transition: all 0.3s ease;
 }
 
-.form-control:focus+label,
-.form-control:not(:placeholder-shown)+label {
+.form-control:focus + label,
+.form-control:not(:placeholder-shown) + label {
   top: 10px;
   font-size: 0.75rem;
   color: rgba(255, 255, 255, 0.8);

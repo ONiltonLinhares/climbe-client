@@ -10,13 +10,11 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 
-
 const phrases = [
   'A melhor empresa\nprecisa dos\nmelhores orientadores.',
   'Inovação e estratégia\npara o seu negócio\ncrescer.',
   'Junte-se aos líderes\ne transforme\no seu futuro.',
 ]
-
 
 const typingSpeed = 100
 const deletingSpeed = 50
