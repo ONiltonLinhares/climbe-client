@@ -5,15 +5,8 @@
       <h2 class="form-title mb-4">Portal do Sócio</h2>
 
       <div class="form-group mb-3">
-        <input
-          type="email"
-          class="form-control"
-          :class="{ 'is-invalid': emailError }"
-          id="floatingEmail"
-          placeholder=" "
-          v-model="formData.email"
-          required
-        />
+        <input type="email" class="form-control" :class="{ 'is-invalid': emailError }" id="floatingEmail"
+          placeholder=" " v-model="formData.email" required />
         <label for="floatingEmail">Digite seu email</label>
         <div v-if="emailError" class="invalid-feedback">
           {{ emailError }}
@@ -21,15 +14,8 @@
       </div>
 
       <div class="form-group mb-4">
-        <input
-          type="password"
-          class="form-control"
-          :class="{ 'is-invalid': passwordError }"
-          id="floatingPassword"
-          placeholder=" "
-          v-model="formData.password"
-          required
-        />
+        <input type="password" class="form-control" :class="{ 'is-invalid': passwordError }" id="floatingPassword"
+          placeholder=" " v-model="formData.password" required />
         <label for="floatingPassword">Digite sua senha</label>
         <div v-if="passwordError" class="invalid-feedback">
           {{ passwordError }}
@@ -43,12 +29,7 @@
       </Transition>
 
       <button type="submit" class="w-100 btn btn-acessar" :disabled="isLoading">
-        <span
-          v-if="isLoading"
-          class="spinner-border spinner-border-sm"
-          role="status"
-          aria-hidden="true"
-        ></span>
+        <span v-if="isLoading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
         {{ isLoading ? 'ACESSANDO...' : 'ACESSAR' }}
       </button>
       <div class="text-center mt-4">
@@ -57,9 +38,7 @@
 
       <div class="text-center mt-4 register-link">
         <p>É sócio e ainda não tem acesso?</p>
-        <a href="#" @click.prevent="emit('showRegister')" class="text-decoration-none"
-          >Clique aqui</a
-        >
+        <a href="#" @click.prevent="emit('showRegister')" class="text-decoration-none">Clique aqui</a>
       </div>
     </form>
   </div>
@@ -86,6 +65,8 @@ const validateForm = () => {
   generalError.value = ''
   let isValid = true
 
+
+  // VALIDAÇÃO INPUT EMAIL
   if (!formData.email) {
     emailError.value = 'O campo de email é obrigatório.'
     isValid = false
@@ -93,34 +74,30 @@ const validateForm = () => {
     emailError.value = 'Por favor, insira um endereço de email válido.'
     isValid = false
   }
-
+  // VALIDAÇÃO INPUT SENHA
   if (!formData.password) {
     passwordError.value = 'O campo de senha é obrigatório.'
     isValid = false
-  } else if (formData.password.length < 8) {
-    passwordError.value = 'A senha deve ter pelo menos 8 caracteres.'
+  } else if (formData.password.length < 4) {
+    passwordError.value = 'A senha deve ter pelo menos 4 caracteres.'
     isValid = false
   }
 
   return isValid
 }
 
+// FUNÇÃO PARA ENVIAR O FORM PARA O BACKEND
 const handleSubmit = () => {
   if (!validateForm()) {
     return
   }
-
-  isLoading.value = true
+  if (formData.email === 'admin@admin.com' && formData.password === '0424') {
+    console.log('Login bem-sucedido:', formData)
+  } else {
+    generalError.value = 'Credenciais inválidas. Por favor, tente novamente.'
+  }
+  isLoading.value = false
   generalError.value = ''
-
-  setTimeout(() => {
-    if (formData.email === 'admin@exemplo.com' && formData.password === 'senha1234') {
-      console.log('Login bem-sucedido:', formData)
-    } else {
-      generalError.value = 'Credenciais inválidas. Por favor, tente novamente.'
-    }
-    isLoading.value = false
-  }, 2000)
 }
 </script>
 
@@ -183,17 +160,20 @@ const handleSubmit = () => {
   transition: all 0.3s ease;
 }
 
-.form-control:focus + label,
-.form-control:not(:placeholder-shown) + label {
+.form-control:focus+label {
   top: 10px;
   font-size: 0.75rem;
   color: rgba(255, 255, 255, 0.8);
   transform: translateY(0);
 }
 
+.form-control:not(:placeholder-shown)+label {
+  opacity: 0;
+}
+
 .btn-acessar {
-  background-color: #007bff;
-  border-color: #007bff;
+  background-color: #7ac1bd;
+  border-color: #7ac1bd;
   color: #fff;
   padding: 0.75rem 1.5rem;
   font-size: 1.2rem;
@@ -206,14 +186,14 @@ const handleSubmit = () => {
 }
 
 .btn-acessar:hover {
-  background-color: #0056b3;
-  border-color: #0056b3;
+  background-color: #7ac1bd;
+  border-color: #7ac1bd;
   transform: translateY(-2px);
 }
 
 .btn-acessar:disabled {
-  background-color: #cccccc;
-  border-color: #cccccc;
+  background-color: #7ac1bd;
+  border-color: #7ac1bd;
   cursor: not-allowed;
   transform: none;
 }
