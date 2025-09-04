@@ -116,7 +116,6 @@ const handleSubmit = () => {
   setTimeout(() => {
     if (formData.email === 'admin@exemplo.com' && formData.password === 'senha1234') {
       console.log('Login bem-sucedido:', formData)
-      // Aqui você redirecionaria o usuário ou emitiria um evento de sucesso
     } else {
       generalError.value = 'Credenciais inválidas. Por favor, tente novamente.'
     }

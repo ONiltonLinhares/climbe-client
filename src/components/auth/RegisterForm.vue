@@ -38,12 +38,10 @@
 </template>
 
 <script setup>
-// Define o evento que este componente pode emitir
 const emit = defineEmits(['showRegister'])
 </script>
 
 <style scoped>
-/* Você pode copiar os mesmos estilos do seu LoginForm.vue aqui */
 .login-form-container {
   padding: 20px;
 }

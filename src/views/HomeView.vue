@@ -40,7 +40,6 @@ function changeToLogin() {
 </script>
 
 <style scoped>
-/* Transição inicial do container */
 .fade-enter-active,
 .fade-leave-active {
   transition: opacity 0.8s ease;
@@ -51,7 +50,6 @@ function changeToLogin() {
   opacity: 0;
 }
 
-/* Estrutura principal da página */
 .login-page-wrapper {
   position: fixed;
   top: 0;
@@ -64,7 +62,6 @@ function changeToLogin() {
   overflow: hidden;
 }
 
-/* Vídeo de fundo */
 .background-video {
   position: absolute;
   top: 50%;
@@ -89,7 +86,6 @@ function changeToLogin() {
   z-index: -1;
 }
 
-/* Container do conteúdo (card de vidro) */
 .content-container {
   display: flex;
   max-width: 1200px;
@@ -103,71 +99,41 @@ function changeToLogin() {
   align-items: center;
 }
 
-/* ===================================== */
-/* ESTILO DA DIVISÓRIA ATUALIZADO AQUI */
-/* ===================================== */
-/* ESTILO DA DIVISÓRIA FUTURISTA */
+/* ESTILO DA DIVISÓRIA  */
 .divider {
   width: 2px;
   align-self: stretch;
   margin: 0 30px;
   border-radius: 2px;
   background: rgba(0, 212, 255, 0.2);
-  /* Linha de base mais sutil, quase transparente */
   box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
-  /* Um brilho suave e constante */
-
-  /* Essencial para posicionar o feixe de luz (::after) dentro da divisória */
   position: relative;
-
-  /* Esconde o feixe de luz quando ele sai dos limites da linha */
   overflow: hidden;
 }
 
-/* O "Feixe de Luz" que vai ser animado */
 .divider::after {
   content: '';
-  /* Pseudo-elementos precisam disso para existir */
   position: absolute;
   top: -10%;
-  /* Começa um pouco acima do topo */
   left: -50%;
-  /* Centraliza o feixe na linha */
   width: 200%;
-  /* Mais largo que a linha para um brilho suave dos lados */
   height: 20px;
-  /* Altura do feixe de luz */
 
-  /* O gradiente que cria o feixe de luz azul claro */
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    rgb(122, 193, 189),
-    /* Azul bem claro e brilhante (light blue) */ transparent
-  );
+  background: linear-gradient(to bottom, transparent, rgb(122, 193, 189), transparent);
 
-  /* A animação que fará o feixe descer */
   animation: scan-line 3s infinite linear;
 }
 
-/* ===================================== */
-
-/* KEYFRAMES DA ANIMAÇÃO "SCAN-LINE" */
 @keyframes scan-line {
   0% {
     top: -10%;
-    /* Começa acima */
   }
 
   100% {
     top: 110%;
-    /* Termina totalmente abaixo, garantindo um ciclo suave */
   }
 }
 
-/* ===================================== */
-
-/* Colunas */
 .form-column {
   flex: 1;
   min-width: 300px;
@@ -180,7 +146,6 @@ function changeToLogin() {
   justify-content: center;
 }
 
-/* KEYFRAMES DA ANIMAÇÃO ADICIONADOS AQUI */
 @keyframes pulse-glow {
   0% {
     box-shadow:
@@ -204,7 +169,6 @@ function changeToLogin() {
   }
 }
 
-/* Media Queries para Responsividade */
 @media (max-width: 992px) {
   .content-container {
     flex-direction: column;
