@@ -179,23 +179,36 @@ const handleSubmit = () => {
   font-size: 1.2rem;
   font-weight: 600;
   border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
   transition:
     background-color 0.3s ease,
     border-color 0.3s ease,
-    transform 0.2s ease;
+    transform 0.2s ease,
+    box-shadow 0.3s ease;
 }
 
 .btn-acessar:hover {
-  background-color: #7ac1bd;
-  border-color: #7ac1bd;
+  background-color: #6ab3ad;
+  border-color: #6ab3ad;
   transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.btn-acessar:active {
+  background-color: #61a39e !important;
+  border-color: #61a39e !important;
+  color: #ffffff !important;
+  transform: translateY(1px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
 .btn-acessar:disabled {
-  background-color: #7ac1bd;
-  border-color: #7ac1bd;
+  background-color: #cccccc;
+  border-color: #cccccc;
+  opacity: 0.65;
   cursor: not-allowed;
   transform: none;
+  box-shadow: none;
 }
 
 .register-link p,
