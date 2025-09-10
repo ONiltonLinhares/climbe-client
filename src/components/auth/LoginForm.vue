@@ -47,6 +47,10 @@
 <script setup>
 import { ref, reactive } from 'vue'
 import GoogleLoginButton from './GoogleLoginButton.vue'
+import { useAuthStore } from '@/stores/auth'
+
+const authStore = useAuthStore()
+
 const emit = defineEmits(['showRegister'])
 
 const formData = reactive({
@@ -91,13 +95,20 @@ const handleSubmit = () => {
   if (!validateForm()) {
     return
   }
+
+  isLoading.value = false
+
+  generalError.value = ''
+
   if (formData.email === 'admin@admin.com' && formData.password === '0424') {
     console.log('Login bem-sucedido:', formData)
+    authStore.login({ email: formData.email })
+
   } else {
     generalError.value = 'Credenciais inválidas. Por favor, tente novamente.'
+    isLoading.value = false
   }
-  isLoading.value = false
-  generalError.value = ''
+
 }
 </script>
 
