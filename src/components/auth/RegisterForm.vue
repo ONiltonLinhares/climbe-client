@@ -1,40 +1,148 @@
 <template>
   <div class="register-form-container">
-    <form @submit.prevent class="login-form" novalidate>
+    <form @submit.prevent="handleSubmit" class="login-form" novalidate>
       <img src="/public/img/climbe-logo.png" alt="Climb Logo" class="brand-logo mb-4" />
       <h2 class="form-title mb-4">Criar Acesso</h2>
 
       <div class="form-group mb-3">
-        <input type="text" class="form-control" id="floatingName" placeholder=" " required />
-        <label for="floatingName"> Nome completo</label>
+        <input type="text" class="form-control" :class="{ 'is-invalid': fullNameError }" id="floatingName"
+          placeholder=" " v-model="formData.fullName" @blur="validateFullName" required />
+        <label for="floatingName">Nome completo</label>
+        <div v-if="fullNameError" class="invalid-feedback">
+          {{ fullNameError }}
+        </div>
       </div>
 
       <div class="form-group mb-3">
-        <input type="email" class="form-control" id="floatingEmail" placeholder=" " required />
+        <input type="email" class="form-control" :class="{ 'is-invalid': emailError }" id="floatingEmail"
+          placeholder=" " v-model="formData.email" @blur="validateEmail" required />
         <label for="floatingEmail">Digite seu email</label>
+        <div v-if="emailError" class="invalid-feedback">
+          {{ emailError }}
+        </div>
       </div>
 
       <div class="form-group mb-4">
-        <input type="password" class="form-control" id="floatingPassword" placeholder=" " required />
-        <label for="floatingPassword">Digite uma senha</label>
+        <input type="password" class="form-control" :class="{ 'is-invalid': passwordError }" id="floatingPassword"
+          placeholder=" " v-model="formData.password" @blur="validatePassword" required />
+        <label for="floatingPassword">Crie uma senha</label>
+        <div v-if="passwordError" class="invalid-feedback">
+          {{ passwordError }}
+        </div>
       </div>
 
-      <button type="submit" class="w-100 btn btn-acessar">SOLICITAR ACESSO</button>
+      <button type="submit" class="w-100 btn btn-acessar" :disabled="isLoading">
+        <span v-if="isLoading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+        {{ isLoading ? 'SOLICITANDO...' : 'SOLICITAR ACESSO' }}
+      </button>
+
+      <Transition name="fade-form-element">
+        <div v-if="generalError" class="alert alert-danger mt-3">
+          {{ generalError }}
+        </div>
+      </Transition>
 
       <div class="text-center mt-4 register-link">
         <p>Já possui uma conta?</p>
-        <a href="#" @click.prevent="emit('showRegister')" class="text-decoration-none">Clique aqui</a>
+        <a href="#" @click.prevent="emit('showLogin')" class="text-decoration-none">Clique aqui</a>
       </div>
     </form>
   </div>
 </template>
 
 <script setup>
+import { ref, reactive } from 'vue'
+
 const emit = defineEmits(['showRegister'])
+
+const formData = reactive({
+  fullName: '',
+  email: '',
+  password: '',
+})
+
+const isLoading = ref(false)
+const fullNameError = ref('')
+const emailError = ref('')
+const passwordError = ref('')
+const generalError = ref('')
+
+
+function validateFullName() {
+  fullNameError.value = ''
+  const name = formData.fullName.trim()
+  if (!name) {
+    fullNameError.value = 'O campo de nome é obrigatório.'
+    return false
+  } else if (name.split(' ').length < 2) {
+    fullNameError.value = 'Por favor, insira seu nome completo.'
+    return false
+  } else if (!/^[a-zA-ZÀ-ÿ\s'-]+$/.test(name)) {
+    fullNameError.value = 'O nome deve conter apenas letras e espaços.'
+    return false
+  }
+  return true
+}
+
+function validateEmail() {
+  emailError.value = ''
+  if (!formData.email) {
+    emailError.value = 'O campo de email é obrigatório.'
+    return false
+  } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+    emailError.value = 'Por favor, insira um endereço de email válido.'
+    return false
+  }
+  return true
+}
+
+function validatePassword() {
+  passwordError.value = ''
+  if (!formData.password) {
+    passwordError.value = 'O campo de senha é obrigatório.'
+    return false
+  } else if (formData.password.length < 4) {
+    passwordError.value = 'A senha deve ter pelo menos 4 caracteres.'
+    return false
+  }
+  return true
+}
+
+// --- FUNÇÃO DE SUBMISSÃO ---
+
+const handleSubmit = () => {
+  // Executa todas as validações antes de prosseguir
+  const isFormValid = [
+    validateFullName(),
+    validateEmail(),
+    validatePassword()
+  ].every(Boolean) // Retorna true apenas se todas as validações retornarem true
+
+  if (!isFormValid) {
+    console.log("Formulário de cadastro inválido.")
+    return
+  }
+
+  isLoading.value = true
+  generalError.value = ''
+
+  // Simulação de envio para o backend
+  console.log("Formulário válido! Enviando dados para o backend:", formData)
+  setTimeout(() => {
+    // Aqui você trataria a resposta do backend
+    // Exemplo de sucesso:
+    // emit('registerSuccess');
+
+    // Exemplo de erro (ex: email já cadastrado):
+    // generalError.value = 'Este email já está em uso.';
+
+    isLoading.value = false
+  }, 2000)
+}
 </script>
 
 <style scoped>
-.login-form-container {
+.register-form-container {
   padding: 20px;
 }
 
@@ -92,12 +200,15 @@ const emit = defineEmits(['showRegister'])
   transition: all 0.3s ease;
 }
 
-.form-control:focus+label,
-.form-control:not(:placeholder-shown)+label {
+.form-control:focus+label {
   top: 10px;
   font-size: 0.75rem;
   color: rgba(255, 255, 255, 0.8);
   transform: translateY(0);
+}
+
+.form-control:not(:placeholder-shown)+label {
+  opacity: 0;
 }
 
 .btn-acessar {
@@ -108,16 +219,36 @@ const emit = defineEmits(['showRegister'])
   font-size: 1.2rem;
   font-weight: 600;
   border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
   transition:
     background-color 0.3s ease,
     border-color 0.3s ease,
-    transform 0.2s ease;
+    transform 0.2s ease,
+    box-shadow 0.3s ease;
 }
 
 .btn-acessar:hover {
-  background-color: #7ac1bd;
-  border-color: #7ac1bd;
+  background-color: #6ab3ad;
+  border-color: #6ab3ad;
   transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.btn-acessar:active {
+  background-color: #61a39e !important;
+  border-color: #61a39e !important;
+  color: #ffffff !important;
+  transform: translateY(1px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.btn-acessar:disabled {
+  background-color: #cccccc;
+  border-color: #cccccc;
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
 }
 
 .register-link p,
@@ -135,5 +266,30 @@ const emit = defineEmits(['showRegister'])
 .register-link a:hover {
   color: #0056b3;
   text-decoration: underline !important;
+}
+
+.invalid-feedback {
+  color: #ffcdd2;
+  font-weight: 500;
+  margin-top: 0.25rem;
+  font-size: 0.875em;
+  text-align: left;
+  width: 100%;
+}
+
+.alert-danger {
+  background-color: rgba(220, 53, 69, 0.2);
+  border-color: rgba(220, 53, 69, 0.4);
+  color: #f8d7da;
+}
+
+.fade-form-element-enter-active,
+.fade-form-element-leave-active {
+  transition: opacity 0.5s ease;
+}
+
+.fade-form-element-enter-from,
+.fade-form-element-leave-to {
+  opacity: 0;
 }
 </style>

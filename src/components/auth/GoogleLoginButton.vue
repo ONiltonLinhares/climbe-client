@@ -51,6 +51,10 @@ function handleLoginSuccess(response) {
   border-color: #ccc;
 }
 
+.btn-google-custom:active {
+  background-color: #f0f0f0;
+}
+
 .google-logo {
   width: 20px;
   height: 20px;

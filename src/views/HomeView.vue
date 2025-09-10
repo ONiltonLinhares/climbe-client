@@ -9,8 +9,8 @@
     <Transition name="fade" appear>
       <div class="content-container">
         <div class="form-column">
-          <LoginForm v-if="activeForm === 'login'" @showRegister="changeToRegister" />
-          <RegisterForm v-else @showRegister="changeToLogin" />
+          <LoginForm v-if="activeForm === 'login'" @showRegister="activeForm = 'register'" />
+          <RegisterForm v-else @showLogin="activeForm = 'login'" />
         </div>
 
         <div class="divider"></div>
@@ -24,19 +24,13 @@
 </template>
 
 <script setup>
+import { ref } from 'vue'
 import LoginForm from '@/components/auth/LoginForm.vue'
 import AnimatedText from '@/components/auth/AnimatedText.vue'
 import RegisterForm from '@/components/auth/RegisterForm.vue'
 
-import { ref } from 'vue'
 const activeForm = ref('login')
 
-function changeToRegister() {
-  activeForm.value = 'register'
-}
-function changeToLogin() {
-  activeForm.value = 'login'
-}
 </script>
 
 <style scoped>
@@ -99,7 +93,7 @@ function changeToLogin() {
   align-items: center;
 }
 
-/* ESTILO DA DIVISÓRIA  */
+/* ESTILO DA DIVISÓRIA */
 .divider {
   width: 2px;
   align-self: stretch;
@@ -146,39 +140,20 @@ function changeToLogin() {
   justify-content: center;
 }
 
-@keyframes pulse-glow {
-  0% {
-    box-shadow:
-      0 0 5px #00d4ff,
-      0 0 10px #00d4ff,
-      0 0 15px rgba(0, 212, 255, 0.5);
-  }
-
-  50% {
-    box-shadow:
-      0 0 10px #00d4ff,
-      0 0 20px #00d4ff,
-      0 0 30px rgba(0, 212, 255, 0.7);
-  }
-
-  100% {
-    box-shadow:
-      0 0 5px #00d4ff,
-      0 0 10px #00d4ff,
-      0 0 15px rgba(0, 212, 255, 0.5);
-  }
-}
+/* CORREÇÃO (LIMPEZA): A animação 'pulse-glow' não estava sendo usada e foi removida. */
 
 @media (max-width: 992px) {
   .content-container {
     flex-direction: column;
     padding: 20px;
+    /* Adicionado para garantir que o formulário não fique espremido */
+    max-width: 450px;
   }
 
+  /* CORREÇÃO: Adicionado para esconder o texto e a divisória em telas de celular/tablet */
+  .text-column,
   .divider {
-    width: 80%;
-    height: 2px;
-    margin: 30px 0;
+    display: none;
   }
 }
 
