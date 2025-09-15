@@ -1,5 +1,6 @@
 <template>
-  <div class="main-container">
+  <div class="main-container container">
+    <NavBar/>
     <h1>Bem-vindo à Página Principal!</h1>
     <p v-if="authStore.user">
       Você está logado como: <strong>{{ authStore.user.email }}</strong>
@@ -9,6 +10,7 @@
 </template>
 
 <script setup>
+import NavBar from '@/components/auth/NavBar.vue';
 import { useAuthStore } from '@/stores/auth';
 const authStore = useAuthStore();
 </script>
