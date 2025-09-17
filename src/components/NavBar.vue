@@ -1,9 +1,9 @@
 <template>
-  <div class="container">
+  <div class="container-fluid">
     <header>
       <nav
         class="navbar fixed-top navbar-dark navbar-expand-lg p-4"
-        style="background-color: #1e293b; font-size: 20px"
+        style="background-color: #15243b; font-size: 20px"
       >
         <div class="container-fluid">
           <a class="navbar-brand p-2" href="#">
@@ -23,7 +23,7 @@
           <div class="collapse navbar-collapse" id="navbarNavDropdown">
             <ul class="navbar-nav">
               <li class="nav-item">
-                <router-link class="nav-link active" aria-current="page" :to="{ name: 'home' }"
+                <router-link class="nav-link active" aria-current="page" :to="{ name: 'main' }"
                   ><svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="19"
@@ -40,7 +40,7 @@
                 >
               </li>
               <li class="nav-item">
-                <router-link class="nav-link" :to="{ name: '' }"
+                <router-link class="nav-link" :to="{ name: 'contratos' }"
                   ><svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="18"
@@ -56,8 +56,8 @@
                       d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z"
                     />
                   </svg>
-                  Contratos</router-link
-                >
+                  Contratos
+                </router-link>
               </li>
               <li class="nav-item">
                 <router-link class="nav-link" :to="{ name: '' }"
@@ -119,7 +119,7 @@
           </div>
           <div class="float-end me-3">
             <ul class="navbar-nav mb-2 mb-lg-0">
-              <li class="nav-item ">
+              <li class="nav-item">
                 <router-link class="nav-link" :to="{ name: '' }">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -137,9 +137,19 @@
               </li>
               <li class="nav-item">
                 <router-link class="nav-link" :to="{ name: '' }">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-person-circle" viewBox="0 0 16 16">
-                    <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/>
-                    <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1"/>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="40"
+                    height="40"
+                    fill="currentColor"
+                    class="bi bi-person-circle"
+                    viewBox="0 0 16 16"
+                  >
+                    <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0" />
+                    <path
+                      fill-rule="evenodd"
+                      d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1"
+                    />
                   </svg>
                 </router-link>
               </li>

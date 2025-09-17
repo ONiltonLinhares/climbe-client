@@ -6,12 +6,18 @@ const router = createRouter({
     {
       path: '/',
       name: 'home',
-      component: () => import('@/views/HomeView.vue'),
+      component: () => import('@/views/Home.vue'),
     },
     {
       path: '/main',
       name: 'main',
-      component: () => import('@/views/main/MainView.vue'),
+      component: () => import('@/views/Main.vue'),
+      meta: { requiresAuth: true },
+    },
+    {
+      path: '/contratos',
+      name: 'contratos',
+      component: () => import('@/views/Contratos.vue'),
       meta: { requiresAuth: true },
     },
   ],
