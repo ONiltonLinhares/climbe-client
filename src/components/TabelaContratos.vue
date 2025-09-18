@@ -50,7 +50,7 @@ export default {
     border: 1px #475569 solid;
     margin-top: 30px;
     width: 85vw;
-    overflow-x: hidden;
+    overflow: hidden;
     background-color: #1e293b91;
   }
 </style>
