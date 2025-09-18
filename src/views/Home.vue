@@ -30,7 +30,6 @@ import AnimatedText from '@/components/auth/AnimatedText.vue'
 import RegisterForm from '@/components/auth/RegisterForm.vue'
 
 const activeForm = ref('login')
-
 </script>
 
 <style scoped>

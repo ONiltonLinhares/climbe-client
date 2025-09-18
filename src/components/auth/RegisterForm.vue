@@ -5,8 +5,16 @@
       <h2 class="form-title mb-4">Criar Acesso</h2>
 
       <div class="form-group mb-3">
-        <input type="text" class="form-control" :class="{ 'is-invalid': fullNameError }" id="floatingName"
-          placeholder=" " v-model="formData.fullName" @blur="validateFullName" required />
+        <input
+          type="text"
+          class="form-control"
+          :class="{ 'is-invalid': fullNameError }"
+          id="floatingName"
+          placeholder=" "
+          v-model="formData.fullName"
+          @blur="validateFullName"
+          required
+        />
         <label for="floatingName">Nome completo</label>
         <div v-if="fullNameError" class="invalid-feedback">
           {{ fullNameError }}
@@ -14,8 +22,16 @@
       </div>
 
       <div class="form-group mb-3">
-        <input type="email" class="form-control" :class="{ 'is-invalid': emailError }" id="floatingEmail"
-          placeholder=" " v-model="formData.email" @blur="validateEmail" required />
+        <input
+          type="email"
+          class="form-control"
+          :class="{ 'is-invalid': emailError }"
+          id="floatingEmail"
+          placeholder=" "
+          v-model="formData.email"
+          @blur="validateEmail"
+          required
+        />
         <label for="floatingEmail">Digite seu email</label>
         <div v-if="emailError" class="invalid-feedback">
           {{ emailError }}
@@ -23,8 +39,16 @@
       </div>
 
       <div class="form-group mb-4">
-        <input type="password" class="form-control" :class="{ 'is-invalid': passwordError }" id="floatingPassword"
-          placeholder=" " v-model="formData.password" @blur="validatePassword" required />
+        <input
+          type="password"
+          class="form-control"
+          :class="{ 'is-invalid': passwordError }"
+          id="floatingPassword"
+          placeholder=" "
+          v-model="formData.password"
+          @blur="validatePassword"
+          required
+        />
         <label for="floatingPassword">Crie uma senha</label>
         <div v-if="passwordError" class="invalid-feedback">
           {{ passwordError }}
@@ -32,7 +56,12 @@
       </div>
 
       <button type="submit" class="w-100 btn btn-acessar" :disabled="isLoading">
-        <span v-if="isLoading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+        <span
+          v-if="isLoading"
+          class="spinner-border spinner-border-sm"
+          role="status"
+          aria-hidden="true"
+        ></span>
         {{ isLoading ? 'SOLICITANDO...' : 'SOLICITAR ACESSO' }}
       </button>
 
@@ -66,7 +95,6 @@ const fullNameError = ref('')
 const emailError = ref('')
 const passwordError = ref('')
 const generalError = ref('')
-
 
 function validateFullName() {
   fullNameError.value = ''
@@ -112,14 +140,10 @@ function validatePassword() {
 
 const handleSubmit = () => {
   // Executa todas as validações antes de prosseguir
-  const isFormValid = [
-    validateFullName(),
-    validateEmail(),
-    validatePassword()
-  ].every(Boolean) // Retorna true apenas se todas as validações retornarem true
+  const isFormValid = [validateFullName(), validateEmail(), validatePassword()].every(Boolean) // Retorna true apenas se todas as validações retornarem true
 
   if (!isFormValid) {
-    console.log("Formulário de cadastro inválido.")
+    console.log('Formulário de cadastro inválido.')
     return
   }
 
@@ -127,7 +151,7 @@ const handleSubmit = () => {
   generalError.value = ''
 
   // Simulação de envio para o backend
-  console.log("Formulário válido! Enviando dados para o backend:", formData)
+  console.log('Formulário válido! Enviando dados para o backend:', formData)
   setTimeout(() => {
     // Aqui você trataria a resposta do backend
     // Exemplo de sucesso:
@@ -200,14 +224,14 @@ const handleSubmit = () => {
   transition: all 0.3s ease;
 }
 
-.form-control:focus+label {
+.form-control:focus + label {
   top: 10px;
   font-size: 0.75rem;
   color: rgba(255, 255, 255, 0.8);
   transform: translateY(0);
 }
 
-.form-control:not(:placeholder-shown)+label {
+.form-control:not(:placeholder-shown) + label {
   opacity: 0;
 }
 

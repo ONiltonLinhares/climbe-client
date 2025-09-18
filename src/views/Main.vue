@@ -1,5 +1,6 @@
 <template>
-  <div class="main-container">
+  <div class="main-container text-white">
+    <nav-bar></nav-bar>
     <h1>Bem-vindo à Página Principal!</h1>
     <p v-if="authStore.user">
       Você está logado como: <strong>{{ authStore.user.email }}</strong>
@@ -9,18 +10,30 @@
 </template>
 
 <script setup>
-import { useAuthStore } from '@/stores/auth';
-const authStore = useAuthStore();
+import NavBar from '@/components/NavBar.vue'
+import { useAuthStore } from '@/stores/auth'
+const authStore = useAuthStore()
 </script>
 
 <style scoped>
 .main-container {
+  margin: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 100vh;
+  min-height: 100vh;
   gap: 20px;
+  min-width: 100vw;
+  overflow-x: hidden;
+  background: linear-gradient(
+    -150deg,
+    #101729 0%,
+    #15243b 30%,
+    #173548 70%,
+    #1a4458 85%,
+    #26a199 100%
+  );
 }
 
 button {
