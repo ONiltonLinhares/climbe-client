@@ -23,7 +23,7 @@
           <div class="collapse navbar-collapse" id="navbarNavDropdown">
             <ul class="navbar-nav">
               <li class="nav-item">
-                <router-link class="nav-link active" aria-current="page" :to="{ name: 'main' }"
+                <router-link class="nav-link " aria-current="page" :to="{ name: 'main' }"
                   ><svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="19"
@@ -40,7 +40,7 @@
                 >
               </li>
               <li class="nav-item">
-                <router-link class="nav-link" :to="{ name: 'contratos' }"
+                <router-link class="nav-link active" :to="{ name: 'contratos' }"
                   ><svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="18"
@@ -123,8 +123,8 @@
                 <router-link class="nav-link" :to="{ name: '' }">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    width="40"
-                    height="40"
+                    width="30"
+                    height="30"
                     fill="currentColor"
                     class="bi bi-bell"
                     viewBox="0 0 16 16"
@@ -139,8 +139,8 @@
                 <router-link class="nav-link" :to="{ name: '' }">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    width="40"
-                    height="40"
+                    width="30"
+                    height="30"
                     fill="currentColor"
                     class="bi bi-person-circle"
                     viewBox="0 0 16 16"
