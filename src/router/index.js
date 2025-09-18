@@ -6,7 +6,7 @@ const router = createRouter({
     {
       path: '/',
       name: 'home',
-      component: () => import('@/views/Home.vue'),
+      component: () => import('@/views/HomeView.vue'),
     },
     {
       path: '/main',
@@ -17,10 +17,17 @@ const router = createRouter({
     {
       path: '/contratos',
       name: 'contratos',
-      component: () => import('@/views/Contratos.vue'),
+      component: () => import('@/views/ContratosView.vue'),
+      meta: { requiresAuth: true },
+    },
+    {
+      path: '/calendario',
+      name: 'calendario',
+      component: () => import('@/views/CalendarioView.vue'),
       meta: { requiresAuth: true },
     },
   ],
+  linkActiveClass: 'active',
 })
 
 export default router
