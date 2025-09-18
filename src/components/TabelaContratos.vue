@@ -1,5 +1,5 @@
 <template>
-  <div class="container-fluid main-container">
+  <div class="container-fluid main-container ">
     <table class="table table-dark table-hover table-borderless">
       <thead>
         <tr>
@@ -39,21 +39,18 @@
 
 <script>
 export default {
-  name: 'TabelaContratos',
-  data() {
-    return {}
-  },
+  name: 'TabelaContratos'
 }
 </script>
 
 <style scoped>
-.main-container {
-  padding: 50px;
-  border-radius: 20px;
-  border: 1px #475569 solid;
-  margin-top: 30px;
-  width: 85vw;
-  overflow-x: hidden;
-  background-color: #1e293b91;
-}
+  .main-container {
+    padding: 50px;
+    border-radius: 20px;
+    border: 1px #475569 solid;
+    margin-top: 30px;
+    width: 85vw;
+    overflow-x: hidden;
+    background-color: #1e293b91;
+  }
 </style>
