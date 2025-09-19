@@ -38,7 +38,7 @@
 
       <div class="text-center mt-4 register-link">
         <p>É sócio e ainda não tem acesso?</p>
-        <a href="#" @click.prevent="emit('showRegister')" class="text-decoration-none">Clique aqui</a>
+        <a href="#" @click.prevent="switchToRegisterView" class="text-decoration-none">Clique aqui</a>
       </div>
     </form>
   </div>
@@ -70,6 +70,10 @@ export default {
   },
 
   methods: {
+    switchToRegisterView() {
+      this.$emit('showRegister');
+    },
+
     validateForm() {
       this.emailError = '';
       this.passwordError = '';
@@ -115,7 +119,6 @@ export default {
       }
     },
   },
-
   created() {
     this.authStore = useAuthStore();
   },

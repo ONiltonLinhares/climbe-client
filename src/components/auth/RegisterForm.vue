@@ -44,7 +44,7 @@
 
       <div class="text-center mt-4 register-link">
         <p>Já possui uma conta?</p>
-        <a href="#" @click.prevent="emit('showLogin')" class="text-decoration-none">Clique aqui</a>
+        <a href="#" @click.prevent=switchToLogin class="text-decoration-none">Clique aqui</a>
       </div>
     </form>
   </div>
@@ -52,7 +52,7 @@
 
 <script>
 export default {
-  emits: ['showRegister', 'registerSuccess'],
+  emits: ['showLogin', 'registerSuccess'],
 
   data() {
     return {
@@ -70,6 +70,10 @@ export default {
   },
 
   methods: {
+    switchToLogin(){
+      this.$emit('showLogin')
+    },
+
     validateFullName() {
       this.fullNameError = '';
       const name = this.formData.fullName.trim();
