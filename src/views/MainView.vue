@@ -3,7 +3,8 @@
     <nav-bar></nav-bar>
     <h1>Bem-vindo à Página Principal!</h1>
     <p v-if="authStore.user">
-      Você está logado como: <strong>{{ authStore.user.email }}</strong>
+      Você está logado como:
+      <strong>{{ authStore.currentUser}}</strong>
     </p>
     <button @click="authStore.logout()">Sair (Logout)</button>
   </div>
@@ -26,14 +27,12 @@ const authStore = useAuthStore()
   gap: 20px;
   min-width: 100vw;
   overflow-x: hidden;
-  background: linear-gradient(
-    -150deg,
-    #101729 0%,
-    #15243b 30%,
-    #173548 70%,
-    #1a4458 85%,
-    #26a199 100%
-  );
+  background: linear-gradient(-150deg,
+      #101729 0%,
+      #15243b 30%,
+      #173548 70%,
+      #1a4458 85%,
+      #26a199 100%);
 }
 
 button {
