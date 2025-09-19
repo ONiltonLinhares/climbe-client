@@ -7,54 +7,60 @@
   </div>
 </template>
 
-<script setup>
-import { ref, onMounted } from 'vue'
-
-const phrases = [
+<script>
+  export default {
+    data() {
+    return {
+    phrases: [
   'A melhor empresa\nprecisa dos\nmelhores orientadores.',
   'Inovação e estratégia\npara o seu negócio\ncrescer.',
   'Junte-se aos líderes\ne transforme\no seu futuro.',
-]
+  ],
+  typingSpeed: 100,
+  deletingSpeed: 50,
+  pauseDuration: 2000,
+  displayedText: '',
+  phraseIndex: 0,
+  isTyping: true,
+    };
+  },
 
-const typingSpeed = 100
-const deletingSpeed = 50
-const pauseDuration = 2000
+  methods: {
+    sleep(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    },
 
-const displayedText = ref('')
-const phraseIndex = ref(0)
-const isTyping = ref(true)
+  async typewriterEffect() {
+      while (true) {
+        const currentPhrase = this.phrases[this.phraseIndex];
 
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+  this.isTyping = true;
+  for (let i = 0; i < currentPhrase.length; i++) {
+    this.displayedText += currentPhrase[i];
+  await this.sleep(this.typingSpeed);
+        }
 
-const typewriterEffect = async () => {
-  while (true) {
-    const currentPhrase = phrases[phraseIndex.value]
+  this.isTyping = false;
+  await this.sleep(this.pauseDuration);
 
-    isTyping.value = true
-    for (let i = 0; i < currentPhrase.length; i++) {
-      displayedText.value += currentPhrase[i]
-      await sleep(typingSpeed)
-    }
+  this.isTyping = true;
+        for (let i = currentPhrase.length; i > 0; i--) {
+    this.displayedText = this.displayedText.slice(0, -1);
+  await this.sleep(this.deletingSpeed);
+        }
 
-    isTyping.value = false
-    await sleep(pauseDuration)
+  this.isTyping = false;
+  await this.sleep(500);
 
-    isTyping.value = true
-    for (let i = currentPhrase.length; i > 0; i--) {
-      displayedText.value = displayedText.value.slice(0, -1)
-      await sleep(deletingSpeed)
-    }
+  this.phraseIndex = (this.phraseIndex + 1) % this.phrases.length;
+      }
+    },
+  },
 
-    isTyping.value = false
-    await sleep(500)
-
-    phraseIndex.value = (phraseIndex.value + 1) % phrases.length
-  }
-}
-
-onMounted(() => {
-  typewriterEffect()
-})
+  mounted() {
+    this.typewriterEffect();
+  },
+};
 </script>
 
 <style scoped>

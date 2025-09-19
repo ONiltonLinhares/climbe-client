@@ -29,45 +29,50 @@
   </div>
 </template>
 
-<script setup>
-import { ref, computed, onMounted } from 'vue';
+<script>
 import 'v-calendar/dist/style.css';
 
-const vcalendar = ref(null);
-const isLoading = ref(true);
-const events = ref([]);
-
-onMounted(() => {
-  setTimeout(() => {
-    events.value = [
-      { id: 1, description: 'Vencimento do Contrato A', dates: new Date(2025, 8, 15), color: 'blue' },
-      { id: 2, description: 'Pagamento para Empresa C', dates: new Date(2025, 8, 22), color: 'green' },
-      { id: 3, description: 'Reunião de Alinhamento', dates: new Date(2025, 8, 22), color: 'orange' },
-    ];
-    isLoading.value = false;
-  }, 1500);
-});
-
-const attributes = computed(() => [
-  {
-    key: 'today',
-    highlight: { color: 'teal', fillMode: 'outline', style: { borderWidth: '2px' }, contentClass: 'pulsing-today' },
-    dates: new Date(),
+export default {
+  data() {
+    return {
+      isLoading: true,
+      events: [],
+    };
   },
-  ...events.value.map(event => ({
-    key: event.id,
-    bar: { color: event.color, class: 'animated-bar' },
-    dates: event.dates,
-    popover: { label: event.description, visibility: 'hover', hideIndicator: true },
-    customData: event,
-  })),
-]);
+
+  computed: {
+    attributes() {
+      return [
+        {
+          key: 'today',
+          highlight: { color: 'teal', fillMode: 'outline', style: { borderWidth: '2px' }, contentClass: 'pulsing-today' },
+          dates: new Date(),
+        },
+        ...this.events.map(event => ({
+          key: event.id,
+          bar: { color: event.color, class: 'animated-bar' },
+          dates: event.dates,
+          popover: { label: event.description, visibility: 'hover', hideIndicator: true },
+          customData: event,
+        })),
+      ];
+    },
+  },
+
+  mounted() {
+    setTimeout(() => {
+      this.events = [
+        { id: 1, description: 'Vencimento do Contrato A', dates: new Date(2025, 8, 15), color: 'blue' },
+        { id: 2, description: 'Pagamento para Empresa C', dates: new Date(2025, 8, 22), color: 'green' },
+        { id: 3, description: 'Reunião de Alinhamento', dates: new Date(2025, 8, 22), color: 'orange' },
+      ];
+      this.isLoading = false;
+    }, 1500);
+  },
+};
 </script>
 
 <style>
-/* ==========================================================================
-   1. VARIÁVEIS DE TEMA E ANIMAÇÕES
-   ========================================================================== */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
 
 :root {
@@ -138,15 +143,10 @@ const attributes = computed(() => [
   }
 }
 
-/* ==========================================================================
-   2. WRAPPER E ESTADO DE LOADING
-   ========================================================================== */
-/* ALTERAÇÃO: Este wrapper agora é transparente e controla a largura */
 .calendar-wrapper {
   position: relative;
   width: 90%;
   max-width: 1200px;
-  /* Impede que o calendário fique muito largo em telas grandes */
   animation: fadeIn 0.8s var(--smooth-easing);
 }
 
@@ -170,13 +170,8 @@ const attributes = computed(() => [
   animation: spin 1s linear infinite;
 }
 
-/* ==========================================================================
-   3. CUSTOMIZAÇÃO PROFUNDA DA V-CALENDAR
-   ========================================================================== */
-/* ALTERAÇÃO: O fundo, padding e sombra agora são aplicados aqui */
 .vc-container.custom-calendar {
   --vc-bg: transparent;
-  /* Fundo interno é transparente */
   --vc-content-color: var(--text-primary);
   --vc-header-font-weight: 600;
   --vc-header-font-size: 18px;
@@ -187,15 +182,12 @@ const attributes = computed(() => [
   --vc-teal-500: var(--accent-color);
 
   background-color: var(--bg-primary);
-  /* O fundo escuro fica aqui */
   padding: 1.5rem;
   border-radius: 16px;
   border: none;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-  /* A sombra fica aqui */
 }
 
-/* O resto do CSS permanece o mesmo... */
 .nav-button {
   background: transparent;
   border: none;
@@ -224,9 +216,6 @@ const attributes = computed(() => [
   font-weight: 500;
 }
 
-/* ==========================================================================
-   4. EFEITOS DETALHADOS NAS CÉLULAS DOS DIAS
-   ========================================================================== */
 .vc-day {
   position: relative;
   min-height: 110px;
@@ -262,9 +251,6 @@ const attributes = computed(() => [
   animation: pulse 2.5s infinite;
 }
 
-/* ==========================================================================
-   5. BARRAS DE EVENTO E POPOVERS ESTILIZADOS
-   ========================================================================== */
 .vc-bar {
   height: 24px;
   border-radius: 6px;

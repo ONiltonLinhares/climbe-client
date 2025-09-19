@@ -6,9 +6,17 @@
   </div>
 </template>
 
-<script setup>
+<script>
 import NavBar from '@/components/NavBar.vue'
 import CalendarioComponent from '@/components/calendario/CalendarioComponent.vue'
+
+export default {
+  components: {
+    NavBar,
+    CalendarioComponent,
+  },
+
+}
 </script>
 
 <style scoped>
@@ -17,10 +25,8 @@ import CalendarioComponent from '@/components/calendario/CalendarioComponent.vue
   display: flex;
   flex-direction: column;
   align-items: center;
-  /* Apenas mudei o justify-content para espaçar melhor */
   justify-content: flex-start;
   padding-top: 150px;
-  /* Adiciona espaço abaixo da navbar fixa */
   min-height: 100vh;
   gap: 20px;
   min-width: 100vw;

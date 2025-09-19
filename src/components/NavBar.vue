@@ -185,10 +185,6 @@ export default {}
 </script>
 
 <style scoped>
-/* ==========================================================================
-   1. ANIMAÇÕES E KEYFRAMES
-   ========================================================================== */
-
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
 
 :root {
@@ -241,9 +237,6 @@ export default {}
   }
 }
 
-/* ==========================================================================
-   2. ESTILO BASE DA NAVBAR
-   ========================================================================== */
 .navbar {
   background: linear-gradient(180deg, #182842 0%, #15243b 100%);
   font-family: 'Poppins', sans-serif;
@@ -253,9 +246,6 @@ export default {}
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
 
-/* ==========================================================================
-   3. NAVEGAÇÃO PRINCIPAL (ESQUERDA)
-   ========================================================================== */
 .main-navigation {
   margin-right: auto;
   margin-left: 2rem;
@@ -305,9 +295,6 @@ export default {}
   animation: pulse-glow 3s infinite ease-in-out;
 }
 
-/* ==========================================================================
-   4. ÍCONES DA DIREITA
-   ========================================================================== */
 .right-icons {
   display: flex;
   align-items: center;
@@ -348,9 +335,6 @@ export default {}
   animation: notification-pulse 2.5s infinite;
 }
 
-/* ==========================================================================
-   5. CÍRCULO DE PERFIL E DROPDOWN
-   ========================================================================== */
 .profile-link {
   padding: 0;
 }
@@ -381,9 +365,6 @@ export default {}
   border-radius: 12px;
   padding: 0.5rem;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-
-  /* Lógica de animação movida para a seção de hover abaixo */
-  /* Remove a margem que estava causando o problema do "gap" */
   margin-top: 0;
 }
 
@@ -404,29 +385,21 @@ export default {}
   border-color: #4f5a69;
 }
 
-/* ==========================================================================
-   6. DROPDOWN ON HOVER (LÓGICA CORRIGIDA E SUAVIZADA)
-   ========================================================================== */
 @media (min-width: 992px) {
-  /* Prepara o menu para a animação: começa invisível e fora de posição */
   .dropdown-menu {
     display: block;
-    /* Garante que o elemento exista para a animação */
     opacity: 0;
     visibility: hidden;
     transform: translateY(10px);
     pointer-events: none;
-    /* Não permite interação quando escondido */
     transition: all 0.3s ease-out;
   }
-
-  /* A MÁGICA: Quando o mouse passa sobre o PAI (.dropdown), o menu filho aparece */
+  
   .dropdown:hover > .dropdown-menu {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
     transform: translateY(0);
-    /* Move para a posição final */
   }
 }
 </style>

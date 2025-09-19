@@ -4,28 +4,33 @@
   </div>
 </template>
 
-<script setup>
-import { GoogleLogin } from 'vue3-google-login'
-import { jwtDecode } from 'jwt-decode'
+<script>
+import { GoogleLogin } from 'vue3-google-login';
+import { jwtDecode } from 'jwt-decode';
 
-const emit = defineEmits(['loginSuccess'])
+export default {
+  components: {
+    GoogleLogin,
+  },
+  emits: ['loginSuccess'],
 
-// Função responsavel pelo login e resposta do google
-function handleLoginSuccess(response) {
-  console.log('Resposta do Google recebida:', response)
+  methods: {
+    // Função responsável pelo login e resposta do google
+    handleLoginSuccess(response) {
+      console.log('Resposta do Google recebida:', response);
 
-  if (response?.credential) {
-    try {
-      const userData = jwtDecode(response.credential)
-      console.log('Login com Google bem-sucedido:', userData)
-
-      // Emite o evento 'loginSuccess' e envia os dados do usuário junto
-      emit('loginSuccess', userData)
-    } catch (error) {
-      console.error('Falha ao decodificar JWT:', error)
-    }
-  }
-}
+      if (response?.credential) {
+        try {
+          const userData = jwtDecode(response.credential);
+          console.log('Login com Google bem-sucedido:', userData);
+          this.$emit('loginSuccess', userData);
+        } catch (error) {
+          console.error('Falha ao decodificar JWT:', error);
+        }
+      }
+    },
+  },
+};
 </script>
 <style scoped>
 .btn-google-custom {

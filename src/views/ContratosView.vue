@@ -6,9 +6,16 @@
   </div>
 </template>
 
-<script setup>
-import NavBar from '@/components/NavBar.vue'
-import TabelaContratos from '@/components/contratos/TabelaContratos.vue'
+<script>
+import NavBar from '@/components/NavBar.vue';
+import TabelaContratos from '@/components/contratos/TabelaContratos.vue';
+
+export default {
+  components: {
+    NavBar,
+    TabelaContratos,
+  },
+};
 </script>
 
 <style scoped>

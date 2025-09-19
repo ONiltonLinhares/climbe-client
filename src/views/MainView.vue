@@ -10,10 +10,20 @@
   </div>
 </template>
 
-<script setup>
-import NavBar from '@/components/NavBar.vue'
-import { useAuthStore } from '@/stores/auth'
-const authStore = useAuthStore()
+<script>
+import NavBar from '@/components/NavBar.vue';
+import { useAuthStore } from '@/stores/auth';
+
+export default {
+  components: {
+    NavBar,
+  },
+  computed: {
+    authStore() {
+      return useAuthStore();
+    },
+  },
+};
 </script>
 
 <style scoped>
