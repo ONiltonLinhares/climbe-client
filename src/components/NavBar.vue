@@ -394,7 +394,7 @@ export default {}
     pointer-events: none;
     transition: all 0.3s ease-out;
   }
-  
+
   .dropdown:hover > .dropdown-menu {
     opacity: 1;
     visibility: visible;

@@ -4,24 +4,49 @@
       <div class="spinner"></div>
     </div>
 
-    <VCalendar v-else ref="vcalendar" class="custom-calendar" :attributes="attributes"
-      :masks="{ title: 'MMMM [de] YYYY' }" is-expanded borderless transparent title-position="center">
+    <VCalendar
+      v-else
+      ref="vcalendar"
+      class="custom-calendar"
+      :attributes="attributes"
+      :masks="{ title: 'MMMM [de] YYYY' }"
+      is-expanded
+      borderless
+      transparent
+      title-position="center"
+    >
       <template #header-left-button>
         <button class="nav-button" @click="vcalendar.movePrev()" aria-label="Mês anterior">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-chevron-left"
-            viewBox="0 0 16 16">
-            <path fill-rule="evenodd"
-              d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z" />
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            fill="currentColor"
+            class="bi bi-chevron-left"
+            viewBox="0 0 16 16"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z"
+            />
           </svg>
         </button>
       </template>
 
       <template #header-right-button>
         <button class="nav-button" @click="vcalendar.moveNext()" aria-label="Próximo mês">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-chevron-right"
-            viewBox="0 0 16 16">
-            <path fill-rule="evenodd"
-              d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z" />
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            fill="currentColor"
+            class="bi bi-chevron-right"
+            viewBox="0 0 16 16"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"
+            />
           </svg>
         </button>
       </template>
@@ -30,14 +55,14 @@
 </template>
 
 <script>
-import 'v-calendar/dist/style.css';
+import 'v-calendar/dist/style.css'
 
 export default {
   data() {
     return {
       isLoading: true,
       events: [],
-    };
+    }
   },
 
   computed: {
@@ -45,31 +70,51 @@ export default {
       return [
         {
           key: 'today',
-          highlight: { color: 'teal', fillMode: 'outline', style: { borderWidth: '2px' }, contentClass: 'pulsing-today' },
+          highlight: {
+            color: 'teal',
+            fillMode: 'outline',
+            style: { borderWidth: '2px' },
+            contentClass: 'pulsing-today',
+          },
           dates: new Date(),
         },
-        ...this.events.map(event => ({
+        ...this.events.map((event) => ({
           key: event.id,
           bar: { color: event.color, class: 'animated-bar' },
           dates: event.dates,
           popover: { label: event.description, visibility: 'hover', hideIndicator: true },
           customData: event,
         })),
-      ];
+      ]
     },
   },
 
   mounted() {
     setTimeout(() => {
       this.events = [
-        { id: 1, description: 'Vencimento do Contrato A', dates: new Date(2025, 8, 15), color: 'blue' },
-        { id: 2, description: 'Pagamento para Empresa C', dates: new Date(2025, 8, 22), color: 'green' },
-        { id: 3, description: 'Reunião de Alinhamento', dates: new Date(2025, 8, 22), color: 'orange' },
-      ];
-      this.isLoading = false;
-    }, 1500);
+        {
+          id: 1,
+          description: 'Vencimento do Contrato A',
+          dates: new Date(2025, 8, 15),
+          color: 'blue',
+        },
+        {
+          id: 2,
+          description: 'Pagamento para Empresa C',
+          dates: new Date(2025, 8, 22),
+          color: 'green',
+        },
+        {
+          id: 3,
+          description: 'Reunião de Alinhamento',
+          dates: new Date(2025, 8, 22),
+          color: 'orange',
+        },
+      ]
+      this.isLoading = false
+    }, 1500)
   },
-};
+}
 </script>
 
 <style>
@@ -88,7 +133,7 @@ export default {
   --event-blue: #3498db;
   --event-green: #1abc9c;
   --event-orange: #f39c12;
-  --smooth-easing: cubic-bezier(0.25, 0.1, 0.25, 1.0);
+  --smooth-easing: cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
 @keyframes fadeIn {
@@ -114,7 +159,6 @@ export default {
 }
 
 @keyframes pulse {
-
   0%,
   100% {
     box-shadow: 0 0 10px var(--accent-glow);

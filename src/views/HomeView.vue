@@ -24,9 +24,9 @@
 </template>
 
 <script>
-import LoginForm from '@/components/auth/LoginForm.vue';
-import AnimatedText from '@/components/auth/AnimatedText.vue';
-import RegisterForm from '@/components/auth/RegisterForm.vue';
+import LoginForm from '@/components/auth/LoginForm.vue'
+import AnimatedText from '@/components/auth/AnimatedText.vue'
+import RegisterForm from '@/components/auth/RegisterForm.vue'
 
 export default {
   components: {
@@ -38,9 +38,9 @@ export default {
   data() {
     return {
       activeForm: 'login',
-    };
+    }
   },
-};
+}
 </script>
 
 <style scoped>

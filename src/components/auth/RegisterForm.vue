@@ -5,8 +5,16 @@
       <h2 class="form-title mb-4">Criar Acesso</h2>
 
       <div class="form-group mb-3">
-        <input type="text" class="form-control" :class="{ 'is-invalid': fullNameError }" id="floatingName"
-          placeholder=" " v-model="formData.fullName" @blur="validateFullName" required />
+        <input
+          type="text"
+          class="form-control"
+          :class="{ 'is-invalid': fullNameError }"
+          id="floatingName"
+          placeholder=" "
+          v-model="formData.fullName"
+          @blur="validateFullName"
+          required
+        />
         <label for="floatingName">Nome completo</label>
         <div v-if="fullNameError" class="invalid-feedback">
           {{ fullNameError }}
@@ -14,8 +22,16 @@
       </div>
 
       <div class="form-group mb-3">
-        <input type="email" class="form-control" :class="{ 'is-invalid': emailError }" id="floatingEmail"
-          placeholder=" " v-model="formData.email" @blur="validateEmail" required />
+        <input
+          type="email"
+          class="form-control"
+          :class="{ 'is-invalid': emailError }"
+          id="floatingEmail"
+          placeholder=" "
+          v-model="formData.email"
+          @blur="validateEmail"
+          required
+        />
         <label for="floatingEmail">Digite seu email</label>
         <div v-if="emailError" class="invalid-feedback">
           {{ emailError }}
@@ -23,8 +39,16 @@
       </div>
 
       <div class="form-group mb-4">
-        <input type="password" class="form-control" :class="{ 'is-invalid': passwordError }" id="floatingPassword"
-          placeholder=" " v-model="formData.password" @blur="validatePassword" required />
+        <input
+          type="password"
+          class="form-control"
+          :class="{ 'is-invalid': passwordError }"
+          id="floatingPassword"
+          placeholder=" "
+          v-model="formData.password"
+          @blur="validatePassword"
+          required
+        />
         <label for="floatingPassword">Crie uma senha</label>
         <div v-if="passwordError" class="invalid-feedback">
           {{ passwordError }}
@@ -32,7 +56,12 @@
       </div>
 
       <button type="submit" class="w-100 btn btn-acessar" :disabled="isLoading">
-        <span v-if="isLoading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+        <span
+          v-if="isLoading"
+          class="spinner-border spinner-border-sm"
+          role="status"
+          aria-hidden="true"
+        ></span>
         {{ isLoading ? 'SOLICITANDO...' : 'SOLICITAR ACESSO' }}
       </button>
 
@@ -44,7 +73,7 @@
 
       <div class="text-center mt-4 register-link">
         <p>Já possui uma conta?</p>
-        <a href="#" @click.prevent=switchToLogin class="text-decoration-none">Clique aqui</a>
+        <a href="#" @click.prevent="switchToLogin" class="text-decoration-none">Clique aqui</a>
       </div>
     </form>
   </div>
@@ -66,52 +95,52 @@ export default {
       emailError: '',
       passwordError: '',
       generalError: '',
-    };
+    }
   },
 
   methods: {
-    switchToLogin(){
+    switchToLogin() {
       this.$emit('showLogin')
     },
 
     validateFullName() {
-      this.fullNameError = '';
-      const name = this.formData.fullName.trim();
+      this.fullNameError = ''
+      const name = this.formData.fullName.trim()
       if (!name) {
-        this.fullNameError = 'O campo de nome é obrigatório.';
-        return false;
+        this.fullNameError = 'O campo de nome é obrigatório.'
+        return false
       } else if (name.split(' ').length < 2) {
-        this.fullNameError = 'Por favor, insira seu nome completo.';
-        return false;
+        this.fullNameError = 'Por favor, insira seu nome completo.'
+        return false
       } else if (!/^[a-zA-ZÀ-ÿ\s'-]+$/.test(name)) {
-        this.fullNameError = 'O nome deve conter apenas letras e espaços.';
-        return false;
+        this.fullNameError = 'O nome deve conter apenas letras e espaços.'
+        return false
       }
-      return true;
+      return true
     },
 
     validateEmail() {
-      this.emailError = '';
+      this.emailError = ''
       if (!this.formData.email) {
-        this.emailError = 'O campo de email é obrigatório.';
-        return false;
+        this.emailError = 'O campo de email é obrigatório.'
+        return false
       } else if (!/\S+@\S+\.\S+/.test(this.formData.email)) {
-        this.emailError = 'Por favor, insira um endereço de email válido.';
-        return false;
+        this.emailError = 'Por favor, insira um endereço de email válido.'
+        return false
       }
-      return true;
+      return true
     },
 
     validatePassword() {
-      this.passwordError = '';
+      this.passwordError = ''
       if (!this.formData.password) {
-        this.passwordError = 'O campo de senha é obrigatório.';
-        return false;
+        this.passwordError = 'O campo de senha é obrigatório.'
+        return false
       } else if (this.formData.password.length < 4) {
-        this.passwordError = 'A senha deve ter pelo menos 4 caracteres.';
-        return false;
+        this.passwordError = 'A senha deve ter pelo menos 4 caracteres.'
+        return false
       }
-      return true;
+      return true
     },
 
     handleSubmit() {
@@ -119,17 +148,17 @@ export default {
         this.validateFullName(),
         this.validateEmail(),
         this.validatePassword(),
-      ].every(Boolean);
+      ].every(Boolean)
 
       if (!isFormValid) {
-        console.log('Formulário de cadastro inválido.');
-        return;
+        console.log('Formulário de cadastro inválido.')
+        return
       }
 
-      this.isLoading = true;
-      this.generalError = '';
+      this.isLoading = true
+      this.generalError = ''
 
-      console.log('Formulário válido! Enviando dados para o backend:', this.formData);
+      console.log('Formulário válido! Enviando dados para o backend:', this.formData)
       setTimeout(() => {
         // Aqui você trataria a resposta do backend
         // Exemplo de sucesso:
@@ -138,11 +167,11 @@ export default {
         // Exemplo de erro (ex: email já cadastrado):
         // this.generalError = 'Este email já está em uso.';
 
-        this.isLoading = false;
-      }, 2000);
+        this.isLoading = false
+      }, 2000)
     },
   },
-};
+}
 </script>
 
 <style scoped>
@@ -204,14 +233,14 @@ export default {
   transition: all 0.3s ease;
 }
 
-.form-control:focus+label {
+.form-control:focus + label {
   top: 10px;
   font-size: 0.75rem;
   color: rgba(255, 255, 255, 0.8);
   transform: translateY(0);
 }
 
-.form-control:not(:placeholder-shown)+label {
+.form-control:not(:placeholder-shown) + label {
   opacity: 0;
 }
 

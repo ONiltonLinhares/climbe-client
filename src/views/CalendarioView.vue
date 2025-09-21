@@ -15,7 +15,6 @@ export default {
     NavBar,
     CalendarioComponent,
   },
-
 }
 </script>
 
@@ -34,11 +33,13 @@ export default {
 }
 
 .gradient-bg {
-  background: linear-gradient(-150deg,
-      #101729 0%,
-      #15243b 30%,
-      #173548 70%,
-      #1a4458 85%,
-      #26a199 100%);
+  background: linear-gradient(
+    -150deg,
+    #101729 0%,
+    #15243b 30%,
+    #173548 70%,
+    #1a4458 85%,
+    #26a199 100%
+  );
 }
 </style>
