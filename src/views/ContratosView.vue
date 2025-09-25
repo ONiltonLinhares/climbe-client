@@ -6,9 +6,16 @@
   </div>
 </template>
 
-<script setup>
+<script>
 import NavBar from '@/components/NavBar.vue'
-import TabelaContratos from '@/components/TabelaContratos.vue'
+import TabelaContratos from '@/components/contratos/TabelaContratos.vue'
+
+export default {
+  components: {
+    NavBar,
+    TabelaContratos,
+  },
+}
 </script>
 
 <style scoped>
@@ -23,6 +30,7 @@ import TabelaContratos from '@/components/TabelaContratos.vue'
   min-width: 100vw;
   overflow-x: hidden;
 }
+
 .gradient-bg {
   background: linear-gradient(
     -150deg,

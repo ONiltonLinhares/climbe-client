@@ -42,7 +42,11 @@
         </div>
       </Transition>
 
-      <button type="submit" class="w-100 btn btn-acessar" :disabled="isLoading">
+      <button
+        type="submit"
+        class="w-100 btn btn-acessar"
+        :disabled="isLoading"
+      >
         <span
           v-if="isLoading"
           class="spinner-border spinner-border-sm"
@@ -57,7 +61,7 @@
 
       <div class="text-center mt-4 register-link">
         <p>É sócio e ainda não tem acesso?</p>
-        <a href="#" @click.prevent="emit('showRegister')" class="text-decoration-none"
+        <a href="#" @click.prevent="switchToRegisterView" class="text-decoration-none"
           >Clique aqui</a
         >
       </div>
@@ -65,68 +69,87 @@
   </div>
 </template>
 
-<script setup>
-import { ref, reactive } from 'vue'
+<script>
 import GoogleLoginButton from './GoogleLoginButton.vue'
 import { useAuthStore } from '@/stores/auth'
 
-const authStore = useAuthStore()
+export default {
+  components: {
+    GoogleLoginButton,
+  },
 
-const emit = defineEmits(['showRegister'])
+  emits: ['showRegister'],
 
-const formData = reactive({
-  email: '',
-  password: '',
-})
+  data() {
+    return {
+      formData: {
+        email: '',
+        password: '',
+      },
+      isLoading: false,
+      emailError: '',
+      passwordError: '',
+      generalError: '',
+      authStore: null,
+    }
+  },
 
-const isLoading = ref(false)
-const emailError = ref('')
-const passwordError = ref('')
-const generalError = ref('')
+  created() {
+    this.authStore = useAuthStore()
+  },
 
-const validateForm = () => {
-  emailError.value = ''
-  passwordError.value = ''
-  generalError.value = ''
-  let isValid = true
+  methods: {
+    switchToRegisterView() {
+      this.$emit('showRegister')
+    },
 
-  // VALIDAÇÃO INPUT EMAIL
-  if (!formData.email) {
-    emailError.value = 'O campo de email é obrigatório.'
-    isValid = false
-  } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-    emailError.value = 'Por favor, insira um endereço de email válido.'
-    isValid = false
-  }
-  // VALIDAÇÃO INPUT SENHA
-  if (!formData.password) {
-    passwordError.value = 'O campo de senha é obrigatório.'
-    isValid = false
-  } else if (formData.password.length < 4) {
-    passwordError.value = 'A senha deve ter pelo menos 4 caracteres.'
-    isValid = false
-  }
+    validateForm() {
+      this.emailError = ''
+      this.passwordError = ''
+      this.generalError = ''
+      let isValid = true
 
-  return isValid
-}
+      // VALIDAÇÃO INPUT EMAIL
+      if (!this.formData.email) {
+        this.emailError = 'O campo de email é obrigatório.'
+        isValid = false
+      } else if (!/\S+@\S+\.\S+/.test(this.formData.email)) {
+        this.emailError = 'Por favor, insira um endereço de email válido.'
+        isValid = false
+      }
+      // VALIDAÇÃO INPUT SENHA
+      if (!this.formData.password) {
+        this.passwordError = 'O campo de senha é obrigatório.'
+        isValid = false
+      } else if (this.formData.password.length < 4) {
+        this.passwordError = 'A senha deve ter pelo menos 4 caracteres.'
+        isValid = false
+      }
 
-// FUNÇÃO PARA ENVIAR O FORM PARA O BACKEND
-const handleSubmit = () => {
-  if (!validateForm()) {
-    return
-  }
+      return isValid
+    },
 
-  isLoading.value = false
+    // FUNÇÃO PARA ENVIAR O FORM PARA O BACKEND
+    async handleSubmit() {
+      if (!this.validateForm()) {
+        return
+      }
 
-  generalError.value = ''
+      this.isLoading = true
+      this.generalError = ''
 
-  if (formData.email === 'admin@admin.com' && formData.password === '0424') {
-    console.log('Login bem-sucedido:', formData)
-    authStore.login({ email: formData.email })
-  } else {
-    generalError.value = 'Credenciais inválidas. Por favor, tente novamente.'
-    isLoading.value = false
-  }
+      try {
+        await this.authStore.login(this.formData)
+        console.log('Login bem-sucedido!')
+      } catch (error) {
+        console.error('Falha no Submit:', error)
+        this.generalError = 'Credenciais inválidas. Por favor, tente novamente.'
+      } finally {
+        this.isLoading = false
+      }
+    },
+  },
+
 }
 </script>
 

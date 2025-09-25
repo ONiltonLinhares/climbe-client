@@ -73,95 +73,101 @@
 
       <div class="text-center mt-4 register-link">
         <p>Já possui uma conta?</p>
-        <a href="#" @click.prevent="emit('showLogin')" class="text-decoration-none">Clique aqui</a>
+        <a href="#" @click.prevent="switchToLogin" class="text-decoration-none">Clique aqui</a>
       </div>
     </form>
   </div>
 </template>
 
-<script setup>
-import { ref, reactive } from 'vue'
+<script>
+import { useAuthStore } from '@/stores/auth'
 
-const emit = defineEmits(['showRegister'])
+export default {
+  emits: ['showLogin', 'registerSuccess'],
 
-const formData = reactive({
-  fullName: '',
-  email: '',
-  password: '',
-})
+  data() {
+    return {
+      formData: {
+        fullName: '',
+        email: '',
+        password: '',
+      },
+      isLoading: false,
+      fullNameError: '',
+      emailError: '',
+      passwordError: '',
+      generalError: '',
+      authStore: null,
+    }
+  },
 
-const isLoading = ref(false)
-const fullNameError = ref('')
-const emailError = ref('')
-const passwordError = ref('')
-const generalError = ref('')
+  created() {
+    this.authStore = useAuthStore()
+  },
 
-function validateFullName() {
-  fullNameError.value = ''
-  const name = formData.fullName.trim()
-  if (!name) {
-    fullNameError.value = 'O campo de nome é obrigatório.'
-    return false
-  } else if (name.split(' ').length < 2) {
-    fullNameError.value = 'Por favor, insira seu nome completo.'
-    return false
-  } else if (!/^[a-zA-ZÀ-ÿ\s'-]+$/.test(name)) {
-    fullNameError.value = 'O nome deve conter apenas letras e espaços.'
-    return false
-  }
-  return true
-}
+  methods: {
+    switchToLogin() {
+      this.$emit('showLogin')
+    },
 
-function validateEmail() {
-  emailError.value = ''
-  if (!formData.email) {
-    emailError.value = 'O campo de email é obrigatório.'
-    return false
-  } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-    emailError.value = 'Por favor, insira um endereço de email válido.'
-    return false
-  }
-  return true
-}
+    validateForm() {
+      this.fullNameError = ''
+      this.emailError = ''
+      this.passwordError = ''
+      this.generalError = ''
+      let isValid = true
 
-function validatePassword() {
-  passwordError.value = ''
-  if (!formData.password) {
-    passwordError.value = 'O campo de senha é obrigatório.'
-    return false
-  } else if (formData.password.length < 4) {
-    passwordError.value = 'A senha deve ter pelo menos 4 caracteres.'
-    return false
-  }
-  return true
-}
+      const name = this.formData.fullName.trim()
+      if (!name) {
+        this.fullNameError = 'O campo de nome é obrigatório.'
+        isValid = false
+      } else if (name.split(' ').length < 2) {
+        this.fullNameError = 'Por favor, insira seu nome completo.'
+        isValid = false
+      }
 
-// --- FUNÇÃO DE SUBMISSÃO ---
+      if (!this.formData.email) {
+        this.emailError = 'O campo de email é obrigatório.'
+        isValid = false
+      } else if (!/\S+@\S+\.\S+/.test(this.formData.email)) {
+        this.emailError = 'Por favor, insira um endereço de email válido.'
+        isValid = false
+      }
 
-const handleSubmit = () => {
-  // Executa todas as validações antes de prosseguir
-  const isFormValid = [validateFullName(), validateEmail(), validatePassword()].every(Boolean) // Retorna true apenas se todas as validações retornarem true
+      if (!this.formData.password) {
+        this.passwordError = 'O campo de senha é obrigatório.'
+        isValid = false
+      } else if (this.formData.password.length < 4) {
+        this.passwordError = 'A senha deve ter pelo menos 4 caracteres.'
+        isValid = false
+      }
 
-  if (!isFormValid) {
-    console.log('Formulário de cadastro inválido.')
-    return
-  }
+      return isValid
+    },
 
-  isLoading.value = true
-  generalError.value = ''
+    async handleSubmit() {
 
-  // Simulação de envio para o backend
-  console.log('Formulário válido! Enviando dados para o backend:', formData)
-  setTimeout(() => {
-    // Aqui você trataria a resposta do backend
-    // Exemplo de sucesso:
-    // emit('registerSuccess');
+      if (!this.validateForm) {
+        console.log('Formulário de cadastro inválido.')
+        return
+      }
 
-    // Exemplo de erro (ex: email já cadastrado):
-    // generalError.value = 'Este email já está em uso.';
+      this.isLoading = true
+      this.generalError = ''
 
-    isLoading.value = false
-  }, 2000)
+      try {
+        await this.authStore.register(this.formData)
+        console.log(this.formData)
+      } catch (error) {
+        console.log("Erro: ", error)
+        this.generalError = error
+      } finally{
+        this.isLoading = false
+      }
+
+    },
+
+  },
 }
 </script>
 

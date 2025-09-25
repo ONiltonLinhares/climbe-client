@@ -23,13 +23,24 @@
   </div>
 </template>
 
-<script setup>
-import { ref } from 'vue'
+<script>
 import LoginForm from '@/components/auth/LoginForm.vue'
 import AnimatedText from '@/components/auth/AnimatedText.vue'
 import RegisterForm from '@/components/auth/RegisterForm.vue'
 
-const activeForm = ref('login')
+export default {
+  components: {
+    LoginForm,
+    AnimatedText,
+    RegisterForm,
+  },
+
+  data() {
+    return {
+      activeForm: 'login',
+    }
+  },
+}
 </script>
 
 <style scoped>
@@ -92,7 +103,6 @@ const activeForm = ref('login')
   align-items: center;
 }
 
-/* ESTILO DA DIVISÓRIA */
 .divider {
   width: 2px;
   align-self: stretch;
@@ -139,17 +149,12 @@ const activeForm = ref('login')
   justify-content: center;
 }
 
-/* CORREÇÃO (LIMPEZA): A animação 'pulse-glow' não estava sendo usada e foi removida. */
-
 @media (max-width: 992px) {
   .content-container {
     flex-direction: column;
     padding: 20px;
-    /* Adicionado para garantir que o formulário não fique espremido */
     max-width: 450px;
   }
-
-  /* CORREÇÃO: Adicionado para esconder o texto e a divisória em telas de celular/tablet */
   .text-column,
   .divider {
     display: none;
