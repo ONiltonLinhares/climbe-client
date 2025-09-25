@@ -17,7 +17,7 @@ export const useAuthStore = defineStore('auth', {
   actions: {
     async login(credentials) {
       try {
-        const responseData = await api.post('/auth/login', credentials)
+        const responseData = await api.post('/api/auth/login', credentials)
 
         const { user, token } = responseData
 
@@ -25,7 +25,7 @@ export const useAuthStore = defineStore('auth', {
         this.token = token
         localStorage.setItem('user', JSON.stringify(user))
         localStorage.setItem('token', token)
-        router.push(this.returnUrl || '/dashboard')
+        router.push(this.returnUrl || '/main')
       } catch (error) {
         console.error('Falha no login:', error)
         throw error

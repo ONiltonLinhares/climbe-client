@@ -42,7 +42,12 @@
         </div>
       </Transition>
 
-      <button type="submit" class="w-100 btn btn-acessar" :disabled="isLoading">
+      <button
+        type="submit"
+        @click.prevent="submit()"
+        class="w-100 btn btn-acessar"
+        :disabled="isLoading"
+      >
         <span
           v-if="isLoading"
           class="spinner-border spinner-border-sm"
@@ -122,7 +127,7 @@ export default {
     },
 
     // FUNÇÃO PARA ENVIAR O FORM PARA O BACKEND
-    async Submit() {
+    async submit() {
       if (!this.validateForm()) {
         return
       }
@@ -134,7 +139,7 @@ export default {
         await this.authStore.login(this.formData)
         console.log('Login bem-sucedido!')
       } catch (error) {
-        console.error('Falha no handleSubmit:', error)
+        console.error('Falha no Submit:', error)
         this.generalError = 'Credenciais inválidas. Por favor, tente novamente.'
       } finally {
         this.isLoading = false
