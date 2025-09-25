@@ -44,7 +44,6 @@
 
       <button
         type="submit"
-        @click.prevent="submit()"
         class="w-100 btn btn-acessar"
         :disabled="isLoading"
       >
@@ -95,6 +94,10 @@ export default {
     }
   },
 
+  created() {
+    this.authStore = useAuthStore()
+  },
+
   methods: {
     switchToRegisterView() {
       this.$emit('showRegister')
@@ -127,7 +130,7 @@ export default {
     },
 
     // FUNÇÃO PARA ENVIAR O FORM PARA O BACKEND
-    async submit() {
+    async handleSubmit() {
       if (!this.validateForm()) {
         return
       }
@@ -147,9 +150,6 @@ export default {
     },
   },
 
-  created() {
-    this.authStore = useAuthStore()
-  },
 }
 </script>
 

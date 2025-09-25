@@ -32,6 +32,15 @@ export const useAuthStore = defineStore('auth', {
       }
     },
 
+    async register(credentials) {
+      try {
+        await api.post('/api/auth/registro', credentials)
+      } catch (error){
+        console.log("Erro: ", error)
+        throw error
+      }
+    },
+
     logout() {
       this.user = null
       this.token = null

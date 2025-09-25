@@ -80,6 +80,8 @@
 </template>
 
 <script>
+import { useAuthStore } from '@/stores/auth'
+
 export default {
   emits: ['showLogin', 'registerSuccess'],
 
@@ -95,7 +97,12 @@ export default {
       emailError: '',
       passwordError: '',
       generalError: '',
+      authStore: null,
     }
+  },
+
+  created() {
+    this.authStore = useAuthStore()
   },
 
   methods: {
@@ -103,54 +110,44 @@ export default {
       this.$emit('showLogin')
     },
 
-    validateFullName() {
+    validateForm() {
       this.fullNameError = ''
+      this.emailError = ''
+      this.passwordError = ''
+      this.generalError = ''
+      let isValid = true
+
       const name = this.formData.fullName.trim()
       if (!name) {
         this.fullNameError = 'O campo de nome é obrigatório.'
-        return false
+        isValid = false
       } else if (name.split(' ').length < 2) {
         this.fullNameError = 'Por favor, insira seu nome completo.'
-        return false
-      } else if (!/^[a-zA-ZÀ-ÿ\s'-]+$/.test(name)) {
-        this.fullNameError = 'O nome deve conter apenas letras e espaços.'
-        return false
+        isValid = false
       }
-      return true
-    },
 
-    validateEmail() {
-      this.emailError = ''
       if (!this.formData.email) {
         this.emailError = 'O campo de email é obrigatório.'
-        return false
+        isValid = false
       } else if (!/\S+@\S+\.\S+/.test(this.formData.email)) {
         this.emailError = 'Por favor, insira um endereço de email válido.'
-        return false
+        isValid = false
       }
-      return true
-    },
 
-    validatePassword() {
-      this.passwordError = ''
       if (!this.formData.password) {
         this.passwordError = 'O campo de senha é obrigatório.'
-        return false
+        isValid = false
       } else if (this.formData.password.length < 4) {
         this.passwordError = 'A senha deve ter pelo menos 4 caracteres.'
-        return false
+        isValid = false
       }
-      return true
+
+      return isValid
     },
 
-    handleSubmit() {
-      const isFormValid = [
-        this.validateFullName(),
-        this.validateEmail(),
-        this.validatePassword(),
-      ].every(Boolean)
+    async handleSubmit() {
 
-      if (!isFormValid) {
+      if (!this.validateForm) {
         console.log('Formulário de cadastro inválido.')
         return
       }
@@ -158,18 +155,18 @@ export default {
       this.isLoading = true
       this.generalError = ''
 
-      console.log('Formulário válido! Enviando dados para o backend:', this.formData)
-      setTimeout(() => {
-        // Aqui você trataria a resposta do backend
-        // Exemplo de sucesso:
-        // this.$emit('registerSuccess'); // Note o uso de this.$emit
-
-        // Exemplo de erro (ex: email já cadastrado):
-        // this.generalError = 'Este email já está em uso.';
-
+      try {
+        await this.authStore.register(this.formData)
+        console.log(this.formData)
+      } catch (error) {
+        console.log("Erro: ", error)
+        this.generalError = error
+      } finally{
         this.isLoading = false
-      }, 2000)
+      }
+
     },
+
   },
 }
 </script>
