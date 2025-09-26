@@ -9,7 +9,7 @@ export const useAuthStore = defineStore('auth', {
   }),
 
   getters: {
-    isAuthenticated: (state) => !!state.token
+    isAuthenticated: (state) => !!state.token,
   },
 
   actions: {
@@ -29,8 +29,8 @@ export const useAuthStore = defineStore('auth', {
     async register(credentials) {
       try {
         await api.post('/auth/register', credentials)
-      } catch (error){
-        console.log("Erro: ", error)
+      } catch (error) {
+        console.log('Erro: ', error)
         throw error
       }
     },

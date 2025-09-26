@@ -42,11 +42,7 @@
         </div>
       </Transition>
 
-      <button
-        type="submit"
-        class="w-100 btn btn-acessar"
-        :disabled="isLoading"
-      >
+      <button type="submit" class="w-100 btn btn-acessar" :disabled="isLoading">
         <span
           v-if="isLoading"
           class="spinner-border spinner-border-sm"
@@ -149,7 +145,6 @@ export default {
       }
     },
   },
-
 }
 </script>
 

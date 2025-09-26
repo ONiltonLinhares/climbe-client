@@ -146,7 +146,6 @@ export default {
     },
 
     async handleSubmit() {
-
       if (!this.validateForm) {
         console.log('Formulário de cadastro inválido.')
         return
@@ -159,14 +158,12 @@ export default {
         await this.authStore.register(this.userData)
         console.log(this.userData)
       } catch (error) {
-        console.log("Erro: ", error)
+        console.log('Erro: ', error)
         this.generalError = error
-      } finally{
+      } finally {
         this.isLoading = false
       }
-
     },
-
   },
 }
 </script>
