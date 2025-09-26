@@ -11,7 +11,7 @@
           :class="{ 'is-invalid': emailError }"
           id="floatingEmail"
           placeholder=" "
-          v-model="formData.email"
+          v-model="userData.email"
           required
         />
         <label for="floatingEmail">Digite seu email</label>
@@ -27,7 +27,7 @@
           :class="{ 'is-invalid': passwordError }"
           id="floatingPassword"
           placeholder=" "
-          v-model="formData.password"
+          v-model="userData.password"
           required
         />
         <label for="floatingPassword">Digite sua senha</label>
@@ -82,7 +82,7 @@ export default {
 
   data() {
     return {
-      formData: {
+      userData: {
         email: '',
         password: '',
       },
@@ -110,18 +110,18 @@ export default {
       let isValid = true
 
       // VALIDAÇÃO INPUT EMAIL
-      if (!this.formData.email) {
+      if (!this.userData.email) {
         this.emailError = 'O campo de email é obrigatório.'
         isValid = false
-      } else if (!/\S+@\S+\.\S+/.test(this.formData.email)) {
+      } else if (!/\S+@\S+\.\S+/.test(this.userData.email)) {
         this.emailError = 'Por favor, insira um endereço de email válido.'
         isValid = false
       }
       // VALIDAÇÃO INPUT SENHA
-      if (!this.formData.password) {
+      if (!this.userData.password) {
         this.passwordError = 'O campo de senha é obrigatório.'
         isValid = false
-      } else if (this.formData.password.length < 4) {
+      } else if (this.userData.password.length < 4) {
         this.passwordError = 'A senha deve ter pelo menos 4 caracteres.'
         isValid = false
       }
@@ -139,7 +139,7 @@ export default {
       this.generalError = ''
 
       try {
-        await this.authStore.login(this.formData)
+        await this.authStore.login(this.userData)
         console.log('Login bem-sucedido!')
       } catch (error) {
         console.error('Falha no Submit:', error)

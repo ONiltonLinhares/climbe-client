@@ -11,7 +11,7 @@
           :class="{ 'is-invalid': fullNameError }"
           id="floatingName"
           placeholder=" "
-          v-model="formData.fullName"
+          v-model="userData.fullName"
           @blur="validateFullName"
           required
         />
@@ -28,7 +28,7 @@
           :class="{ 'is-invalid': emailError }"
           id="floatingEmail"
           placeholder=" "
-          v-model="formData.email"
+          v-model="userData.email"
           @blur="validateEmail"
           required
         />
@@ -45,7 +45,7 @@
           :class="{ 'is-invalid': passwordError }"
           id="floatingPassword"
           placeholder=" "
-          v-model="formData.password"
+          v-model="userData.password"
           @blur="validatePassword"
           required
         />
@@ -87,7 +87,7 @@ export default {
 
   data() {
     return {
-      formData: {
+      userData: {
         fullName: '',
         email: '',
         password: '',
@@ -117,7 +117,7 @@ export default {
       this.generalError = ''
       let isValid = true
 
-      const name = this.formData.fullName.trim()
+      const name = this.userData.fullName.trim()
       if (!name) {
         this.fullNameError = 'O campo de nome é obrigatório.'
         isValid = false
@@ -126,18 +126,18 @@ export default {
         isValid = false
       }
 
-      if (!this.formData.email) {
+      if (!this.userData.email) {
         this.emailError = 'O campo de email é obrigatório.'
         isValid = false
-      } else if (!/\S+@\S+\.\S+/.test(this.formData.email)) {
+      } else if (!/\S+@\S+\.\S+/.test(this.userData.email)) {
         this.emailError = 'Por favor, insira um endereço de email válido.'
         isValid = false
       }
 
-      if (!this.formData.password) {
+      if (!this.userData.password) {
         this.passwordError = 'O campo de senha é obrigatório.'
         isValid = false
-      } else if (this.formData.password.length < 4) {
+      } else if (this.userData.password.length < 4) {
         this.passwordError = 'A senha deve ter pelo menos 4 caracteres.'
         isValid = false
       }
@@ -156,8 +156,8 @@ export default {
       this.generalError = ''
 
       try {
-        await this.authStore.register(this.formData)
-        console.log(this.formData)
+        await this.authStore.register(this.userData)
+        console.log(this.userData)
       } catch (error) {
         console.log("Erro: ", error)
         this.generalError = error
