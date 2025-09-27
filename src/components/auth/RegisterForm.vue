@@ -66,8 +66,8 @@
       </button>
 
       <Transition name="fade-form-element">
-        <div v-if="generalError" class="alert alert-danger mt-3">
-          {{ generalError }}
+        <div v-if="alertaUser" class="alert alert-danger mt-3">
+          {{ alertaUser }}
         </div>
       </Transition>
 
@@ -96,7 +96,7 @@ export default {
       fullNameError: '',
       emailError: '',
       passwordError: '',
-      generalError: '',
+      alertaUser: '',
       authStore: null,
     }
   },
@@ -114,7 +114,7 @@ export default {
       this.fullNameError = ''
       this.emailError = ''
       this.passwordError = ''
-      this.generalError = ''
+      this.alertaUser = ''
       let isValid = true
 
       const name = this.userData.fullName.trim()
@@ -152,14 +152,15 @@ export default {
       }
 
       this.isLoading = true
-      this.generalError = ''
+      this.alertaUser = ''
 
       try {
         await this.authStore.register(this.userData)
+        this.alertaUser = 'Acesso solicitado!'
         console.log(this.userData)
       } catch (error) {
         console.log('Erro: ', error)
-        this.generalError = error
+        this.alertaUser = error
       } finally {
         this.isLoading = false
       }

@@ -26,6 +26,22 @@ export const useAuthStore = defineStore('auth', {
       }
     },
 
+    async loginComGoogle(tokenGoogle) {
+      try {
+        const requestBody = {
+          token: tokenGoogle
+        }
+        const responseData = await api.post('/auth/login-google', requestBody)
+        const token = responseData
+        this.token = token
+        localStorage.setItem('token', token)
+        router.push(this.returnUrl || '/main')
+      } catch (error) {
+        console.log(error)
+        throw error
+      }
+    },
+
     async register(credentials) {
       try {
         await api.post('/auth/register', credentials)

@@ -37,8 +37,8 @@
       </div>
 
       <Transition name="fade-form-element">
-        <div v-if="generalError" class="alert alert-danger mt-3">
-          {{ generalError }}
+        <div v-if="alertaUser" class="alert alert-danger mt-3">
+          {{ alertaUser }}
         </div>
       </Transition>
 
@@ -85,7 +85,7 @@ export default {
       isLoading: false,
       emailError: '',
       passwordError: '',
-      generalError: '',
+      alertaUser: '',
       authStore: null,
     }
   },
@@ -102,7 +102,7 @@ export default {
     validateForm() {
       this.emailError = ''
       this.passwordError = ''
-      this.generalError = ''
+      this.alertaUser = ''
       let isValid = true
 
       // VALIDAÇÃO INPUT EMAIL
@@ -132,14 +132,14 @@ export default {
       }
 
       this.isLoading = true
-      this.generalError = ''
+      this.alertaUser = ''
 
       try {
         await this.authStore.login(this.userData)
         console.log('Login bem-sucedido!')
       } catch (error) {
         console.error('Falha no Submit:', error)
-        this.generalError = 'Credenciais inválidas. Por favor, tente novamente.'
+        this.alertaUser = 'Credenciais inválidas. Por favor, tente novamente.'
       } finally {
         this.isLoading = false
       }
