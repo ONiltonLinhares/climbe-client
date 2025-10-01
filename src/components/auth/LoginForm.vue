@@ -11,7 +11,7 @@
           :class="{ 'is-invalid': emailError }"
           id="floatingEmail"
           placeholder=" "
-          v-model="formData.email"
+          v-model="userData.email"
           required
         />
         <label for="floatingEmail">Digite seu email</label>
@@ -27,7 +27,7 @@
           :class="{ 'is-invalid': passwordError }"
           id="floatingPassword"
           placeholder=" "
-          v-model="formData.password"
+          v-model="userData.password"
           required
         />
         <label for="floatingPassword">Digite sua senha</label>
@@ -37,16 +37,12 @@
       </div>
 
       <Transition name="fade-form-element">
-        <div v-if="generalError" class="alert alert-danger mt-3">
-          {{ generalError }}
+        <div v-if="alertaUser" class="alert alert-danger mt-3">
+          {{ alertaUser }}
         </div>
       </Transition>
 
-      <button
-        type="submit"
-        class="w-100 btn btn-acessar"
-        :disabled="isLoading"
-      >
+      <button type="submit" class="w-100 btn btn-acessar" :disabled="isLoading">
         <span
           v-if="isLoading"
           class="spinner-border spinner-border-sm"
@@ -82,14 +78,14 @@ export default {
 
   data() {
     return {
-      formData: {
+      userData: {
         email: '',
         password: '',
       },
       isLoading: false,
       emailError: '',
       passwordError: '',
-      generalError: '',
+      alertaUser: '',
       authStore: null,
     }
   },
@@ -106,22 +102,22 @@ export default {
     validateForm() {
       this.emailError = ''
       this.passwordError = ''
-      this.generalError = ''
+      this.alertaUser = ''
       let isValid = true
 
       // VALIDAÇÃO INPUT EMAIL
-      if (!this.formData.email) {
+      if (!this.userData.email) {
         this.emailError = 'O campo de email é obrigatório.'
         isValid = false
-      } else if (!/\S+@\S+\.\S+/.test(this.formData.email)) {
+      } else if (!/\S+@\S+\.\S+/.test(this.userData.email)) {
         this.emailError = 'Por favor, insira um endereço de email válido.'
         isValid = false
       }
       // VALIDAÇÃO INPUT SENHA
-      if (!this.formData.password) {
+      if (!this.userData.password) {
         this.passwordError = 'O campo de senha é obrigatório.'
         isValid = false
-      } else if (this.formData.password.length < 4) {
+      } else if (this.userData.password.length < 4) {
         this.passwordError = 'A senha deve ter pelo menos 4 caracteres.'
         isValid = false
       }
@@ -136,20 +132,19 @@ export default {
       }
 
       this.isLoading = true
-      this.generalError = ''
+      this.alertaUser = ''
 
       try {
-        await this.authStore.login(this.formData)
+        await this.authStore.login(this.userData)
         console.log('Login bem-sucedido!')
       } catch (error) {
         console.error('Falha no Submit:', error)
-        this.generalError = 'Credenciais inválidas. Por favor, tente novamente.'
+        this.alertaUser = 'Credenciais inválidas. Por favor, tente novamente.'
       } finally {
         this.isLoading = false
       }
     },
   },
-
 }
 </script>
 

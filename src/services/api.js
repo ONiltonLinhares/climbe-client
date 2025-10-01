@@ -1,17 +1,11 @@
 import { useAuthStore } from '@/stores/auth'
 import router from '@/router'
 
-const API_BASE_URL = 'http://localhost:3000'
+const API_BASE_URL = 'https://climbe-backend-mz1c.onrender.com/api'
 
-/**
- * @param {string} endpoint
- * @param {RequestInit} options
- * @returns {Promise<any>}
- */
 async function apiFetch(endpoint, options = {}) {
   const authStore = useAuthStore()
 
-  // Monta os cabeçalhos, incluindo o token JWT se estiver disponível
   const headers = {
     'Content-Type': 'application/json',
     Accept: 'application/json',
@@ -29,19 +23,18 @@ async function apiFetch(endpoint, options = {}) {
 
   const response = await fetch(`${API_BASE_URL}${endpoint}`, config)
 
-  // Se a resposta for 401 (Não Autorizado), faz o logout e redireciona
   if (response.status === 401) {
     authStore.logout()
     router.push('/')
-    throw new Error('Sessão expirada. Por favor, faça login novamente.')
+    throw new Error('Sua sessão expirou. Por favor, faça login novamente.')
   }
 
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({}))
-    throw new Error(errorData.message || response.statusText)
+    throw new Error(errorData.message || `Erro de servidor: ${response.status}`)
   }
 
-  if (response.status === 204 || response.headers.get('content-length') === '0') {
+  if (response.status === 204) {
     return null
   }
 

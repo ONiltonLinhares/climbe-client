@@ -6,7 +6,7 @@
 
 <script>
 import { GoogleLogin } from 'vue3-google-login'
-import { jwtDecode } from 'jwt-decode'
+import { useAuthStore } from '@/stores/auth'
 
 export default {
   components: {
@@ -15,19 +15,10 @@ export default {
   emits: ['loginSuccess'],
 
   methods: {
-    // Função responsável pelo login e resposta do google
     handleLoginSuccess(response) {
-      console.log('Resposta do Google recebida:', response)
-
-      if (response?.credential) {
-        try {
-          const userData = jwtDecode(response.credential)
-          console.log('Login com Google bem-sucedido:', userData)
-          this.$emit('loginSuccess', userData)
-        } catch (error) {
-          console.error('Falha ao decodificar JWT:', error)
-        }
-      }
+      const authStore = useAuthStore()
+      const tokenGoogle = response.credential
+      authStore.loginComGoogle(tokenGoogle)
     },
   },
 }
