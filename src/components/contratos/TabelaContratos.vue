@@ -1,8 +1,6 @@
 <template>
   <div class="container-fluid main-container">
-    <div>
-      
-    </div>
+    <div></div>
     <table class="table table-dark table-hover table-borderless">
       <thead class="">
         <tr>
@@ -29,15 +27,13 @@
 <script>
 export default {
   name: 'TabelaContratos',
-  
+
   props: {
     items: {
       type: Array,
       required: true,
     },
   },
- 
-  
 }
 </script>
 
@@ -53,6 +49,5 @@ export default {
 }
 .table {
   background-color: transparent;
-  
 }
 </style>
