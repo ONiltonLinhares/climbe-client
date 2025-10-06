@@ -248,7 +248,7 @@ export default {}
 
 .main-navigation {
   margin-right: auto;
-  margin-left: 2rem;
+  margin-left: auto;
   display: flex;
   gap: 1rem;
 }
