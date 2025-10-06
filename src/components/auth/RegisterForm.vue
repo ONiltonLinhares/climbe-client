@@ -144,20 +144,33 @@ export default {
     },
 
     isValidCpf(cpf) {
-      if (!cpf) return false
-      const cpfDigits = cpf.replace(/\D/g, '')
-      if (cpfDigits.length !== 11 || /^(\d)\1{10}$/.test(cpfDigits)) return false
-      let sum = 0, remainder
-      for (let i = 1; i <= 9; i++) sum += parseInt(cpfDigits.substring(i - 1, i)) * (11 - i)
-      remainder = (sum * 10) % 11
-      if (remainder === 10 || remainder === 11) remainder = 0
-      if (remainder !== parseInt(cpfDigits.substring(9, 10))) return false
-      sum = 0
-      for (let i = 1; i <= 10; i++) sum += parseInt(cpfDigits.substring(i - 1, i)) * (12 - i)
-      remainder = (sum * 10) % 11
-      if (remainder === 10 || remainder === 11) remainder = 0
-      if (remainder !== parseInt(cpfDigits.substring(10, 11))) return false
-      return true
+      if (!cpf) return false;
+      const cpfDigits = cpf.trim().replace(/\D/g, '');
+      if (cpfDigits.length !== 11 || /^(\d)\1{10}$/.test(cpfDigits)) return false;
+
+      let sum = 0;
+      for (let i = 0; i < 9; i++) {
+        sum += parseInt(cpfDigits.charAt(i)) * (10 - i);
+      }
+      let remainder = sum % 11;
+      let digit1 = remainder < 2 ? 0 : 11 - remainder;
+
+      if (digit1 !== parseInt(cpfDigits.charAt(9))) {
+        return false;
+      }
+
+      sum = 0;
+      for (let i = 0; i < 10; i++) {
+        sum += parseInt(cpfDigits.charAt(i)) * (11 - i);
+      }
+      remainder = sum % 11;
+      let digit2 = remainder < 2 ? 0 : 11 - remainder;
+
+      if (digit2 !== parseInt(cpfDigits.charAt(10))) {
+        return false;
+      }
+
+      return true;
     },
 
     validateForm() {
@@ -189,7 +202,6 @@ export default {
         this.isLoading = false
       }
     },
-
   },
 }
 </script>
