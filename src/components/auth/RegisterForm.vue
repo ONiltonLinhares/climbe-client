@@ -17,7 +17,7 @@
       <div class="form-group mb-3">
         <input type="text" class="form-control" :class="{ 'is-invalid': cpfError }" id="floatingCpf" placeholder=" "
           v-model="userData.cpf" @input="onCpfInput" @blur="validateCpf" maxlength="14" required />
-        <label for="floatingCpf">Digite seu Cpf</label>
+        <label for="floatingCpf">Digite seu cpf</label>
         <div v-if="cpfError" class="invalid-feedback">
           {{ cpfError }}
         </div>
