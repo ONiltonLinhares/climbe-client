@@ -2,6 +2,7 @@
   <div class="container gradient-bg">
     <NavBar />
     <h2 class="text-white">Contratos</h2>
+
     <TabelaContratos :items="items" />
   </div>
 </template>
