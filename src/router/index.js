@@ -35,11 +35,9 @@ router.beforeEach((to, from, next) => {
   const authStore = useAuthStore()
 
   if (to.meta.requiresAuth && !authStore.isAuthenticated) {
-    // Se o usuário não estiver autenticado, redireciona para a página de login
     console.log('Acesso bloqueado.')
     next({ name: 'home' })
   } else {
-    // Se a rota não requer autenticação ou se o usuário já está logado, permite o acesso
     next()
   }
 })
