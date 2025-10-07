@@ -5,15 +5,8 @@
       <h2 class="form-title mb-4">Portal do Sócio</h2>
 
       <div class="form-group mb-3">
-        <input
-          type="email"
-          class="form-control"
-          :class="{ 'is-invalid': emailError }"
-          id="floatingEmail"
-          placeholder=" "
-          v-model="userData.email"
-          required
-        />
+        <input type="email" class="form-control" :class="{ 'is-invalid': emailError }" id="floatingEmail"
+          placeholder=" " v-model="userData.email" required />
         <label for="floatingEmail">Digite seu email</label>
         <div v-if="emailError" class="invalid-feedback">
           {{ emailError }}
@@ -21,15 +14,8 @@
       </div>
 
       <div class="form-group mb-4">
-        <input
-          type="password"
-          class="form-control"
-          :class="{ 'is-invalid': passwordError }"
-          id="floatingPassword"
-          placeholder=" "
-          v-model="userData.password"
-          required
-        />
+        <input type="password" class="form-control" :class="{ 'is-invalid': passwordError }" id="floatingPassword"
+          placeholder=" " v-model="userData.password" required />
         <label for="floatingPassword">Digite sua senha</label>
         <div v-if="passwordError" class="invalid-feedback">
           {{ passwordError }}
@@ -43,12 +29,7 @@
       </Transition>
 
       <button type="submit" class="w-100 btn btn-acessar" :disabled="isLoading">
-        <span
-          v-if="isLoading"
-          class="spinner-border spinner-border-sm"
-          role="status"
-          aria-hidden="true"
-        ></span>
+        <span v-if="isLoading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
         {{ isLoading ? 'ACESSANDO...' : 'ACESSAR' }}
       </button>
       <div class="text-center mt-4">
@@ -57,9 +38,7 @@
 
       <div class="text-center mt-4 register-link">
         <p>É sócio e ainda não tem acesso?</p>
-        <a href="#" @click.prevent="switchToRegisterView" class="text-decoration-none"
-          >Clique aqui</a
-        >
+        <a href="#" @click.prevent="switchToRegisterView" class="text-decoration-none">Clique aqui</a>
       </div>
     </form>
   </div>
@@ -136,7 +115,6 @@ export default {
 
       try {
         await this.authStore.login(this.userData)
-        console.log('Login bem-sucedido!')
       } catch (error) {
         console.error('Falha no Submit:', error)
         this.alertaUser = 'Credenciais inválidas. Por favor, tente novamente.'
@@ -147,7 +125,6 @@ export default {
   },
 }
 </script>
-
 <style scoped>
 .login-form-container {
   padding: 20px;
@@ -174,16 +151,18 @@ export default {
 .form-group {
   position: relative;
   width: 100%;
+  margin-bottom: 2.5rem;
 }
 
 .form-control {
   background-color: rgba(255, 255, 255, 0.2);
   border: 1px solid rgba(255, 255, 255, 0.4);
   color: #fff;
-  padding: 1rem 1.25rem;
+  padding: 1.5rem 1.25rem 0.5rem 1.25rem;
   height: auto;
   border-radius: 8px;
   transition: all 0.3s ease;
+  font-size: 1.25rem;
 }
 
 .form-control::placeholder {
@@ -199,23 +178,28 @@ export default {
 
 .form-group label {
   position: absolute;
-  top: 50%;
   left: 1.25rem;
-  transform: translateY(-50%);
+  top: 1.1rem;
   color: rgba(255, 255, 255, 0.7);
   pointer-events: none;
   transition: all 0.3s ease;
+  font-size: 1.1rem;
+  background: transparent;
+  padding: 0 0.25rem;
+  z-index: 2;
 }
 
-.form-control:focus + label {
-  top: 10px;
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.8);
-  transform: translateY(0);
+.form-control:focus+label,
+.form-control:not(:placeholder-shown)+label {
+  top: 0.3rem;
+  left: 1.1rem;
+  font-size: 0.9rem;
+  padding: 0 0.25rem;
+  z-index: 3;
 }
 
-.form-control:not(:placeholder-shown) + label {
-  opacity: 0;
+.form-control:placeholder-shown+label {
+  opacity: 1;
 }
 
 .btn-acessar {
