@@ -8,7 +8,7 @@
         <input type="text" class="form-control" :class="{ 'is-invalid': nome_completoError }" id="floatingName"
           placeholder=" " v-model="userData.nome_completo" @blur="validatenome_completo" @input="clearNomeError"
           required />
-        <label for="floatingName">Nome completo</label>
+        <label for="floatingName">Digite seu nome completo</label>
         <div v-if="nome_completoError" class="invalid-feedback">
           {{ nome_completoError }}
         </div>
@@ -17,7 +17,7 @@
       <div class="form-group mb-3">
         <input type="text" class="form-control" :class="{ 'is-invalid': cpfError }" id="floatingCpf" placeholder=" "
           v-model="userData.cpf" @input="onCpfInput" @blur="validateCpf" maxlength="14" required />
-        <label for="floatingCpf">CPF</label>
+        <label for="floatingCpf">Digite seu Cpf</label>
         <div v-if="cpfError" class="invalid-feedback">
           {{ cpfError }}
         </div>
