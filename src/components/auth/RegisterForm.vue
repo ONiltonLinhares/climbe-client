@@ -5,33 +5,26 @@
       <h2 class="form-title mb-4">Criar Acesso</h2>
 
       <div class="form-group mb-3">
-        <input
-          type="text"
-          class="form-control"
-          :class="{ 'is-invalid': fullNameError }"
-          id="floatingName"
-          placeholder=" "
-          v-model="userData.fullName"
-          @blur="validateFullName"
-          required
-        />
+        <input type="text" class="form-control" :class="{ 'is-invalid': nome_completoError }" id="floatingName"
+          placeholder=" " v-model="userData.nome_completo" @blur="validatenome_completo" required />
         <label for="floatingName">Nome completo</label>
-        <div v-if="fullNameError" class="invalid-feedback">
-          {{ fullNameError }}
+        <div v-if="nome_completoError" class="invalid-feedback">
+          {{ nome_completoError }}
         </div>
       </div>
 
       <div class="form-group mb-3">
-        <input
-          type="email"
-          class="form-control"
-          :class="{ 'is-invalid': emailError }"
-          id="floatingEmail"
-          placeholder=" "
-          v-model="userData.email"
-          @blur="validateEmail"
-          required
-        />
+        <input type="text" class="form-control" :class="{ 'is-invalid': cpfError }" id="floatingCpf" placeholder=" "
+          v-model="userData.cpf" @input="formatCpf" @blur="validateCpf" maxlength="14" required />
+        <label for="floatingCpf">CPF</label>
+        <div v-if="cpfError" class="invalid-feedback">
+          {{ cpfError }}
+        </div>
+      </div>
+
+      <div class="form-group mb-3">
+        <input type="email" class="form-control" :class="{ 'is-invalid': emailError }" id="floatingEmail"
+          placeholder=" " v-model="userData.email" @blur="validateEmail" required />
         <label for="floatingEmail">Digite seu email</label>
         <div v-if="emailError" class="invalid-feedback">
           {{ emailError }}
@@ -39,29 +32,16 @@
       </div>
 
       <div class="form-group mb-4">
-        <input
-          type="password"
-          class="form-control"
-          :class="{ 'is-invalid': passwordError }"
-          id="floatingPassword"
-          placeholder=" "
-          v-model="userData.password"
-          @blur="validatePassword"
-          required
-        />
-        <label for="floatingPassword">Crie uma senha</label>
-        <div v-if="passwordError" class="invalid-feedback">
-          {{ passwordError }}
+        <input type="password" class="form-control" :class="{ 'is-invalid': senhaError }" id="floatingsenha"
+          placeholder=" " v-model="userData.senha" @blur="validatesenha" required />
+        <label for="floatingsenha">Crie uma senha</label>
+        <div v-if="senhaError" class="invalid-feedback">
+          {{ senhaError }}
         </div>
       </div>
 
       <button type="submit" class="w-100 btn btn-acessar" :disabled="isLoading">
-        <span
-          v-if="isLoading"
-          class="spinner-border spinner-border-sm"
-          role="status"
-          aria-hidden="true"
-        ></span>
+        <span v-if="isLoading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
         {{ isLoading ? 'SOLICITANDO...' : 'SOLICITAR ACESSO' }}
       </button>
 
@@ -88,14 +68,16 @@ export default {
   data() {
     return {
       userData: {
-        fullName: '',
+        nome_completo: '',
+        cpf: '',
         email: '',
-        password: '',
+        senha: '',
       },
       isLoading: false,
-      fullNameError: '',
+      nome_completoError: '',
+      cpfError: '',
       emailError: '',
-      passwordError: '',
+      senhaError: '',
       alertaUser: '',
       authStore: null,
     }
@@ -110,43 +92,98 @@ export default {
       this.$emit('showLogin')
     },
 
-    validateForm() {
-      this.fullNameError = ''
-      this.emailError = ''
-      this.passwordError = ''
-      this.alertaUser = ''
-      let isValid = true
-
-      const name = this.userData.fullName.trim()
+    validatenome_completo() {
+      this.nome_completoError = ''
+      const name = this.userData.nome_completo.trim()
       if (!name) {
-        this.fullNameError = 'O campo de nome é obrigatório.'
-        isValid = false
+        this.nome_completoError = 'O campo de nome é obrigatório.'
       } else if (name.split(' ').length < 2) {
-        this.fullNameError = 'Por favor, insira seu nome completo.'
-        isValid = false
+        this.nome_completoError = 'Por favor, insira seu nome completo.'
       }
+    },
 
+    validateEmail() {
+      this.emailError = ''
       if (!this.userData.email) {
         this.emailError = 'O campo de email é obrigatório.'
-        isValid = false
       } else if (!/\S+@\S+\.\S+/.test(this.userData.email)) {
         this.emailError = 'Por favor, insira um endereço de email válido.'
-        isValid = false
+      }
+    },
+
+    validatesenha() {
+      this.senhaError = ''
+      if (!this.userData.senha) {
+        this.senhaError = 'O campo de senha é obrigatório.'
+      } else if (this.userData.senha.length < 4) {
+        this.senhaError = 'A senha deve ter pelo menos 4 caracteres.'
+      }
+    },
+
+    validateCpf() {
+      this.cpfError = ''
+      if (!this.userData.cpf) {
+        this.cpfError = 'O campo de CPF é obrigatório.'
+      } else if (!this.isValidCpf(this.userData.cpf)) {
+        this.cpfError = 'Por favor, insira um CPF válido.'
+      }
+    },
+
+    formatCpf() {
+      let digits = this.userData.cpf.replace(/\D/g, '')
+      if (digits.length > 11) digits = digits.slice(0, 11)
+
+      if (digits.length > 9) {
+        digits = `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6, 9)}-${digits.slice(9)}`
+      } else if (digits.length > 6) {
+        digits = `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6)}`
+      } else if (digits.length > 3) {
+        digits = `${digits.slice(0, 3)}.${digits.slice(3)}`
+      }
+      this.userData.cpf = digits
+    },
+
+    isValidCpf(cpf) {
+      if (!cpf) return false;
+      const cpfDigits = cpf.trim().replace(/\D/g, '');
+      if (cpfDigits.length !== 11 || /^(\d)\1{10}$/.test(cpfDigits)) return false;
+
+      let sum = 0;
+      for (let i = 0; i < 9; i++) {
+        sum += parseInt(cpfDigits.charAt(i)) * (10 - i);
+      }
+      let remainder = sum % 11;
+      let digit1 = remainder < 2 ? 0 : 11 - remainder;
+
+      if (digit1 !== parseInt(cpfDigits.charAt(9))) {
+        return false;
       }
 
-      if (!this.userData.password) {
-        this.passwordError = 'O campo de senha é obrigatório.'
-        isValid = false
-      } else if (this.userData.password.length < 4) {
-        this.passwordError = 'A senha deve ter pelo menos 4 caracteres.'
-        isValid = false
+      sum = 0;
+      for (let i = 0; i < 10; i++) {
+        sum += parseInt(cpfDigits.charAt(i)) * (11 - i);
+      }
+      remainder = sum % 11;
+      let digit2 = remainder < 2 ? 0 : 11 - remainder;
+
+      if (digit2 !== parseInt(cpfDigits.charAt(10))) {
+        return false;
       }
 
-      return isValid
+      return true;
+    },
+
+    validateForm() {
+      this.validatenome_completo()
+      this.validateCpf()
+      this.validateEmail()
+      this.validatesenha()
+
+      return !this.nome_completoError && !this.cpfError && !this.emailError && !this.senhaError;
     },
 
     async handleSubmit() {
-      if (!this.validateForm) {
+      if (!this.validateForm()) {
         console.log('Formulário de cadastro inválido.')
         return
       }
@@ -160,7 +197,7 @@ export default {
         console.log(this.userData)
       } catch (error) {
         console.log('Erro: ', error)
-        this.alertaUser = error
+        this.alertaUser = error.message || 'Ocorreu um erro ao solicitar o acesso.'
       } finally {
         this.isLoading = false
       }
@@ -228,15 +265,16 @@ export default {
   transition: all 0.3s ease;
 }
 
-.form-control:focus + label {
+.form-control:focus+label,
+.form-control:not(:placeholder-shown)+label {
   top: 10px;
   font-size: 0.75rem;
   color: rgba(255, 255, 255, 0.8);
   transform: translateY(0);
 }
 
-.form-control:not(:placeholder-shown) + label {
-  opacity: 0;
+.form-control:not(:placeholder-shown)+label {
+  opacity: 1;
 }
 
 .btn-acessar {
