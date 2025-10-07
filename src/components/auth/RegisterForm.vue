@@ -5,8 +5,16 @@
       <h2 class="form-title mb-4">Criar Acesso</h2>
 
       <div class="form-group mb-3">
-        <input type="text" class="form-control" :class="{ 'is-invalid': nome_completoError }" id="floatingName"
-          placeholder=" " v-model="userData.nome_completo" @blur="validatenome_completo" required />
+        <input
+          type="text"
+          class="form-control"
+          :class="{ 'is-invalid': nome_completoError }"
+          id="floatingName"
+          placeholder=" "
+          v-model="userData.nome_completo"
+          @blur="validatenome_completo"
+          required
+        />
         <label for="floatingName">Nome completo</label>
         <div v-if="nome_completoError" class="invalid-feedback">
           {{ nome_completoError }}
@@ -14,8 +22,18 @@
       </div>
 
       <div class="form-group mb-3">
-        <input type="text" class="form-control" :class="{ 'is-invalid': cpfError }" id="floatingCpf" placeholder=" "
-          v-model="userData.cpf" @input="formatCpf" @blur="validateCpf" maxlength="14" required />
+        <input
+          type="text"
+          class="form-control"
+          :class="{ 'is-invalid': cpfError }"
+          id="floatingCpf"
+          placeholder=" "
+          v-model="userData.cpf"
+          @input="formatCpf"
+          @blur="validateCpf"
+          maxlength="14"
+          required
+        />
         <label for="floatingCpf">CPF</label>
         <div v-if="cpfError" class="invalid-feedback">
           {{ cpfError }}
@@ -23,8 +41,16 @@
       </div>
 
       <div class="form-group mb-3">
-        <input type="email" class="form-control" :class="{ 'is-invalid': emailError }" id="floatingEmail"
-          placeholder=" " v-model="userData.email" @blur="validateEmail" required />
+        <input
+          type="email"
+          class="form-control"
+          :class="{ 'is-invalid': emailError }"
+          id="floatingEmail"
+          placeholder=" "
+          v-model="userData.email"
+          @blur="validateEmail"
+          required
+        />
         <label for="floatingEmail">Digite seu email</label>
         <div v-if="emailError" class="invalid-feedback">
           {{ emailError }}
@@ -32,8 +58,16 @@
       </div>
 
       <div class="form-group mb-4">
-        <input type="password" class="form-control" :class="{ 'is-invalid': senhaError }" id="floatingsenha"
-          placeholder=" " v-model="userData.senha" @blur="validatesenha" required />
+        <input
+          type="password"
+          class="form-control"
+          :class="{ 'is-invalid': senhaError }"
+          id="floatingsenha"
+          placeholder=" "
+          v-model="userData.senha"
+          @blur="validatesenha"
+          required
+        />
         <label for="floatingsenha">Crie uma senha</label>
         <div v-if="senhaError" class="invalid-feedback">
           {{ senhaError }}
@@ -41,7 +75,12 @@
       </div>
 
       <button type="submit" class="w-100 btn btn-acessar" :disabled="isLoading">
-        <span v-if="isLoading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+        <span
+          v-if="isLoading"
+          class="spinner-border spinner-border-sm"
+          role="status"
+          aria-hidden="true"
+        ></span>
         {{ isLoading ? 'SOLICITANDO...' : 'SOLICITAR ACESSO' }}
       </button>
 
@@ -144,33 +183,33 @@ export default {
     },
 
     isValidCpf(cpf) {
-      if (!cpf) return false;
-      const cpfDigits = cpf.trim().replace(/\D/g, '');
-      if (cpfDigits.length !== 11 || /^(\d)\1{10}$/.test(cpfDigits)) return false;
+      if (!cpf) return false
+      const cpfDigits = cpf.trim().replace(/\D/g, '')
+      if (cpfDigits.length !== 11 || /^(\d)\1{10}$/.test(cpfDigits)) return false
 
-      let sum = 0;
+      let sum = 0
       for (let i = 0; i < 9; i++) {
-        sum += parseInt(cpfDigits.charAt(i)) * (10 - i);
+        sum += parseInt(cpfDigits.charAt(i)) * (10 - i)
       }
-      let remainder = sum % 11;
-      let digit1 = remainder < 2 ? 0 : 11 - remainder;
+      let remainder = sum % 11
+      let digit1 = remainder < 2 ? 0 : 11 - remainder
 
       if (digit1 !== parseInt(cpfDigits.charAt(9))) {
-        return false;
+        return false
       }
 
-      sum = 0;
+      sum = 0
       for (let i = 0; i < 10; i++) {
-        sum += parseInt(cpfDigits.charAt(i)) * (11 - i);
+        sum += parseInt(cpfDigits.charAt(i)) * (11 - i)
       }
-      remainder = sum % 11;
-      let digit2 = remainder < 2 ? 0 : 11 - remainder;
+      remainder = sum % 11
+      let digit2 = remainder < 2 ? 0 : 11 - remainder
 
       if (digit2 !== parseInt(cpfDigits.charAt(10))) {
-        return false;
+        return false
       }
 
-      return true;
+      return true
     },
 
     validateForm() {
@@ -179,7 +218,7 @@ export default {
       this.validateEmail()
       this.validatesenha()
 
-      return !this.nome_completoError && !this.cpfError && !this.emailError && !this.senhaError;
+      return !this.nome_completoError && !this.cpfError && !this.emailError && !this.senhaError
     },
 
     async handleSubmit() {
@@ -265,15 +304,15 @@ export default {
   transition: all 0.3s ease;
 }
 
-.form-control:focus+label,
-.form-control:not(:placeholder-shown)+label {
+.form-control:focus + label,
+.form-control:not(:placeholder-shown) + label {
   top: 10px;
   font-size: 0.75rem;
   color: rgba(255, 255, 255, 0.8);
   transform: translateY(0);
 }
 
-.form-control:not(:placeholder-shown)+label {
+.form-control:not(:placeholder-shown) + label {
   opacity: 1;
 }
 
