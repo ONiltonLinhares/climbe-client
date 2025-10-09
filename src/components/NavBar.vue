@@ -132,7 +132,7 @@
                   aria-labelledby="navbarDropdownMenuLink"
                 >
                   <li><a class="dropdown-item" href="#">Cadastrar Empresa</a></li>
-                  <li><a class="dropdown-item" href="#">Cadastrar Sócio</a></li>
+                  <li><a class="dropdown-item" href="/CadastroUsuario">Cadastrar Sócio</a></li>
                   <li><a class="dropdown-item" href="#">Cadastrar Representante</a></li>
                 </ul>
               </li>
@@ -283,7 +283,7 @@ export default {}
 
 .nav-link.active {
   background-color: #7ac1bd;
-  color: #ffffff;
+  color: #000;
   font-weight: 600;
 }
 
