@@ -3,12 +3,19 @@
     <h2 class="mb-3 text-light">Cadastro de Usuário</h2>
 
     <form @submit.prevent="onSubmit" novalidate>
-      <div class="row g-3">
+      <div class="g-3">
         <!-- Nome -->
         <div class="col-md-6">
-          <label for="nome" class="form-label">Nome</label>
+          <label for="nome" class="form-label">Nome Completo</label>
           <input type="text" id="nome" class="form-control" v-model="form.nome" required />
           <div class="invalid-feedback">Informe o nome completo.</div>
+        </div>
+
+        <!-- CPF -->
+        <div class="col-md-6">
+          <label for="cpf" class="form-label">CPF</label>
+          <input type="text" id="cpf" class="form-control" v-model="form.cpf" required />
+          <div class="invalid-feedback">Informe um CPF valido.</div>
         </div>
 
         <!-- Email -->
@@ -20,7 +27,7 @@
 
         <!-- Telefone -->
         <div class="col-md-6">
-          <label for="telefone" class="form-label">Telefone</label>
+          <label for="telefone" class="form-label">Contato</label>
           <input
             type="tel"
             id="telefone"
@@ -34,27 +41,19 @@
         <div class="col-md-6">
           <label for="cargo" class="form-label">Cargo</label>
           <select id="cargo" class="form-select" v-model="form.cargo" required>
-            <option disabled value="">Selecione...</option>
+            <option disabled value="">Selecione o cargo</option>
             <option>Administrador</option>
             <option>Gerente</option>
             <option>Analista</option>
           </select>
           <div class="invalid-feedback">Escolha um cargo.</div>
         </div>
-
-        <!-- Observações -->
-        <div class="col-12">
-          <label for="obs" class="form-label">Observações</label>
-          <textarea id="obs" class="form-control" rows="3" v-model="form.observacoes"></textarea>
-        </div>
       </div>
 
-      <hr class="my-4" />
-
       <!-- Botões -->
-      <div class="d-flex justify-content-end gap-2">
-        <button type="button" class="btn btn-secondary" @click="onReset">Limpar</button>
-        <button type="submit" class="btn btn-primary">Salvar</button>
+      <div class="d-flex justify-content-end gap-4">
+        <button type="button" class="btn btn-secondary" @click="onReset">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Finalizar Cadastro</button>
       </div>
     </form>
   </div>
@@ -66,13 +65,13 @@ import { reactive } from 'vue'
 const form = reactive({
   nome: '',
   email: '',
+  cpf: '',
   telefone: '',
   cargo: '',
-  observacoes: '',
 })
 
 function onSubmit() {
-  if (!form.nome || !form.email || !form.cargo) {
+  if (!form.nome || !form.email || !form.cargo || !form.cpf) {
     alert('Preencha os campos obrigatórios!')
     return
   }
@@ -88,9 +87,10 @@ function onReset() {
 
 <style scoped>
 form {
-  background: #fff;
+  color: #fff;
+  border: solid 0.2px #475569;
   padding: 20px;
-  border-radius: 8px;
+  border-radius: 25px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 </style>
