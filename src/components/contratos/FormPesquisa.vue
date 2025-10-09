@@ -2,7 +2,12 @@
   <form class="form-inline my-2 my-lg-0">
     <label for="pesquisa" class="sr-only">Pesquisar</label>
     <div class="input-group">
-      <input type="text" @input="search" placeholder="Pesquisar" class="form-control mr-sm-2" />
+      <input
+        type="text"
+        @input="search"
+        placeholder="Pesquisar"
+        class="form-control mr-sm-2 input-pesquisa"
+      />
     </div>
   </form>
 </template>
@@ -19,4 +24,8 @@ export default {
 }
 </script>
 
-<style scoped></style>
+<style scoped>
+.input-pesquisa {
+  min-width: 600px;
+}
+</style>

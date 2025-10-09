@@ -68,12 +68,15 @@ export default {
 </script>
 
 <style scoped>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
 .main-container {
   padding: 50px;
   border-radius: 20px;
   width: 85vw;
   overflow: hidden;
-  background-color: rgba(30, 41, 59, 0.6);
+  background-color: #1e293b6f;
+  border: solid 0.2px #475569;
+  font-family: 'Poppins', sans-serif;
 }
 
 table {
