@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import { useAuthStore } from '@/stores/auth'
+//import { useAuthStore } from '@/stores/auth'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -32,7 +32,13 @@ const router = createRouter({
       name: 'propostas',
       component: () => import('@/views/PropostasView.vue'),
       //meta: { requiresAuth: true },
-    }
+    },
+    {
+      path: '/cadastroUsuario',
+      name: 'cadastroUsuario',
+      component: () => import('@/views/CadastrosView.vue'),
+      //meta: { requiresAuth: true },
+    },
   ],
   linkActiveClass: 'active',
 })

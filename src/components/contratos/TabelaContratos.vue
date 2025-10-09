@@ -1,7 +1,7 @@
 <template>
   <FormPesquisa @search="handleSearch" />
   <div class="container-fluid main-container">
-    <table class="table table-dark table-hover table-borderless">
+    <table class="tabela">
       <thead class="">
         <tr>
           <th scope="col">Código</th>
@@ -17,7 +17,9 @@
           <td>{{ item.cliente }}</td>
           <td>{{ item.criacao }}</td>
           <td>{{ item.vencimento }}</td>
-          <td>{{ item.status }}</td>
+          <td>
+            {{ item.status }}
+          </td>
         </tr>
       </tbody>
     </table>
@@ -69,13 +71,59 @@ export default {
 .main-container {
   padding: 50px;
   border-radius: 20px;
-  border: 1px #475569 solid;
-
   width: 85vw;
   overflow: hidden;
   background-color: rgba(30, 41, 59, 0.6);
 }
-.table {
-  background-color: transparent;
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+  color: white;
+}
+
+th,
+td {
+  padding: 10px;
+  text-align: left;
+}
+
+tbody tr:hover {
+  background: #caced3;
+  color: black;
+  border-radius: 20px;
+}
+.status-badge {
+  display: inline-block;
+  min-width: 88px;
+  text-align: center;
+  font-size: 1.01rem;
+  font-weight: 500;
+  border-radius: 13px;
+  padding: 4px 0;
+  letter-spacing: 0.03em;
+  box-shadow: 0 2px 8px #0001;
+}
+
+.status-aprovada {
+  background: #38b000;
+  color: #000;
+}
+
+.status-enviada {
+  background: #ffd600;
+  color: #000;
+}
+
+.status-recusada {
+  background: #f14653;
+  color: #000;
+}
+
+@media (max-width: 600px) {
+  .main-container {
+    overflow: scroll;
+  }
 }
 </style>

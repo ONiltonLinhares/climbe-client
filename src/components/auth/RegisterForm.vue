@@ -5,9 +5,17 @@
       <h2 class="form-title mb-4">Criar Acesso</h2>
 
       <div class="form-group mb-3">
-        <input type="text" class="form-control" :class="{ 'is-invalid': nome_completoError }" id="floatingName"
-          placeholder=" " v-model="userData.nome_completo" @blur="validatenome_completo" @input="clearNomeError"
-          required />
+        <input
+          type="text"
+          class="form-control"
+          :class="{ 'is-invalid': nome_completoError }"
+          id="floatingName"
+          placeholder=" "
+          v-model="userData.nome_completo"
+          @blur="validatenome_completo"
+          @input="clearNomeError"
+          required
+        />
         <label for="floatingName">Digite seu nome completo</label>
         <div v-if="nome_completoError" class="invalid-feedback">
           {{ nome_completoError }}
@@ -15,8 +23,18 @@
       </div>
 
       <div class="form-group mb-3">
-        <input type="text" class="form-control" :class="{ 'is-invalid': cpfError }" id="floatingCpf" placeholder=" "
-          v-model="userData.cpf" @input="onCpfInput" @blur="validateCpf" maxlength="14" required />
+        <input
+          type="text"
+          class="form-control"
+          :class="{ 'is-invalid': cpfError }"
+          id="floatingCpf"
+          placeholder=" "
+          v-model="userData.cpf"
+          @input="onCpfInput"
+          @blur="validateCpf"
+          maxlength="14"
+          required
+        />
         <label for="floatingCpf">Digite seu cpf</label>
         <div v-if="cpfError" class="invalid-feedback">
           {{ cpfError }}
@@ -24,8 +42,17 @@
       </div>
 
       <div class="form-group mb-3">
-        <input type="email" class="form-control" :class="{ 'is-invalid': emailError }" id="floatingEmail"
-          placeholder=" " v-model="userData.email" @blur="validateEmail" @input="clearEmailError" required />
+        <input
+          type="email"
+          class="form-control"
+          :class="{ 'is-invalid': emailError }"
+          id="floatingEmail"
+          placeholder=" "
+          v-model="userData.email"
+          @blur="validateEmail"
+          @input="clearEmailError"
+          required
+        />
         <label for="floatingEmail">Digite seu email</label>
         <div v-if="emailError" class="invalid-feedback">
           {{ emailError }}
@@ -33,8 +60,17 @@
       </div>
 
       <div class="form-group mb-4">
-        <input type="password" class="form-control" :class="{ 'is-invalid': senhaError }" id="floatingsenha"
-          placeholder=" " v-model="userData.senha" @blur="validatesenha" @input="clearSenhaError" required />
+        <input
+          type="password"
+          class="form-control"
+          :class="{ 'is-invalid': senhaError }"
+          id="floatingsenha"
+          placeholder=" "
+          v-model="userData.senha"
+          @blur="validatesenha"
+          @input="clearSenhaError"
+          required
+        />
         <label for="floatingsenha">Crie uma senha</label>
         <div v-if="senhaError" class="invalid-feedback">
           {{ senhaError }}
@@ -175,20 +211,20 @@ export default {
     },
 
     isValidCpf(cpf) {
-      if (!cpf) return false;
-      const digits = cpf.replace(/\D/g, '');
-      if (digits.length !== 11 || /^(\d)\1+$/.test(digits)) return false;
+      if (!cpf) return false
+      const digits = cpf.replace(/\D/g, '')
+      if (digits.length !== 11 || /^(\d)\1+$/.test(digits)) return false
 
       const calcCheck = (len) => {
-        let sum = 0;
+        let sum = 0
         for (let i = 0; i < len; i++) {
-          sum += parseInt(digits[i]) * (len + 1 - i);
+          sum += parseInt(digits[i]) * (len + 1 - i)
         }
-        const rest = (sum * 10) % 11;
-        return rest === 10 ? 0 : rest;
-      };
+        const rest = (sum * 10) % 11
+        return rest === 10 ? 0 : rest
+      }
 
-      return calcCheck(9) === parseInt(digits[9]) && calcCheck(10) === parseInt(digits[10]);
+      return calcCheck(9) === parseInt(digits[9]) && calcCheck(10) === parseInt(digits[10])
     },
 
     validateForm() {
@@ -301,8 +337,8 @@ export default {
   z-index: 2;
 }
 
-.form-control:focus+label,
-.form-control:not(:placeholder-shown)+label {
+.form-control:focus + label,
+.form-control:not(:placeholder-shown) + label {
   top: 0.3rem;
   left: 1.1rem;
   font-size: 0.9rem;
@@ -310,7 +346,7 @@ export default {
   z-index: 3;
 }
 
-.form-control:placeholder-shown+label {
+.form-control:placeholder-shown + label {
   opacity: 1;
 }
 

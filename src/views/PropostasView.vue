@@ -22,28 +22,20 @@ export default {
 
 <style scoped>
 .gradient-bg {
-  background: linear-gradient(-150deg,
-      #101729 0%,
-      #15243b 30%,
-      #173548 70%,
-      #1a4458 85%,
-      #26a199 100%);
+  background: linear-gradient(
+    -150deg,
+    #101729 0%,
+    #15243b 30%,
+    #173548 70%,
+    #1a4458 85%,
+    #26a199 100%
+  );
   min-height: 100vh;
   min-width: 100vw;
   padding-bottom: 40px;
 }
 
 .propostas-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   margin-top: 36px;
-}
-
-.titulo-propostas {
-  font-size: 2.5rem;
-  font-weight: 700;
-  text-align: center;
-  margin-bottom: 0.7em;
 }
 </style>

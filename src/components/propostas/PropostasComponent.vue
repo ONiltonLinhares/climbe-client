@@ -5,7 +5,12 @@
       <span class="search-icon">
         <i class="bi bi-search"></i>
       </span>
-      <input type="text" class="search-input" placeholder="buscar por Código ou Cliente" v-model="search" />
+      <input
+        type="text"
+        class="search-input"
+        placeholder="buscar por Código ou Cliente"
+        v-model="search"
+      />
     </div>
     <div>
       <select v-model="selectedStatus" class="status-select">
@@ -63,34 +68,33 @@ export default {
   },
   computed: {
     filteredPropostas() {
-      let propostas = this.propostas;
+      let propostas = this.propostas
       if (this.search) {
-        const query = this.search.trim().toLowerCase();
-        propostas = propostas.filter(p =>
-          p.codigo.toLowerCase().includes(query) ||
-          p.cliente.toLowerCase().includes(query)
-        );
+        const query = this.search.trim().toLowerCase()
+        propostas = propostas.filter(
+          (p) => p.codigo.toLowerCase().includes(query) || p.cliente.toLowerCase().includes(query),
+        )
       }
       if (this.selectedStatus) {
-        propostas = propostas.filter(p => p.status === this.selectedStatus);
+        propostas = propostas.filter((p) => p.status === this.selectedStatus)
       }
-      return propostas;
-    }
+      return propostas
+    },
   },
   methods: {
     statusClass(status) {
       switch (status) {
         case 'aprovada':
-          return 'status-aprovada';
+          return 'status-aprovada'
         case 'enviada':
-          return 'status-enviada';
+          return 'status-enviada'
         case 'recusada':
-          return 'status-recusada';
+          return 'status-recusada'
         default:
-          return '';
+          return ''
       }
-    }
-  }
+    },
+  },
 }
 </script>
 
@@ -124,7 +128,7 @@ export default {
 }
 
 .search-icon {
-  color: #A6B6C6;
+  color: #a6b6c6;
   margin-right: 7px;
   font-size: 1.15rem;
 }
@@ -139,7 +143,7 @@ export default {
 }
 
 .search-input::placeholder {
-  color: #A6B6C6;
+  color: #a6b6c6;
   opacity: 1;
 }
 
@@ -156,7 +160,7 @@ export default {
 }
 
 .status-select option {
-  color: #1A4458;
+  color: #1a4458;
 }
 
 .table-area {
@@ -180,7 +184,7 @@ export default {
 }
 
 .propostas-table thead tr th {
-  color: #A6B6C6;
+  color: #a6b6c6;
   font-weight: 600;
   background: none;
   border-bottom: none;
@@ -221,18 +225,18 @@ export default {
 }
 
 .status-aprovada {
-  background: #38B000;
-  color: #fff;
+  background: #38b000;
+  color: #000;
 }
 
 .status-enviada {
-  background: #FFD600;
-  color: #6B5B00;
+  background: #ffd600;
+  color: #000;
 }
 
 .status-recusada {
-  background: #F14653;
-  color: #fff;
+  background: #f14653;
+  color: #000;
 }
 
 .btn-add-proposta {
@@ -242,7 +246,7 @@ export default {
   width: 49px;
   height: 49px;
   border-radius: 50%;
-  background: #1DE9B6;
+  background: #1de9b6;
   color: #11343e;
   border: none;
   font-size: 1.9rem;
@@ -259,7 +263,6 @@ export default {
 }
 
 @media (max-width: 900px) {
-
   .propostas-filters,
   .table-area {
     max-width: 99vw;

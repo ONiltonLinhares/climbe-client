@@ -5,8 +5,15 @@
       <h2 class="form-title mb-4">Portal do Sócio</h2>
 
       <div class="form-group mb-3">
-        <input type="email" class="form-control" :class="{ 'is-invalid': emailError }" id="floatingEmail"
-          placeholder=" " v-model="userData.email" required />
+        <input
+          type="email"
+          class="form-control"
+          :class="{ 'is-invalid': emailError }"
+          id="floatingEmail"
+          placeholder=" "
+          v-model="userData.email"
+          required
+        />
         <label for="floatingEmail">Digite seu email</label>
         <div v-if="emailError" class="invalid-feedback">
           {{ emailError }}
@@ -14,8 +21,15 @@
       </div>
 
       <div class="form-group mb-4">
-        <input type="password" class="form-control" :class="{ 'is-invalid': passwordError }" id="floatingPassword"
-          placeholder=" " v-model="userData.password" required />
+        <input
+          type="password"
+          class="form-control"
+          :class="{ 'is-invalid': passwordError }"
+          id="floatingPassword"
+          placeholder=" "
+          v-model="userData.password"
+          required
+        />
         <label for="floatingPassword">Digite sua senha</label>
         <div v-if="passwordError" class="invalid-feedback">
           {{ passwordError }}
@@ -29,7 +43,12 @@
       </Transition>
 
       <button type="submit" class="w-100 btn btn-acessar" :disabled="isLoading">
-        <span v-if="isLoading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+        <span
+          v-if="isLoading"
+          class="spinner-border spinner-border-sm"
+          role="status"
+          aria-hidden="true"
+        ></span>
         {{ isLoading ? 'ACESSANDO...' : 'ACESSAR' }}
       </button>
       <div class="text-center mt-4">
@@ -38,7 +57,9 @@
 
       <div class="text-center mt-4 register-link">
         <p>É sócio e ainda não tem acesso?</p>
-        <a href="#" @click.prevent="switchToRegisterView" class="text-decoration-none">Clique aqui</a>
+        <a href="#" @click.prevent="switchToRegisterView" class="text-decoration-none"
+          >Clique aqui</a
+        >
       </div>
     </form>
   </div>
@@ -189,8 +210,8 @@ export default {
   z-index: 2;
 }
 
-.form-control:focus+label,
-.form-control:not(:placeholder-shown)+label {
+.form-control:focus + label,
+.form-control:not(:placeholder-shown) + label {
   top: 0.3rem;
   left: 1.1rem;
   font-size: 0.9rem;
@@ -198,7 +219,7 @@ export default {
   z-index: 3;
 }
 
-.form-control:placeholder-shown+label {
+.form-control:placeholder-shown + label {
   opacity: 1;
 }
 
