@@ -5,52 +5,27 @@
       <h2 class="form-title mb-4">Criar Acesso</h2>
 
       <div class="form-group mb-3">
-        <input
-          type="text"
-          class="form-control"
-          :class="{ 'is-invalid': nome_completoError }"
-          id="floatingName"
-          placeholder=" "
-          v-model="userData.nome_completo"
-          @blur="validatenome_completo"
-          required
-        />
-        <label for="floatingName">Nome completo</label>
+        <input type="text" class="form-control" :class="{ 'is-invalid': nome_completoError }" id="floatingName"
+          placeholder=" " v-model="userData.nome_completo" @blur="validatenome_completo" @input="clearNomeError"
+          required />
+        <label for="floatingName">Digite seu nome completo</label>
         <div v-if="nome_completoError" class="invalid-feedback">
           {{ nome_completoError }}
         </div>
       </div>
 
       <div class="form-group mb-3">
-        <input
-          type="text"
-          class="form-control"
-          :class="{ 'is-invalid': cpfError }"
-          id="floatingCpf"
-          placeholder=" "
-          v-model="userData.cpf"
-          @input="formatCpf"
-          @blur="validateCpf"
-          maxlength="14"
-          required
-        />
-        <label for="floatingCpf">CPF</label>
+        <input type="text" class="form-control" :class="{ 'is-invalid': cpfError }" id="floatingCpf" placeholder=" "
+          v-model="userData.cpf" @input="onCpfInput" @blur="validateCpf" maxlength="14" required />
+        <label for="floatingCpf">Digite seu cpf</label>
         <div v-if="cpfError" class="invalid-feedback">
           {{ cpfError }}
         </div>
       </div>
 
       <div class="form-group mb-3">
-        <input
-          type="email"
-          class="form-control"
-          :class="{ 'is-invalid': emailError }"
-          id="floatingEmail"
-          placeholder=" "
-          v-model="userData.email"
-          @blur="validateEmail"
-          required
-        />
+        <input type="email" class="form-control" :class="{ 'is-invalid': emailError }" id="floatingEmail"
+          placeholder=" " v-model="userData.email" @blur="validateEmail" @input="clearEmailError" required />
         <label for="floatingEmail">Digite seu email</label>
         <div v-if="emailError" class="invalid-feedback">
           {{ emailError }}
@@ -58,16 +33,8 @@
       </div>
 
       <div class="form-group mb-4">
-        <input
-          type="password"
-          class="form-control"
-          :class="{ 'is-invalid': senhaError }"
-          id="floatingsenha"
-          placeholder=" "
-          v-model="userData.senha"
-          @blur="validatesenha"
-          required
-        />
+        <input type="password" class="form-control" :class="{ 'is-invalid': senhaError }" id="floatingsenha"
+          placeholder=" " v-model="userData.senha" @blur="validatesenha" @input="clearSenhaError" required />
         <label for="floatingsenha">Crie uma senha</label>
         <div v-if="senhaError" class="invalid-feedback">
           {{ senhaError }}
@@ -136,8 +103,14 @@ export default {
       const name = this.userData.nome_completo.trim()
       if (!name) {
         this.nome_completoError = 'O campo de nome é obrigatório.'
+        this.userData.nome_completo = ''
       } else if (name.split(' ').length < 2) {
         this.nome_completoError = 'Por favor, insira seu nome completo.'
+      }
+    },
+    clearNomeError() {
+      if (this.nome_completoError && this.userData.nome_completo) {
+        this.nome_completoError = ''
       }
     },
 
@@ -145,8 +118,14 @@ export default {
       this.emailError = ''
       if (!this.userData.email) {
         this.emailError = 'O campo de email é obrigatório.'
+        this.userData.email = ''
       } else if (!/\S+@\S+\.\S+/.test(this.userData.email)) {
         this.emailError = 'Por favor, insira um endereço de email válido.'
+      }
+    },
+    clearEmailError() {
+      if (this.emailError && this.userData.email) {
+        this.emailError = ''
       }
     },
 
@@ -154,8 +133,14 @@ export default {
       this.senhaError = ''
       if (!this.userData.senha) {
         this.senhaError = 'O campo de senha é obrigatório.'
+        this.userData.senha = ''
       } else if (this.userData.senha.length < 4) {
         this.senhaError = 'A senha deve ter pelo menos 4 caracteres.'
+      }
+    },
+    clearSenhaError() {
+      if (this.senhaError && this.userData.senha) {
+        this.senhaError = ''
       }
     },
 
@@ -163,8 +148,15 @@ export default {
       this.cpfError = ''
       if (!this.userData.cpf) {
         this.cpfError = 'O campo de CPF é obrigatório.'
+        this.userData.cpf = ''
       } else if (!this.isValidCpf(this.userData.cpf)) {
         this.cpfError = 'Por favor, insira um CPF válido.'
+      }
+    },
+    onCpfInput() {
+      this.formatCpf()
+      if (this.cpfError && this.userData.cpf) {
+        this.cpfError = ''
       }
     },
 
@@ -183,33 +175,20 @@ export default {
     },
 
     isValidCpf(cpf) {
-      if (!cpf) return false
-      const cpfDigits = cpf.trim().replace(/\D/g, '')
-      if (cpfDigits.length !== 11 || /^(\d)\1{10}$/.test(cpfDigits)) return false
+      if (!cpf) return false;
+      const digits = cpf.replace(/\D/g, '');
+      if (digits.length !== 11 || /^(\d)\1+$/.test(digits)) return false;
 
-      let sum = 0
-      for (let i = 0; i < 9; i++) {
-        sum += parseInt(cpfDigits.charAt(i)) * (10 - i)
-      }
-      let remainder = sum % 11
-      let digit1 = remainder < 2 ? 0 : 11 - remainder
+      const calcCheck = (len) => {
+        let sum = 0;
+        for (let i = 0; i < len; i++) {
+          sum += parseInt(digits[i]) * (len + 1 - i);
+        }
+        const rest = (sum * 10) % 11;
+        return rest === 10 ? 0 : rest;
+      };
 
-      if (digit1 !== parseInt(cpfDigits.charAt(9))) {
-        return false
-      }
-
-      sum = 0
-      for (let i = 0; i < 10; i++) {
-        sum += parseInt(cpfDigits.charAt(i)) * (11 - i)
-      }
-      remainder = sum % 11
-      let digit2 = remainder < 2 ? 0 : 11 - remainder
-
-      if (digit2 !== parseInt(cpfDigits.charAt(10))) {
-        return false
-      }
-
-      return true
+      return calcCheck(9) === parseInt(digits[9]) && calcCheck(10) === parseInt(digits[10]);
     },
 
     validateForm() {
@@ -223,7 +202,6 @@ export default {
 
     async handleSubmit() {
       if (!this.validateForm()) {
-        console.log('Formulário de cadastro inválido.')
         return
       }
 
@@ -233,9 +211,7 @@ export default {
       try {
         await this.authStore.register(this.userData)
         this.alertaUser = 'Acesso solicitado!'
-        console.log(this.userData)
       } catch (error) {
-        console.log('Erro: ', error)
         this.alertaUser = error.message || 'Ocorreu um erro ao solicitar o acesso.'
       } finally {
         this.isLoading = false
@@ -281,6 +257,7 @@ export default {
   height: auto;
   border-radius: 8px;
   transition: all 0.3s ease;
+  font-size: 1.25rem;
 }
 
 .form-control::placeholder {
@@ -294,25 +271,46 @@ export default {
   color: #fff;
 }
 
+.form-group {
+  position: relative;
+  width: 100%;
+  margin-bottom: 2.5rem;
+}
+
+.form-control {
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  padding: 1.5rem 1.25rem 0.5rem 1.25rem;
+  height: auto;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  font-size: 1.25rem;
+}
+
 .form-group label {
   position: absolute;
-  top: 50%;
   left: 1.25rem;
-  transform: translateY(-50%);
+  top: 1.1rem;
   color: rgba(255, 255, 255, 0.7);
   pointer-events: none;
   transition: all 0.3s ease;
+  font-size: 1.1rem;
+  background: transparent;
+  padding: 0 0.25rem;
+  z-index: 2;
 }
 
-.form-control:focus + label,
-.form-control:not(:placeholder-shown) + label {
-  top: 10px;
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.8);
-  transform: translateY(0);
+.form-control:focus+label,
+.form-control:not(:placeholder-shown)+label {
+  top: 0.3rem;
+  left: 1.1rem;
+  font-size: 0.9rem;
+  padding: 0 0.25rem;
+  z-index: 3;
 }
 
-.form-control:not(:placeholder-shown) + label {
+.form-control:placeholder-shown+label {
   opacity: 1;
 }
 
