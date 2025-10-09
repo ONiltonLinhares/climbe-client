@@ -1,6 +1,6 @@
 <template>
-  <form class="form-inline my-2 my-lg-0">
-    <label for="pesquisa" class="sr-only">Pesquisar</label>
+  <form class="my-2 my-lg-0">
+    <label for="pesquisa" class="sr-only mt-2">Pesquisar</label>
     <div class="input-group">
       <input
         type="text"
@@ -27,5 +27,11 @@ export default {
 <style scoped>
 .input-pesquisa {
   min-width: 600px;
+  background-color: #1e293b6f;
+  border: solid 0.2px #475569;
+  color: white;
+}
+.form-control::placeholder {
+  color: white;
 }
 </style>

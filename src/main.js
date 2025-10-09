@@ -11,14 +11,13 @@ import 'v-calendar/dist/style.css'
 
 import App from './App.vue'
 import router from './router'
-
 const app = createApp(App)
 const pinia = createPinia()
 
 app.use(pinia)
 app.use(router)
 app.use(vue3GoogleLogin, {
-  clientId: '21849832025-3f2rrm74kms6gjhjcrh89is8358tg9b8.apps.googleusercontent.com',
+  clientId: '175800453668-cqg0v5av6aldp584b44enb012nnrambc.apps.googleusercontent.com',
 })
 pinia.use(piniaPluginPersistedState)
 app.use(VCalendar, {})
