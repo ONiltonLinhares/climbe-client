@@ -9,7 +9,7 @@
 </template>
 
 <script>
-import CadastroUsuario from '@/components/cadastros/CadastroUsuario.vue'
+import CadastroUsuario from '@/components/cadastroUsuario/CadastroUsuario.vue'
 import NavBar from '@/components/NavBar.vue'
 
 export default {
@@ -32,6 +32,6 @@ export default {
   );
   min-height: 100vh;
   min-width: 100vw;
-  padding-bottom: 40px;
+  overflow-x: hidden;
 }
 </style>
