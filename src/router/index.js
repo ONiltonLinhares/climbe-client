@@ -19,7 +19,7 @@ const router = createRouter({
       path: '/contratos',
       name: 'contratos',
       component: () => import('@/views/ContratosView.vue'),
-      meta: { requiresAuth: true },
+      //meta: { requiresAuth: true },
     },
     {
       path: '/calendario',
@@ -37,7 +37,7 @@ const router = createRouter({
       path: '/cadastroUsuario',
       name: 'cadastroUsuario',
       component: () => import('@/views/CadastrosView.vue'),
-      meta: { requiresAuth: true },
+      //meta: { requiresAuth: true },
     },
   ],
   linkActiveClass: 'active',
