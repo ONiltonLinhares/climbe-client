@@ -27,6 +27,12 @@ const router = createRouter({
       component: () => import('@/views/CalendarioView.vue'),
       meta: { requiresAuth: true },
     },
+    {
+      path: '/cadastrar-empresa',
+      name: 'cadastrar-empresa',
+      component: () => import('@/views/CadastrarEmpresaView.vue'),
+      meta: { requiresAuth: true },
+    },
   ],
   linkActiveClass: 'active',
 })

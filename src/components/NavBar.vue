@@ -108,7 +108,11 @@
                   class="dropdown-menu dropdown-menu-dark"
                   aria-labelledby="navbarDropdownMenuLink"
                 >
-                  <li><a class="dropdown-item" href="#">Cadastrar Empresa</a></li>
+                  <li>
+                    <router-link class="dropdown-item" :to="{ name: 'cadastrar-empresa' }">
+                      Cadastrar Empresa
+                    </router-link>
+                  </li>
                   <li><a class="dropdown-item" href="#">Cadastrar Sócio</a></li>
                   <li><a class="dropdown-item" href="#">Cadastrar Representante</a></li>
                 </ul>
