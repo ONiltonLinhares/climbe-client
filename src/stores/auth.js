@@ -31,7 +31,6 @@ export const useAuthStore = defineStore('auth', {
         const requestBody = {
           token: tokenGoogle,
           email: tokenGoogle,
-          
         }
         const responseData = await api.post('/auth/login', requestBody)
         const token = responseData

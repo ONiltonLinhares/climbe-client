@@ -131,8 +131,8 @@
                   class="dropdown-menu dropdown-menu-dark"
                   aria-labelledby="navbarDropdownMenuLink"
                 >
-                  <li><a class="dropdown-item" href="#">Cadastrar Empresa</a></li>
-                  <li><a class="dropdown-item" href="/CadastroUsuario">Cadastrar Sócio</a></li>
+                  <li><a class="dropdown-item" href="/cadastroEmpresa">Cadastrar Empresa</a></li>
+                  <li><a class="dropdown-item" href="/cadastroUsuario">Cadastrar Sócio</a></li>
                   <li><a class="dropdown-item" href="#">Cadastrar Representante</a></li>
                 </ul>
               </li>

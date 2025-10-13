@@ -17,10 +17,10 @@ export default {
   methods: {
     handleLoginSuccess(response) {
       const authStore = useAuthStore()
-      
+
       const tokenGoogle = response.tokenGoogle
       const email = response.email
-      authStore.loginComGoogle( tokenGoogle, email )
+      authStore.loginComGoogle(tokenGoogle, email)
     },
   },
 }

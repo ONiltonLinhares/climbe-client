@@ -29,8 +29,13 @@
           <!-- Telefone -->
           <div class="col-md-6">
             <label for="telefone" class="form-label">Contato</label>
-            <input type="tel" id="telefone" class="form-control" v-model="form.telefone"
-              placeholder="(xx) xxxxx-xxxx" />
+            <input
+              type="tel"
+              id="telefone"
+              class="form-control"
+              v-model="form.telefone"
+              placeholder="(xx) xxxxx-xxxx"
+            />
           </div>
 
           <!-- Cargo -->
@@ -47,9 +52,22 @@
         </div>
         <div>
           <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
-            <input type="radio" class="btn-check" name="btnradio" id="btnradio1" autocomplete="off" checked>
+            <input
+              type="radio"
+              class="btn-check"
+              name="btnradio"
+              id="btnradio1"
+              autocomplete="off"
+              checked
+            />
             <label class="btn btn-outline-primary" for="btnradio1">Ativo</label>
-            <input type="radio" class="btn-check" name="btnradio" id="btnradio2" autocomplete="off">
+            <input
+              type="radio"
+              class="btn-check"
+              name="btnradio"
+              id="btnradio2"
+              autocomplete="off"
+            />
             <label class="btn btn-outline-primary" for="btnradio2">Inativo</label>
           </div>
         </div>
@@ -101,11 +119,9 @@ form {
 .display {
   display: flex;
   justify-content: space-between;
-
 }
 
 .display input {
   width: 35vw;
-
 }
 </style>

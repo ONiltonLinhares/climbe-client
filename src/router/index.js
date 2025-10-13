@@ -13,7 +13,7 @@ const router = createRouter({
       path: '/main',
       name: 'main',
       component: () => import('@/views/MainView.vue'),
-      meta: { requiresAuth: true },
+      // meta: { requiresAuth: true },
     },
     {
       path: '/contratos',
@@ -25,33 +25,39 @@ const router = createRouter({
       path: '/calendario',
       name: 'calendario',
       component: () => import('@/views/CalendarioView.vue'),
-      meta: { requiresAuth: true },
+      // meta: { requiresAuth: true },
     },
     {
       path: '/propostas',
       name: 'propostas',
       component: () => import('@/views/PropostasView.vue'),
-      meta: { requiresAuth: true },
+      // meta: { requiresAuth: true },
     },
     {
       path: '/cadastroUsuario',
       name: 'cadastroUsuario',
-      component: () => import('@/views/CadastrosView.vue'),
+      component: () => import('@/views/CadastroUsuarioView.vue'),
       //meta: { requiresAuth: true },
+    },
+    {
+      path: '/cadastroEmpresa',
+      name: 'cadastroEmpresa',
+      component: () => import('@/views/CadastroEmpresaView.vue'),
+      //meta: {requiresAuth: true},
     },
   ],
   linkActiveClass: 'active',
 })
 
- router.beforeEach((to, from, next) => {
-   const authStore = useAuthStore()
+router.beforeEach((to, from, next) => {
+  const authStore = useAuthStore()
 
-   if (to.meta.requiresAuth && !authStore.isAuthenticated) {
-     console.log('Acesso bloqueado.')
-     next({ name: 'home' })
-   } else {
-     next()
-   }
- })
+  if (to.meta.requiresAuth && !authStore.isAuthenticated) {
+    console.log('Acesso bloqueado.')
+    next({ name: 'home' })
+  } else {
+    next()
+  }
+})
 
 export default router
