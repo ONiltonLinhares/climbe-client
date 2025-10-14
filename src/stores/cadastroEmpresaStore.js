@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { api } from '@/services/api'
+import { cadastrarEmpresa } from '@/services/cadastroEmpresaService'
 
 export const useCadastroStore = defineStore('cadastro', {
   state: () => ({
@@ -7,11 +7,9 @@ export const useCadastroStore = defineStore('cadastro', {
     submissionError: null,
     submittedData: null,
   }),
-
   getters: {
     isIdle: (state) => !state.isSubmitting,
   },
-
   actions: {
     async cadastrarEmpresa(dadosEmpresa) {
       this.isSubmitting = true
@@ -19,12 +17,11 @@ export const useCadastroStore = defineStore('cadastro', {
       this.submittedData = null
 
       try {
-        const response = await api.post('/empresas', dadosEmpresa)
-        this.submittedData = response.data
-        return response.data
+        const response = await cadastrarEmpresa.cadastrarEmpresa(dadosEmpresa)
+        this.submittedData = response
+        return response
       } catch (error) {
-        console.log(error)
-        this.submissionError = error.response?.data?.message || 'Ocorreu um erro desconhecido.'
+        this.submissionError = error.message || 'Ocorreu um erro desconhecido.'
         console.error('Falha ao cadastrar empresa:', error)
         throw error
       } finally {

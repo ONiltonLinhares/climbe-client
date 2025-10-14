@@ -6,7 +6,7 @@
 
 <script>
 import { GoogleLogin } from 'vue3-google-login'
-import { useAuthStore } from '@/stores/auth'
+import { useAuthStore } from '@/stores/auth/auth'
 
 export default {
   components: {

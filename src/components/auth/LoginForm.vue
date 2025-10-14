@@ -67,7 +67,7 @@
 
 <script>
 import GoogleLoginButton from './GoogleLoginButton.vue'
-import { useAuthStore } from '@/stores/auth'
+import { useAuthStore } from '@/stores/auth/auth'
 
 export default {
   components: {
