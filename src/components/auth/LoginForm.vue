@@ -67,7 +67,7 @@
 
 <script>
 import GoogleLoginButton from './GoogleLoginButton.vue'
-import { useAuthStore } from '@/stores/auth'
+import { useAuthStore } from '@/stores/auth/auth'
 
 export default {
   components: {
@@ -136,7 +136,6 @@ export default {
 
       try {
         await this.authStore.login(this.userData)
-        console.log('Login bem-sucedido!')
       } catch (error) {
         console.error('Falha no Submit:', error)
         this.alertaUser = 'Credenciais inválidas. Por favor, tente novamente.'
@@ -147,7 +146,6 @@ export default {
   },
 }
 </script>
-
 <style scoped>
 .login-form-container {
   padding: 20px;
@@ -174,16 +172,18 @@ export default {
 .form-group {
   position: relative;
   width: 100%;
+  margin-bottom: 2.5rem;
 }
 
 .form-control {
   background-color: rgba(255, 255, 255, 0.2);
   border: 1px solid rgba(255, 255, 255, 0.4);
   color: #fff;
-  padding: 1rem 1.25rem;
+  padding: 1.5rem 1.25rem 0.5rem 1.25rem;
   height: auto;
   border-radius: 8px;
   transition: all 0.3s ease;
+  font-size: 1.25rem;
 }
 
 .form-control::placeholder {
@@ -199,23 +199,28 @@ export default {
 
 .form-group label {
   position: absolute;
-  top: 50%;
   left: 1.25rem;
-  transform: translateY(-50%);
+  top: 1.1rem;
   color: rgba(255, 255, 255, 0.7);
   pointer-events: none;
   transition: all 0.3s ease;
+  font-size: 1.1rem;
+  background: transparent;
+  padding: 0 0.25rem;
+  z-index: 2;
 }
 
-.form-control:focus + label {
-  top: 10px;
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.8);
-  transform: translateY(0);
-}
-
+.form-control:focus + label,
 .form-control:not(:placeholder-shown) + label {
-  opacity: 0;
+  top: 0.3rem;
+  left: 1.1rem;
+  font-size: 0.9rem;
+  padding: 0 0.25rem;
+  z-index: 3;
+}
+
+.form-control:placeholder-shown + label {
+  opacity: 1;
 }
 
 .btn-acessar {

@@ -12,7 +12,7 @@
 
 <script>
 import NavBar from '@/components/NavBar.vue'
-import { useAuthStore } from '@/stores/auth'
+import { useAuthStore } from '@/stores/auth/auth'
 
 export default {
   components: {

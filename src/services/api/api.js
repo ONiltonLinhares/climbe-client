@@ -1,4 +1,4 @@
-import { useAuthStore } from '@/stores/auth'
+import { useAuthStore } from '@/stores/auth/auth'
 import router from '@/router'
 
 const API_BASE_URL = 'https://climbe-backend-mz1c.onrender.com/api'

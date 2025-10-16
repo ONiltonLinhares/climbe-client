@@ -17,6 +17,7 @@
     "@popperjs/core": "^2.11.8",
     "bootstrap": "^5.3.8",
     "jwt-decode": "^4.0.0",
+    "node": "^24.10.0",
     "node-latest": "^4.0.1",
     "nvm": "^0.0.4",
     "pinia": "^3.0.3",

@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import { useAuthStore } from '@/stores/auth'
+import { useAuthStore } from '@/stores/auth/auth'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -13,19 +13,37 @@ const router = createRouter({
       path: '/main',
       name: 'main',
       component: () => import('@/views/MainView.vue'),
-      meta: { requiresAuth: true },
+      // meta: { requiresAuth: true },
     },
     {
       path: '/contratos',
       name: 'contratos',
       component: () => import('@/views/ContratosView.vue'),
-      meta: { requiresAuth: true },
+      //meta: { requiresAuth: true },
     },
     {
       path: '/calendario',
       name: 'calendario',
       component: () => import('@/views/CalendarioView.vue'),
-      meta: { requiresAuth: true },
+      // meta: { requiresAuth: true },
+    },
+    {
+      path: '/propostas',
+      name: 'propostas',
+      component: () => import('@/views/PropostasView.vue'),
+      // meta: { requiresAuth: true },
+    },
+    {
+      path: '/cadastroUsuario',
+      name: 'cadastroUsuario',
+      component: () => import('@/views/CadastroUsuarioView.vue'),
+      //meta: { requiresAuth: true },
+    },
+    {
+      path: '/cadastroEmpresa',
+      name: 'cadastroEmpresa',
+      component: () => import('@/views/CadastroEmpresaView.vue'),
+      //meta: {requiresAuth: true},
     },
   ],
   linkActiveClass: 'active',

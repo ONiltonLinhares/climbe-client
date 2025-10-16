@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { api } from '@/services/api'
+import { api } from '@/services/api/api'
 import router from '@/router'
 
 export const useAuthStore = defineStore('auth', {
@@ -30,8 +30,9 @@ export const useAuthStore = defineStore('auth', {
       try {
         const requestBody = {
           token: tokenGoogle,
+          email: tokenGoogle,
         }
-        const responseData = await api.post('/auth/login-google', requestBody)
+        const responseData = await api.post('/auth/login', requestBody)
         const token = responseData
         this.token = token
         localStorage.setItem('token', token)
