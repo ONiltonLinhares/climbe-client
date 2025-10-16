@@ -22,17 +22,17 @@
 
       <div class="form-group mb-4">
         <input
-          type="password"
+          type="senha"
           class="form-control"
-          :class="{ 'is-invalid': passwordError }"
-          id="floatingPassword"
+          :class="{ 'is-invalid': senhaError }"
+          id="floatingsenha"
           placeholder=" "
-          v-model="userData.password"
+          v-model="userData.senha"
           required
         />
-        <label for="floatingPassword">Digite sua senha</label>
-        <div v-if="passwordError" class="invalid-feedback">
-          {{ passwordError }}
+        <label for="floatingsenha">Digite sua senha</label>
+        <div v-if="senhaError" class="invalid-feedback">
+          {{ senhaError }}
         </div>
       </div>
 
@@ -80,11 +80,11 @@ export default {
     return {
       userData: {
         email: '',
-        password: '',
+        senha: '',
       },
       isLoading: false,
       emailError: '',
-      passwordError: '',
+      senhaError: '',
       alertaUser: '',
       authStore: null,
     }
@@ -101,7 +101,7 @@ export default {
 
     validateForm() {
       this.emailError = ''
-      this.passwordError = ''
+      this.senhaError = ''
       this.alertaUser = ''
       let isValid = true
 
@@ -114,11 +114,11 @@ export default {
         isValid = false
       }
       // VALIDAÇÃO INPUT SENHA
-      if (!this.userData.password) {
-        this.passwordError = 'O campo de senha é obrigatório.'
+      if (!this.userData.senha) {
+        this.senhaError = 'O campo de senha é obrigatório.'
         isValid = false
-      } else if (this.userData.password.length < 4) {
-        this.passwordError = 'A senha deve ter pelo menos 4 caracteres.'
+      } else if (this.userData.senha.length < 4) {
+        this.senhaError = 'A senha deve ter pelo menos 4 caracteres.'
         isValid = false
       }
 
