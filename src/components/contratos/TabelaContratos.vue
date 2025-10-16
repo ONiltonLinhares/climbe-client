@@ -13,11 +13,11 @@
       </thead>
       <tbody>
         <tr v-for="item in filteredItems" :key="item.id">
-          <th scope="row">{{ item.id }}</th>
+          <th class="id-col" scope="row">{{ item.id }}</th>
           <td>{{ item.cliente }}</td>
           <td>{{ item.criacao }}</td>
           <td>{{ item.vencimento }}</td>
-          <td >
+          <td class="status-col">
             <span :class="['status-badge', statusClass(item.status)]">
               {{ item.status.charAt(0).toUpperCase() + item.status.slice(1) }}
             </span>
@@ -115,6 +115,15 @@ tbody tr:hover {
   color: black;
   border-radius: 20px;
 }
+.id-col {
+  border-bottom-left-radius: 20px;
+  border-top-left-radius: 20px;
+}
+.status-col{
+  border-bottom-right-radius: 20px;
+  border-top-right-radius: 20px;
+}
+
 .status-badge {
   display: inline-block;
   min-width: 88px;
