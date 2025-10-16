@@ -177,7 +177,7 @@ export default {
         arquivo: this.nomeArquivo || 'Nenhum arquivo anexado',
       })
 
-      alert(`✅ Empresa "${this.empresa.razaoSocial}" cadastrada!`)
+      alert(`Empresa "${this.empresa.razaoSocial}" cadastrada!`)
       this.limparFormulario()
     },
   },
