@@ -1,6 +1,6 @@
 <template>
   <div class="container mt-5">
-    <h2 class="mb-3 pt-5 text-light">Cadastro de Usuário</h2>
+    <h2 class="mb-3 pt-5 text-light ">Cadastro de Usuário</h2>
 
     <form @submit.prevent="onSubmit" novalidate>
       <div class="display">

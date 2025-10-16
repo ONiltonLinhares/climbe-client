@@ -2,7 +2,7 @@
   <FormPesquisa @search="handleSearch" />
   <div class="container-fluid main-container">
     <table class="tabela">
-      <thead class="">
+      <thead class="header">
         <tr>
           <th scope="col">Código</th>
           <th scope="col">Cliente</th>
@@ -17,8 +17,10 @@
           <td>{{ item.cliente }}</td>
           <td>{{ item.criacao }}</td>
           <td>{{ item.vencimento }}</td>
-          <td>
-            {{ item.status }}
+          <td >
+            <span :class="['status-badge', statusClass(item.status)]">
+              {{ item.status.charAt(0).toUpperCase() + item.status.slice(1) }}
+            </span>
           </td>
         </tr>
       </tbody>
@@ -41,6 +43,7 @@ export default {
       type: Array,
       required: true,
     },
+
   },
   computed: {
     filteredItems() {
@@ -63,6 +66,18 @@ export default {
     handleSearch(search) {
       filtroDePesquisa.value = search
     },
+    statusClass(status) {
+      switch (status) {
+        case 'Ativo':
+          return 'status-ativo'
+        case 'Em Análise':
+          return 'status-analise'
+        case 'Expirado':
+          return 'status-expirado'
+        default:
+          return ''
+      }
+    },
   },
 }
 </script>
@@ -74,7 +89,7 @@ export default {
   border-radius: 20px;
   width: 85vw;
   overflow: hidden;
-  background-color: #1e293b6f;
+  background-color: #1e293b4a;
   border: solid 0.2px #475569;
   font-family: 'Poppins', sans-serif;
 }
@@ -85,7 +100,10 @@ table {
   min-width: 600px;
   color: white;
 }
-
+.header {
+  color: #ffffff8c;
+  font-size: larger;
+}
 th,
 td {
   padding: 10px;
@@ -102,25 +120,25 @@ tbody tr:hover {
   min-width: 88px;
   text-align: center;
   font-size: 1.01rem;
-  font-weight: 500;
-  border-radius: 13px;
+  font-weight: 300;
+  border-radius: 15px;
   padding: 4px 0;
   letter-spacing: 0.03em;
   box-shadow: 0 2px 8px #0001;
 }
 
-.status-aprovada {
-  background: #38b000;
+.status-ativo {
+  background: #64ff41a7;
   color: #000;
 }
 
-.status-enviada {
-  background: #ffd600;
+.status-analise {
+  background: #ffee009a;
   color: #000;
 }
 
-.status-recusada {
-  background: #f14653;
+.status-expirado {
+  background: #ff4741a8;
   color: #000;
 }
 

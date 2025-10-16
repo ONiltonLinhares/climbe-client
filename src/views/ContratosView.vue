@@ -1,7 +1,7 @@
 <template>
   <div class="container gradient-bg">
     <NavBar />
-    <h2 class="text-white">Contratos</h2>
+    <h2 class="text-white col-12">Contratos</h2>
 
     <TabelaContratos :items="items" />
   </div>
@@ -22,35 +22,35 @@ export default {
       items: [
         {
           id: '001',
-          cliente: 'Cliente 1',
+          cliente: 'Empresa 1',
           criacao: '2023-08-22',
           vencimento: '2026-09-22',
           status: 'Ativo',
         },
         {
           id: '002',
-          cliente: 'Cliente 2',
+          cliente: 'Climbe Mock',
           criacao: '2023-08-23',
           vencimento: '2023-09-23',
-          status: 'Inativo',
+          status: 'Expirado',
         },
         {
           id: '003',
-          cliente: 'Cliente 3',
+          cliente: 'JYP Entertainment',
           criacao: '2023-08-24',
           vencimento: '2026-09-24',
           status: 'Em Análise',
         },
         {
           id: '004',
-          cliente: 'Cliente 4',
+          cliente: 'Hybe Label',
           criacao: '2023-08-25',
           vencimento: '2024-09-25',
           status: 'Expirado',
         },
         {
           id: '005',
-          cliente: 'Cliente 5',
+          cliente: 'Empresa 5',
           criacao: '2023-08-26',
           vencimento: '2026-09-26',
           status: 'Ativo',
@@ -60,7 +60,7 @@ export default {
           cliente: 'Cliente 6',
           criacao: '2023-08-27',
           vencimento: '2026-09-27',
-          status: 'Ativo',
+          status: 'Expirado',
         },
         {
           id: '007',
@@ -71,24 +71,24 @@ export default {
         },
         {
           id: '008',
-          cliente: 'Cliente 8',
+          cliente: 'Dope Bank',
           criacao: '2023-08-29',
           vencimento: '2026-09-29',
           status: 'Ativo',
         },
         {
           id: '009',
-          cliente: 'Cliente 9',
+          cliente: 'Dru Gru ltda',
           criacao: '2023-08-30',
           vencimento: '2026-09-30',
           status: 'Ativo',
         },
         {
           id: '010',
-          cliente: 'Cliente 10',
+          cliente: 'Monsters Inc',
           criacao: '2023-08-31',
           vencimento: '2026-09-31',
-          status: 'Ativo',
+          status: 'Em Análise',
         },
       ],
     }
