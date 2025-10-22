@@ -14,12 +14,10 @@ import router from './router'
 const app = createApp(App)
 const pinia = createPinia()
 
-const idClientGoogle = import.meta.env.VITE_GOOGLE_CLIENT_ID
-
 app.use(pinia)
 app.use(router)
 app.use(vue3GoogleLogin, {
-  clientId: idClientGoogle,
+  clientId: import.meta.env.VITE_GOOGLE_CLIENT_ID,
 })
 pinia.use(piniaPluginPersistedState)
 app.use(VCalendar, {})
