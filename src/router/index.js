@@ -13,7 +13,7 @@ const router = createRouter({
       path: '/main',
       name: 'main',
       component: () => import('@/views/MainView.vue'),
-       meta: { requiresAuth: true },
+      meta: { requiresAuth: true },
     },
     {
       path: '/contratos',
@@ -25,13 +25,13 @@ const router = createRouter({
       path: '/calendario',
       name: 'calendario',
       component: () => import('@/views/CalendarioView.vue'),
-       meta: { requiresAuth: true },
+      meta: { requiresAuth: true },
     },
     {
       path: '/propostas',
       name: 'propostas',
       component: () => import('@/views/PropostasView.vue'),
-       meta: { requiresAuth: true },
+      meta: { requiresAuth: true },
     },
     {
       path: '/cadastroUsuario',
@@ -43,7 +43,7 @@ const router = createRouter({
       path: '/cadastroEmpresa',
       name: 'cadastroEmpresa',
       component: () => import('@/views/CadastroEmpresaView.vue'),
-      meta: {requiresAuth: true},
+      meta: { requiresAuth: true },
     },
   ],
   linkActiveClass: 'active',
