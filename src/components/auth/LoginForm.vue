@@ -1,46 +1,60 @@
 <template>
-  <div class="login-form-container">
+  <div class="register-form-container">
     <form @submit.prevent="handleSubmit" class="login-form" novalidate>
       <img src="/public/img/climbe-logo.png" alt="Climb Logo" class="brand-logo mb-4" />
-      <h2 class="form-title mb-4">Portal do Sócio</h2>
+      <h2 class="form-title mb-4">Acessar Plataforma</h2>
 
       <div class="form-group mb-3">
-        <input
-          type="email"
-          class="form-control"
-          :class="{ 'is-invalid': emailError }"
-          id="floatingEmail"
-          placeholder=" "
-          v-model="userData.email"
-          required
-        />
-        <label for="floatingEmail">Digite seu email</label>
+        <div class="input-wrapper">
+          <input
+            type="email"
+            class="form-control"
+            :class="{ 'is-invalid': emailError }"
+            id="floatingEmail"
+            placeholder=" "
+            v-model="userData.email"
+            @input="clearEmailError"
+            required
+          />
+          <label for="floatingEmail">Digite seu email</label>
+          <div class="validation-icon-wrapper">
+            <i v-if="emailError" class="bi bi-exclamation-circle-fill validation-icon"></i>
+          </div>
+        </div>
         <div v-if="emailError" class="invalid-feedback">
           {{ emailError }}
         </div>
       </div>
 
-      <div class="form-group mb-4">
-        <input
-          type="senha"
-          class="form-control"
-          :class="{ 'is-invalid': senhaError }"
-          id="floatingsenha"
-          placeholder=" "
-          v-model="userData.senha"
-          required
-        />
-        <label for="floatingsenha">Digite sua senha</label>
+      <div class="form-group mb-4 password-input-container">
+        <div class="input-wrapper">
+          <input
+            :type="passwordFieldType"
+            class="form-control"
+            :class="{ 'is-invalid': senhaError }"
+            id="floatingsenha"
+            placeholder=" "
+            v-model="userData.senha"
+            @input="clearSenhaError"
+            required
+          />
+          <label for="floatingsenha">Digite sua senha</label>
+          <div class="validation-icon-wrapper">
+            <i v-if="senhaError" class="bi bi-exclamation-circle-fill validation-icon"></i>
+          </div>
+          <i
+            @click="togglePasswordVisibility"
+            :class="[
+              'password-toggle-icon',
+              passwordFieldType === 'password' ? 'bi bi-eye-fill' : 'bi bi-eye-slash-fill',
+            ]"
+          >
+          </i>
+        </div>
         <div v-if="senhaError" class="invalid-feedback">
           {{ senhaError }}
         </div>
       </div>
-
-      <Transition name="fade-form-element">
-        <div v-if="alertaUser" class="alert alert-danger mt-3">
-          {{ alertaUser }}
-        </div>
-      </Transition>
 
       <button type="submit" class="w-100 btn btn-acessar" :disabled="isLoading">
         <span
@@ -51,14 +65,17 @@
         ></span>
         {{ isLoading ? 'ACESSANDO...' : 'ACESSAR' }}
       </button>
-      <div class="text-center mt-4">
-        <GoogleLoginButton @loginSuccess="handleSuccessfulGoogleLogin" />
-      </div>
+
+      <Transition name="fade-form-element">
+        <div v-if="alertaUser" class="alert alert-danger mt-3">
+          {{ alertaUser }}
+        </div>
+      </Transition>
 
       <div class="text-center mt-4 register-link">
-        <p>É sócio e ainda não tem acesso?</p>
-        <a href="#" @click.prevent="switchToRegisterView" class="text-decoration-none"
-          >Clique aqui</a
+        <p>Não possui uma conta?</p>
+        <a href="#" @click.prevent="switchToRegister" class="text-decoration-none"
+          >Crie uma conta</a
         >
       </div>
     </form>
@@ -66,22 +83,13 @@
 </template>
 
 <script>
-import GoogleLoginButton from './GoogleLoginButton.vue'
 import { useAuthStore } from '@/stores/auth/auth'
-
 export default {
-  components: {
-    GoogleLoginButton,
-  },
-
   emits: ['showRegister'],
-
   data() {
     return {
-      userData: {
-        email: '',
-        senha: '',
-      },
+      userData: { email: '', senha: '' },
+      passwordFieldType: 'password',
       isLoading: false,
       emailError: '',
       senhaError: '',
@@ -89,56 +97,59 @@ export default {
       authStore: null,
     }
   },
-
   created() {
     this.authStore = useAuthStore()
   },
-
   methods: {
-    switchToRegisterView() {
+    togglePasswordVisibility() {
+      this.passwordFieldType = this.passwordFieldType === 'password' ? 'text' : 'password'
+    },
+    switchToRegister() {
       this.$emit('showRegister')
     },
-
-    validateForm() {
+    validateEmail() {
       this.emailError = ''
-      this.senhaError = ''
-      this.alertaUser = ''
-      let isValid = true
-
-      // VALIDAÇÃO INPUT EMAIL
       if (!this.userData.email) {
         this.emailError = 'O campo de email é obrigatório.'
-        isValid = false
+        this.userData.email = ''
       } else if (!/\S+@\S+\.\S+/.test(this.userData.email)) {
         this.emailError = 'Por favor, insira um endereço de email válido.'
-        isValid = false
       }
-      // VALIDAÇÃO INPUT SENHA
+    },
+    clearEmailError() {
+      if (this.emailError && this.userData.email) {
+        this.emailError = ''
+      }
+    },
+    validatesenha() {
+      this.senhaError = ''
       if (!this.userData.senha) {
         this.senhaError = 'O campo de senha é obrigatório.'
-        isValid = false
+        this.userData.senha = ''
       } else if (this.userData.senha.length < 4) {
         this.senhaError = 'A senha deve ter pelo menos 4 caracteres.'
-        isValid = false
       }
-
-      return isValid
     },
-
-    // FUNÇÃO PARA ENVIAR O FORM PARA O BACKEND
+    clearSenhaError() {
+      if (this.senhaError && this.userData.senha) {
+        this.senhaError = ''
+      }
+    },
+    validateForm() {
+      this.validateEmail()
+      this.validatesenha()
+      return !this.emailError && !this.senhaError
+    },
     async handleSubmit() {
       if (!this.validateForm()) {
         return
       }
-
       this.isLoading = true
       this.alertaUser = ''
-
       try {
         await this.authStore.login(this.userData)
       } catch (error) {
-        console.error('Falha no Submit:', error)
-        this.alertaUser = 'Credenciais inválidas. Por favor, tente novamente.'
+        this.alertaUser = error.message || 'Email ou senha inválidos.'
       } finally {
         this.isLoading = false
       }
@@ -146,8 +157,50 @@ export default {
   },
 }
 </script>
+
 <style scoped>
-.login-form-container {
+.input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.validation-icon-wrapper {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: -2.5rem;
+  z-index: 5;
+}
+
+.validation-icon {
+  color: var(--bs-danger, #dc3545);
+  font-size: 1.25rem;
+}
+
+.password-toggle-icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 1.25rem;
+  z-index: 5;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.5rem;
+}
+
+.password-toggle-icon:hover {
+  color: #007bff;
+}
+
+.form-control.is-invalid {
+  background-image: none;
+}
+
+.password-input-container .form-control {
+  padding-right: 3.5rem;
+}
+
+.register-form-container {
   padding: 20px;
 }
 
@@ -281,6 +334,7 @@ export default {
 }
 
 .invalid-feedback {
+  display: block;
   color: #ffcdd2;
   font-weight: 500;
   margin-top: 0.25rem;
