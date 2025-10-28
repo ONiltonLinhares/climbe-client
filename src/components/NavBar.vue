@@ -19,32 +19,33 @@
             <span class="navbar-toggler-icon"></span>
           </button>
 
-          <div class="collapse navbar-collapse" id="navbarNavContent">
-            <ul class="navbar-nav main-navigation">
+          <div class="collapse navbar-collapse justify-content-between" id="navbarNavContent">
+
+            <ul class="navbar-nav main-navigation mx-auto">
               <li class="nav-item">
                 <router-link class="nav-link" :to="{ name: 'main' }">
-                  <i class="bi bi-border-style" style="font-size: 1.2rem;"></i>
+                  <i class="bi bi-border-style"></i>
                   <span>Dashboard</span>
                 </router-link>
               </li>
 
               <li class="nav-item">
                 <router-link class="nav-link" :to="{ name: 'contratos' }">
-                  <i class="bi bi-file-earmark-text" style="font-size: 1.2rem;"></i>
+                  <i class="bi bi-file-earmark-text"></i>
                   <span>Contratos</span>
                 </router-link>
               </li>
 
               <li class="nav-item">
                 <router-link class="nav-link" :to="{ name: 'calendario' }">
-                  <i class="bi bi-calendar-week" style="font-size: 1.2rem;"></i>
+                  <i class="bi bi-calendar-week"></i>
                   <span>Calendário</span>
                 </router-link>
               </li>
 
               <li class="nav-item">
                 <router-link class="nav-link" :to="{ name: 'propostas' }">
-                  <i class="bi bi-file-earmark-plus" style="font-size: 1.2rem;"></i>
+                  <i class="bi bi-file-earmark-plus"></i>
                   <span>Propostas</span>
                 </router-link>
               </li>
@@ -58,24 +59,22 @@
                   aria-expanded="false"
                   :class="{ active: isCadastroActive }"
                 >
-                  <i class="bi bi-person-plus" style="font-size: 1.25rem;"></i>
+                  <i class="bi bi-person-plus"></i>
                   <span>Cadastro</span>
                 </a>
-                <ul
-                  class="dropdown-menu dropdown-menu-dark"
-                  aria-labelledby="navbarDropdownMenuLink"
-                >
+                <ul class="dropdown-menu dropdown-menu-dark">
                   <li><a class="dropdown-item" href="/cadastroEmpresa">Cadastrar Empresa</a></li>
-                  <li><a class="dropdown-item" href="/cadastroUsuario">Cadastrar Sócio</a></li>
+                  <li><a class="dropdown-item" href="/cadastroUsuario">Cadastrar Usuário</a></li>
                   <li><a class="dropdown-item" href="#">Cadastrar Representante</a></li>
                 </ul>
               </li>
             </ul>
 
-            <ul class="navbar-nav right-icons">
+            <ul class="navbar-nav right-icons ms-auto">
               <li class="nav-item">
                 <a class="nav-link icon-link" href="#" aria-label="Notificações">
-                  <i class="bi bi-bell" style="font-size: 1.4rem;"></i>
+                  <i class="bi bi-bell"></i>
+                  <span class="link-text d-lg-none">Notificações</span>
                   <span class="notification-dot"></span>
                 </a>
               </li>
@@ -90,14 +89,12 @@
                   aria-label="Ver Perfil"
                 >
                   <div class="profile-circle"></div>
-                  <span class="dropdown-toggle-icon"></span>
+                  <span class="link-text d-lg-none">Perfil</span>
                 </a>
                 <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
                   <li><a class="dropdown-item" href="#">Meu Perfil</a></li>
                   <li><a class="dropdown-item" href="#">Configurações</a></li>
-                  <li>
-                    <hr class="dropdown-divider" />
-                  </li>
+                  <li><hr class="dropdown-divider" /></li>
                   <li><a class="dropdown-item" href="#">Sair</a></li>
                 </ul>
               </li>
@@ -108,6 +105,7 @@
     </header>
   </div>
 </template>
+
 <script>
 export default {
   computed: {
@@ -125,95 +123,52 @@ export default {
   --smooth-easing: cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes notification-pulse {
-  0%,
-  100% {
-    transform: scale(1);
-    box-shadow: 0 0 5px rgba(122, 193, 189, 0.5);
-  }
-
-  50% {
-    transform: scale(1.1);
-    box-shadow: 0 0 10px rgba(122, 193, 189, 1);
-  }
-}
-
-@keyframes spin-gear {
-  from {
-    transform: rotate(0deg);
-  }
-
-  to {
-    transform: rotate(180deg);
-  }
-}
-
 .navbar {
   background: linear-gradient(180deg, #182842 0%, #15243b 100%);
   font-family: 'Poppins', sans-serif;
-  font-size: 16px;
   padding: 1rem 2rem;
   border-bottom: 1px solid #2c3e50;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
 
+.navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(255,255,255,0.95)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
 .main-navigation {
-  margin-right: auto;
-  margin-left: auto;
   display: flex;
   gap: 1rem;
+  text-align: center;
 }
 
 .nav-link {
-  color: #bdc3c7;
+  color: #ffffff;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.8rem 1.6rem;
+  gap: 0.6rem;
+  padding: 0.8rem 1.4rem;
   border-radius: 12px;
   position: relative;
-  overflow: hidden;
-  transition: all 0.5s var(--smooth-easing);
+  transition: all 0.4s var(--smooth-easing);
+  font-size: 15px;
+}
+
+.nav-link i {
+  font-size: 1.2rem;
 }
 
 .nav-link:not(.active):hover {
-  transform: translateY(-3px);
-  color: #ffffff;
-}
-
-.nav-link::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(45deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.15));
-  opacity: 0;
-  border-radius: 12px;
-  transition: opacity 0.5s ease;
-  z-index: -1;
-}
-
-.nav-link:not(.active):hover::before {
-  opacity: 1;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
 }
 
 .nav-link.active {
   background-color: #7ac1bd;
-  color: #000;
+  color: #000 !important;
   font-weight: 600;
 }
 
@@ -224,7 +179,7 @@ export default {
 }
 
 .icon-link {
-  color: #bdc3c7;
+  color: #ffffff;
   position: relative;
   width: 48px;
   height: 48px;
@@ -236,13 +191,15 @@ export default {
 }
 
 .icon-link:hover {
-  color: #ffffff;
   background-color: #2c3e50;
   transform: scale(1.1);
 }
 
-.icon-link:hover .bi-gear {
-  animation: spin-gear 0.7s var(--smooth-easing);
+.link-text {
+  display: none;
+  color: #ffffff;
+  font-size: 15px;
+  margin-left: 0.5rem;
 }
 
 .notification-dot {
@@ -260,54 +217,21 @@ export default {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.25rem 0.5rem 0.25rem 0.75rem;
+  padding: 0.25rem 0.5rem;
   border-radius: 12px;
+  color: #ffffff;
   transition: background-color 0.3s ease;
 }
 
 .profile-link:hover {
   background-color: #2c3e50;
-  transform: none;
-}
-
-.profile-link:hover .profile-circle,
-.profile-circle {
-  border-color: #4f5a69;
-  transform: none;
-  box-shadow: none;
-  transition: border-color 0.4s var(--smooth-easing);
-}
-
-.profile-link:hover .profile-circle {
-  border-color: #7ac1bd;
 }
 
 .profile-circle {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  border: 2px solid #4f5a69;
-  cursor: pointer;
-  transition: all 0.4s var(--smooth-easing);
-}
-
-.profile-link .dropdown-toggle-icon {
-  display: inline-block;
-  width: 0;
-  height: 0;
-  margin-left: 0.255em;
-  vertical-align: 0.255em;
-  content: '';
-  border-top: 0.3em solid;
-  border-right: 0.3em solid transparent;
-  border-bottom: 0;
-  border-left: 0.3em solid transparent;
-  color: #bdc3c7;
-  transition: transform 0.2s ease-in-out;
-}
-
-.profile-link[aria-expanded='true'] .dropdown-toggle-icon {
-  transform: rotate(180deg);
+  border: 2px solid #7ac1bd;
 }
 
 .dropdown-menu {
@@ -315,14 +239,10 @@ export default {
   border: 1px solid #3c4f6b;
   border-radius: 12px;
   padding: 0.5rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-  margin-top: 0;
-  min-width: 180px;
 }
 
 .dropdown-item {
   color: #bdc3c7;
-  padding: 0.75rem 1.5rem;
   border-radius: 8px;
   transition: all 0.3s var(--smooth-easing);
 }
@@ -333,32 +253,38 @@ export default {
   transform: translateX(5px);
 }
 
-.dropdown-divider {
-  border-color: #4f5a69;
-}
-
-.right-icons .dropdown-menu-end {
-  right: 0 !important;
-  left: auto !important;
-  transform: translateX(0);
-  min-width: 180px;
-}
-
-@media (min-width: 992px) {
-  .dropdown-menu {
-    display: block;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(10px);
-    pointer-events: none;
-    transition: all 0.3s ease-out;
+@media (max-width: 991px) {
+  .main-navigation {
+    flex-direction: column;
+    align-items: start;
   }
 
-  .dropdown:hover > .dropdown-menu {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateY(0);
+  .right-icons {
+    flex-direction: column;
+    align-items: start;
+    width: 100%;
+    margin-top: 1rem;
   }
+
+  .icon-link,
+  .profile-link {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 0.8rem 1.4rem;
+    border-radius: 12px;
+  }
+
+  .link-text {
+    display: inline;
+  }
+
+ .profile-circle {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid #7ac1bd;
+    margin-right: 0;
+  }
+
 }
 </style>
