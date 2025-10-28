@@ -20,7 +20,6 @@
           </button>
 
           <div class="collapse navbar-collapse justify-content-between" id="navbarNavContent">
-
             <ul class="navbar-nav main-navigation mx-auto">
               <li class="nav-item">
                 <router-link class="nav-link" :to="{ name: 'main' }">
@@ -278,13 +277,12 @@ export default {
     display: inline;
   }
 
- .profile-circle {
+  .profile-circle {
     width: 22px;
     height: 22px;
     border-radius: 50%;
     border: 2px solid #7ac1bd;
     margin-right: 0;
   }
-
 }
 </style>

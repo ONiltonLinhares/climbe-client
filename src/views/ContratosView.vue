@@ -1,7 +1,7 @@
 <template>
   <div class="container gradient-bg">
     <NavBar />
-    <h2 class="text-white col-12">Contratos</h2>
+    <h2 class="text-white col-12 mt-5">Contratos</h2>
 
     <TabelaContratos :items="items" />
   </div>
