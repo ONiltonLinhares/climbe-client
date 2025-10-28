@@ -115,7 +115,7 @@
                         class="option-item"
                         @click="selectUf(estado)"
                       >
-                        {{ estado.sigla }}
+                        {{ estado.sigla }} - {{ estado.nome }}
                       </div>
                       <div v-if="filteredEstados.length === 0" class="option-item disabled">
                         Nenhum estado encontrado
@@ -138,8 +138,8 @@
                       form.cidade
                         ? form.cidade
                         : form.uf
-                          ? 'Selecione uma cidade'
-                          : 'Primeiro, selecione um estado'
+                          ? 'Selecione a cidade'
+                          : 'Selecione o estado'
                     }}
                   </div>
                   <transition name="fade">
@@ -161,7 +161,7 @@
                         {{ cidade.nome }}
                       </div>
                       <div v-if="filteredCidades.length === 0" class="option-item disabled">
-                        Nenhuma ci@/stores/cadastroEmpresa
+                        Nenhuma cidade encontrada
                       </div>
                     </div>
                   </transition>
@@ -220,7 +220,7 @@
             <legend class="section-title">Informações do Representante Legal</legend>
             <div class="row">
               <div class="col-md-6 mb-3">
-                <label for="nomeRepresentante" class="form-label">Nome do representante</label>
+                <label for="nomeRepresentante" class="form-label">Nome do completo</label>
                 <input
                   type="text"
                   id="nomeRepresentante"
@@ -683,15 +683,14 @@ export default {
 
 <style scoped>
 form {
-  background-color: rgba(30, 41, 59, 0.75);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  color: #fff;
+  background-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   padding: 2.5rem 0;
   border-radius: 16px;
-  border: 1px solid rgba(51, 65, 85, 0.7);
-  box-shadow:
-    0 10px 15px -3px rgb(0 0 0 / 0.1),
-    0 4px 6px -4px rgb(0 0 0 / 0.1);
+  border: none;
+  box-shadow: none;
 }
 
 .form-layout {
@@ -726,21 +725,22 @@ form {
 
 .section-title {
   font-size: 1.1rem;
-  font-weight: 500;
-  color: #94a3b8;
+  font-weight: 600;
+  color: #ffffff;
   margin-bottom: 1rem;
   padding-bottom: 0.5rem;
   border-bottom: 1px solid #334155;
 }
 
 .form-label {
-  color: #94a3b8;
+  color: #ffffff;
   margin-bottom: 0.5rem;
   font-size: 0.9rem;
+  font-weight: 600;
 }
 
 .form-control {
-  background-color: rgba(51, 65, 85, 0.5);
+  background-color: rgba(51, 65, 85, 0.627);
   border: 1px solid #475569;
   color: #e2e8f0;
   border-radius: 8px;
@@ -758,6 +758,19 @@ form {
   color: #64748b;
 }
 
+.custom-select .select-trigger {
+  background-color: rgba(51, 65, 85, 0.627);
+  border: 1px solid #475569;
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
+
+.select-trigger.open {
+  border-color: #22d3ee;
+  box-shadow: 0 0 0 0.25rem rgba(34, 211, 238, 0.25);
+}
+
 .custom-select {
   position: relative;
   width: 100%;
@@ -772,11 +785,6 @@ form {
 .select-trigger {
   display: flex;
   align-items: center;
-  background-color: rgba(51, 65, 85, 0.5);
-  border: 1px solid #475569;
-  color: #e2e8f0;
-  border-radius: 8px;
-  padding: 0.75rem 1rem;
   cursor: pointer;
   transition: border-color 0.2s;
   user-select: none;
@@ -794,10 +802,6 @@ form {
   transition: transform 0.3s ease;
 }
 
-.select-trigger.open {
-  border-color: #22d3ee;
-}
-
 .select-trigger.open:after {
   transform: rotate(225deg);
 }
@@ -808,7 +812,7 @@ form {
   left: 0;
   right: 0;
   z-index: 100;
-  background-color: #334155;
+  background-color: rgba(30, 41, 59, 0.95);
   border: 1px solid #475569;
   border-radius: 8px;
   max-height: 250px;
@@ -894,12 +898,12 @@ form {
   transition:
     border-color 0.3s,
     background-color 0.3s;
-  background-color: rgba(51, 65, 85, 0.5);
+  background-color: transparent;
 }
 
 .upload-box:hover {
   border-color: #22d3ee;
-  background-color: #475569;
+  background-color: rgba(71, 85, 105, 0.2);
 }
 
 .form-actions-wrapper {
@@ -986,7 +990,6 @@ form {
   }
 }
 
-/* ESTILOS ADICIONAIS PARA FEEDBACK DE VALIDAÇÃO */
 .is-invalid {
   border-color: #f87171 !important;
 }
@@ -1007,6 +1010,7 @@ form {
   width: 100%;
   text-align: left;
 }
+
 .file-list {
   text-align: center;
   font-size: 0.9rem;

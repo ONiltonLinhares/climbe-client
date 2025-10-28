@@ -108,6 +108,7 @@
                   role="button"
                   data-bs-toggle="dropdown"
                   aria-expanded="false"
+                  :class="{ active: isCadastroActive }"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -158,7 +159,7 @@
               </li>
               <li class="nav-item dropdown">
                 <a
-                  class="nav-link profile-link"
+                  class="nav-link profile-link profile-dropdown-toggle"
                   href="#"
                   role="button"
                   data-bs-toggle="dropdown"
@@ -166,6 +167,7 @@
                   aria-label="Ver Perfil"
                 >
                   <div class="profile-circle"></div>
+                  <span class="dropdown-toggle-icon"></span>
                 </a>
                 <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
                   <li><a class="dropdown-item" href="#">Meu Perfil</a></li>
@@ -185,7 +187,13 @@
 </template>
 
 <script>
-export default {}
+export default {
+  computed: {
+    isCadastroActive() {
+      return this.$route.path.startsWith('/cadastro')
+    },
+  },
+}
 </script>
 
 <style scoped>
@@ -327,12 +335,29 @@ export default {}
 }
 
 .profile-link {
-  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem 0.25rem 0.75rem;
+  border-radius: 12px;
+  transition: background-color 0.3s ease;
 }
 
 .profile-link:hover {
-  background-color: transparent;
+  background-color: #2c3e50;
   transform: none;
+}
+
+.profile-link:hover .profile-circle,
+.profile-circle {
+  border-color: #4f5a69;
+  transform: none;
+  box-shadow: none;
+  transition: border-color 0.4s var(--smooth-easing);
+}
+
+.profile-link:hover .profile-circle {
+  border-color: #7ac1bd;
 }
 
 .profile-circle {
@@ -344,10 +369,23 @@ export default {}
   transition: all 0.4s var(--smooth-easing);
 }
 
-.profile-link:hover .profile-circle {
-  border-color: #7ac1bd;
-  transform: scale(1.1) rotate(15deg);
-  box-shadow: 0 0 15px rgba(122, 193, 189, 0.4);
+.profile-link .dropdown-toggle-icon {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-left: 0.255em;
+  vertical-align: 0.255em;
+  content: '';
+  border-top: 0.3em solid;
+  border-right: 0.3em solid transparent;
+  border-bottom: 0;
+  border-left: 0.3em solid transparent;
+  color: #bdc3c7;
+  transition: transform 0.2s ease-in-out;
+}
+
+.profile-link[aria-expanded='true'] .dropdown-toggle-icon {
+  transform: rotate(180deg);
 }
 
 .dropdown-menu {
@@ -380,7 +418,7 @@ export default {}
 .right-icons .dropdown-menu-end {
   right: 0 !important;
   left: auto !important;
-  transform: translateX(-60px);
+  transform: translateX(0);
   min-width: 180px;
 }
 
