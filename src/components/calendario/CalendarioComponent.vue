@@ -1,5 +1,5 @@
 <template>
-  <div class.name="calendar-wrapper">
+  <div class="calendar-wrapper">
     <div v-if="isLoading" class="loading-overlay">
       <div class="spinner"></div>
     </div>
@@ -17,42 +17,35 @@
     >
       <template #header-left-button>
         <button class="nav-button" @click="vcalendar.movePrev()" aria-label="Mês anterior">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            fill="currentColor"
-            class="bi bi-chevron-left"
-            viewBox="0 0 16 16"
-          >
-            <path
-              fill-rule="evenodd"
-              d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z"
-            />
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+            class="bi bi-chevron-left" viewBox="0 0 16 16">
+            <path fill-rule="evenodd"
+              d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z" />
           </svg>
         </button>
       </template>
 
       <template #header-right-button>
         <button class="nav-button" @click="vcalendar.moveNext()" aria-label="Próximo mês">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            fill="currentColor"
-            class="bi bi-chevron-right"
-            viewBox="0 0 16 16"
-          >
-            <path
-              fill-rule="evenodd"
-              d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"
-            />
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+            class="bi bi-chevron-right" viewBox="0 0 16 16">
+            <path fill-rule="evenodd"
+              d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z" />
           </svg>
         </button>
       </template>
     </VCalendar>
+
+
+    <div class="calendar-legend">
+      <span class="legend-dot" style="background-color: var(--event-blue)"></span> Entrega
+      <span class="legend-dot" style="background-color: var(--event-green)"></span> Pagamento
+      <span class="legend-dot" style="background-color: var(--event-orange)"></span> Reunião
+      <span class="legend-dot" style="background-color: #f1c40f"></span> Vencimento
+    </div>
   </div>
 </template>
+
 
 <script>
 import 'v-calendar/dist/style.css'
@@ -80,7 +73,12 @@ export default {
         },
         ...this.events.map((event) => ({
           key: event.id,
-          bar: { color: event.color, class: 'animated-bar' },
+          bar: {
+    color: event.color,
+    class: 'animated-bar',
+    label: event.description
+},
+
           dates: event.dates,
           popover: { label: event.description, visibility: 'hover', hideIndicator: true },
           customData: event,
@@ -189,8 +187,12 @@ export default {
 
 .calendar-wrapper {
   position: relative;
-  width: 90%;
-  max-width: 1200px;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   animation: fadeIn 0.8s var(--smooth-easing);
 }
 
@@ -262,8 +264,11 @@ export default {
 
 .vc-day {
   position: relative;
-  min-height: 110px;
-  padding: 8px;
+  min-height: 40px;
+  padding: 30px;
+  border: 1px solid var(--border-color);
+  box-sizing: border-box;
+  color: #ffffff;
   transition: all 0.3s var(--smooth-easing);
 }
 
@@ -342,4 +347,66 @@ export default {
   font-family: var(--font-family) !important;
   color: var(--text-primary) !important;
 }
+
+.calendar-legend {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  width: 100%;
+  max-width: 900px;
+  text-align: center;
+  font-family: var(--font-family);
+  color: var(--text-secondary);
+  font-size: 15px;
+  letter-spacing: 0.3px;
+}
+
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+  transform: translateY(1px);
+}
+
+.vc-bar {
+  height: auto;
+  border-radius: 6px;
+  text-align: center; /* centraliza o texto */
+  padding: 6px 10px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 4px;
+  transition: transform 0.3s var(--smooth-easing);
+}
+
+.vc-bar:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+.vc-bar[data-color='blue'] {
+  background-color: var(--event-blue) !important;
+}
+.vc-bar[data-color='green'] {
+  background-color: var(--event-green) !important;
+}
+.vc-bar[data-color='orange'] {
+  background-color: var(--event-orange) !important;
+}
+.vc-bar[data-color='yellow'] {
+  background-color: #f1c40f !important;
+  color: #222 !important;
+}
+
+
 </style>
