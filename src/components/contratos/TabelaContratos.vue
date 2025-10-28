@@ -1,5 +1,9 @@
 <template>
-  <FormPesquisa @search="handleSearch" />
+  <div class="filtros">
+    <FormPesquisa @search="handleSearch" />
+    <FiltroDropdown @filter="handleFilter" />
+  </div>
+
   <div class="container-fluid main-container">
     <table class="tabela">
       <thead class="header">
@@ -30,56 +34,73 @@
 
 <script>
 import FormPesquisa from '@/components/contratos/FormPesquisa.vue'
-import { ref } from 'vue'
-const filtroDePesquisa = ref('')
+import FiltroDropdown from './FiltroDropdown.vue'
+
 export default {
   name: 'TabelaContratos',
-  components: {
-    FormPesquisa,
-  },
+  components: { FormPesquisa, FiltroDropdown },
 
   props: {
-    items: {
-      type: Array,
-      required: true,
-    },
+    items: { type: Array, required: true }
   },
+
+  data() {
+    return {
+      filtroDePesquisa: '',
+      filtroDeStatus: ''
+    }
+  },
+
   computed: {
     filteredItems() {
-      if (filtroDePesquisa.value != '') {
-        return this.items.filter(
-          (item) =>
-            item.id.toString().includes(filtroDePesquisa.value) ||
-            item.cliente.toLowerCase().includes(filtroDePesquisa.value.toLowerCase()) ||
-            item.status.toLowerCase().includes(filtroDePesquisa.value.toLowerCase()) ||
-            item.criacao.toLowerCase().includes(filtroDePesquisa.value.toLowerCase()) ||
-            item.vencimento.toLowerCase().includes(filtroDePesquisa.value.toLowerCase()),
-        )
-      } else {
-        return this.items
+      let lista = this.items
+
+      switch (this.filtroDeStatus) {
+        case 'ativos':
+          lista = lista.filter(item => item.status === 'Ativo')
+          break
+        case 'expirados':
+          lista = lista.filter(item => item.status === 'Expirado')
+          break
+        case 'analise':
+          lista = lista.filter(item => item.status === 'Em Análise')
+          break
       }
-    },
+
+      if (this.filtroDePesquisa) {
+        const busca = this.filtroDePesquisa.toLowerCase()
+        lista = lista.filter(item =>
+          item.id.toString().includes(busca) ||
+          item.cliente.toLowerCase().includes(busca) ||
+          item.status.toLowerCase().includes(busca) ||
+          item.criacao.toLowerCase().includes(busca) ||
+          item.vencimento.toLowerCase().includes(busca)
+        )
+      }
+
+      return lista
+    }
   },
 
   methods: {
     handleSearch(search) {
-      filtroDePesquisa.value = search
+      this.filtroDePesquisa = search
+    },
+    handleFilter(filter) {
+      this.filtroDeStatus = filter
     },
     statusClass(status) {
       switch (status) {
-        case 'Ativo':
-          return 'status-ativo'
-        case 'Em Análise':
-          return 'status-analise'
-        case 'Expirado':
-          return 'status-expirado'
-        default:
-          return ''
+        case 'Ativo': return 'status-ativo'
+        case 'Em Análise': return 'status-analise'
+        case 'Expirado': return 'status-expirado'
+        default: return ''
       }
-    },
-  },
+    }
+  }
 }
 </script>
+
 
 <style scoped>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
@@ -148,6 +169,12 @@ tbody tr:hover {
 .status-expirado {
   background: #ff4741a8;
   color: #000;
+}
+
+.filtros{
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
 }
 
 @media (max-width: 600px) {
