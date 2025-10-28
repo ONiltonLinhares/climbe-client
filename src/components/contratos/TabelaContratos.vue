@@ -17,7 +17,7 @@
           <td>{{ item.cliente }}</td>
           <td>{{ item.criacao }}</td>
           <td>{{ item.vencimento }}</td>
-          <td >
+          <td>
             <span :class="['status-badge', statusClass(item.status)]">
               {{ item.status.charAt(0).toUpperCase() + item.status.slice(1) }}
             </span>
@@ -43,7 +43,6 @@ export default {
       type: Array,
       required: true,
     },
-
   },
   computed: {
     filteredItems() {

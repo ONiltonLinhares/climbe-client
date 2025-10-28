@@ -1,11 +1,10 @@
 <template>
   <div class="container mt-5">
-    <h2 class="mb-3 pt-5 text-light ">Cadastro de Usuário</h2>
+    <h2 class="mb-3 pt-5 text-light">Cadastro de Usuário</h2>
 
     <form @submit.prevent="onSubmit" novalidate>
       <div class="display">
         <div class="g-3">
-
           <div class="col-md-6">
             <label for="nome" class="form-label">Nome Completo</label>
             <input type="text" id="nome" class="form-control" v-model="form.nome" required />
@@ -24,7 +23,6 @@
             <div class="invalid-feedback">Informe um e-mail válido.</div>
           </div>
 
-
           <div class="col-md-6">
             <label for="telefone" class="form-label">Contato</label>
             <input
@@ -36,7 +34,7 @@
             />
           </div>
 
-          <div class="col-md-6" >
+          <div class="col-md-6">
             <label for="cargo" class="form-label">Cargo</label>
             <select id="cargo" class="form-select form-control" v-model="form.cargo" required>
               <option disabled value="">Selecione o cargo</option>
@@ -44,13 +42,11 @@
               <option>Gerente</option>
               <option>Analista</option>
             </select>
-
           </div>
         </div>
         <div>
           <div class="form-label">Situação da conta</div>
           <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
-
             <input
               type="radio"
               class="btn-check"
@@ -73,7 +69,9 @@
       </div>
       <!-- Botões -->
       <div class="d-flex justify-content-end gap-4">
-        <button type="button" class="btn btn-secondary btn-cancel" @click="onReset">Cancelar</button>
+        <button type="button" class="btn btn-secondary btn-cancel" @click="onReset">
+          Cancelar
+        </button>
         <button type="submit" class="btn btn-primary btn-submit">Finalizar Cadastro</button>
       </div>
     </form>
@@ -168,7 +166,7 @@ form {
   transform: none;
   box-shadow: none;
 }
-.btn-outline-primary{
+.btn-outline-primary {
   color: #14b8a6;
   border-color: #14b8a6;
   background-color: transparent;
