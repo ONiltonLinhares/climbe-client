@@ -190,6 +190,7 @@ export default {
   width: 100%;
   max-width: 900px;
   margin: 0 auto;
+  margin-top: 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -364,22 +365,23 @@ export default {
   letter-spacing: 0.3px;
 }
 
-
-.legend-dot {
+.calendar-legend .legend-dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
   display: inline-block;
-  margin-right: 6px;
-  transform: translateY(1px);
+  margin-right: -12px;
+  vertical-align: middle;
+  position: relative;
+  top: -1px;
 }
 
 .vc-bar {
   height: auto;
   border-radius: 6px;
-  text-align: center; /* centraliza o texto */
-  padding: 6px 10px;
-  color: #fff;
+  text-align: center;
+  padding: 4px 8px;
+  color: #ffffff;
   font-size: 13px;
   font-weight: 500;
   white-space: nowrap;
@@ -387,11 +389,6 @@ export default {
   text-overflow: ellipsis;
   margin-bottom: 4px;
   transition: transform 0.3s var(--smooth-easing);
-}
-
-.vc-bar:hover {
-  transform: scale(1.05);
-  opacity: 0.9;
 }
 
 .vc-bar[data-color='blue'] {

@@ -19,6 +19,7 @@ export default {
 </script>
 
 <style scoped>
+
 .container {
   margin: 0;
   display: flex;
@@ -31,6 +32,13 @@ export default {
   min-width: 100vw;
   overflow-x: hidden;
 }
+
+.container h1 {
+  color: #ffffff;
+  font-size: 1.9rem;
+  margin-top: -50px;
+}
+
 
 .gradient-bg {
   background: linear-gradient(
