@@ -1,5 +1,5 @@
 <template>
-  <form class="my-2 my-lg-0">
+  <form class="">
     <div class="input-group">
       <i class="bi bi-search"></i>
       <input
@@ -33,6 +33,7 @@ export default {
   border-radius: 25px;
   color: white;
 }
+
 .form-control::placeholder {
   color: rgba(255, 255, 255, 0.688);
 }
@@ -46,4 +47,13 @@ export default {
   background-color: #1e293b6f;
   padding-left: 10px;
 }
+
+.input-group i {
+  color: #ffffff8c;
+}
+
+.form-control:focus  {
+  box-shadow: none;
+}
+
 </style>
