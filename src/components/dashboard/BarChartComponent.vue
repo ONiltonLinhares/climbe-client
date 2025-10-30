@@ -24,11 +24,11 @@ export default {
   props: {
     labels: {
       type: Array,
-      default: () => ['Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+      default: () => ['Jan','Fev','Mar','Abr','Mai','Jun','Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
     },
     values: {
       type: Array,
-      default: () => [40, 55, 70, 30, 20, 15],
+      default: () => [33, 50, 60, 80, 40, 55, 70, 30, 20, 15, 22, 65],
     },
   },
   computed: {
