@@ -26,7 +26,6 @@ export default {
   padding: 6px 10px;
   border-radius: 6px;
   border: solid 0.2px #475569;
-
   background-color: #1e293b6f;
   font-size: 14px;
   cursor: pointer;
