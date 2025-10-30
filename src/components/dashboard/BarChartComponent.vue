@@ -1,0 +1,75 @@
+<template>
+  <div>
+    <Bar :data="chartData" :options="chartOptions" />
+  </div>
+</template>
+
+<script>
+import { Bar } from 'vue-chartjs'
+import {
+  Chart as ChartJS,
+  Title,
+  Tooltip,
+  Legend,
+  BarElement,
+  CategoryScale,
+  LinearScale,
+} from 'chart.js'
+
+ChartJS.register(Title, Tooltip, Legend, BarElement, CategoryScale, LinearScale)
+
+export default {
+  name: 'BarChartComponent',
+  components: { Bar },
+  props: {
+    labels: {
+      type: Array,
+      default: () => ['Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+    },
+    values: {
+      type: Array,
+      default: () => [40, 55, 70, 30, 20, 15],
+    },
+  },
+  computed: {
+    chartData() {
+      return {
+        labels: this.labels,
+        datasets: [
+          {
+            label: 'Contratos',
+            backgroundColor: '#26a199',
+            borderRadius: 8,
+            data: this.values,
+          },
+        ],
+      }
+    },
+    chartOptions() {
+      return {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+        },
+        scales: {
+          x: {
+            ticks: { color: '#ccc' },
+            grid: { color: 'rgba(255,255,255,0.03)' },
+          },
+          y: {
+            ticks: { color: '#ccc' },
+            grid: { color: 'rgba(255,255,255,0.03)' },
+          },
+        },
+      }
+    },
+  },
+}
+</script>
+
+<style scoped>
+div {
+  height: 250px;
+}
+</style>
