@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="chart-container">
     <Bar :data="chartData" :options="chartOptions" />
   </div>
 </template>
@@ -51,6 +51,12 @@ export default {
         maintainAspectRatio: false,
         plugins: {
           legend: { display: false },
+          title: {
+            display: true,
+            text: 'Contratos por Mês',
+            color: '#ffffff',
+            font: { size: 16 },
+          },
         },
         scales: {
           x: {
@@ -69,7 +75,8 @@ export default {
 </script>
 
 <style scoped>
-div {
-  height: 250px;
+.chart-container {
+  height: 310px;
+  width: 100%; 
 }
 </style>
