@@ -1,8 +1,8 @@
 <template>
-  <div class="gradient-bg">
+  <div class="gradient-bg container">
     <NavBar />
     <div class="propostas-content">
-      <h1 class="text-light titulo-propostas">Propostas</h1>
+      <h2 class="text-white col-12">Propostas</h2>
       <PropostasComponent />
     </div>
   </div>
@@ -36,6 +36,6 @@ export default {
 }
 
 .propostas-content {
-  margin-top: 36px;
+  margin-top: 20px;
 }
 </style>
