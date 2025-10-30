@@ -1,5 +1,5 @@
 <template>
-  <div class="container-fluid">
+  <div class="">
     <header>
       <nav class="navbar fixed-top navbar-expand-lg">
         <div class="container-fluid">

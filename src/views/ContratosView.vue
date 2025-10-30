@@ -1,8 +1,7 @@
 <template>
   <div class="container gradient-bg">
     <NavBar />
-    <h2 class="text-white col-12 mt-5">Contratos</h2>
-
+    <h2 class="text-white col-12 ">Contratos</h2>
     <TabelaContratos :items="items" />
   </div>
 </template>
@@ -90,6 +89,28 @@ export default {
           vencimento: '2026-09-31',
           status: 'Em Análise',
         },
+        {
+          id: '011',
+          cliente: 'Empresa 11',
+          criacao: '2023-09-01',
+          vencimento: '2026-10-01',
+          status: 'Ativo',
+        },
+        {
+          id: '012',
+          cliente: 'Empresa 12',
+          criacao: '2023-09-02',
+          vencimento: '2026-10-02',
+          status: 'Ativo',
+        },
+        {
+          id: '013',
+          cliente: 'Empresa 13',
+          criacao: '2023-09-03',
+          vencimento: '2026-10-03',
+          status: 'Ativo',
+        },
+
       ],
     }
   },
@@ -102,7 +123,6 @@ export default {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   min-height: 100vh;
   gap: 20px;
   min-width: 100vw;

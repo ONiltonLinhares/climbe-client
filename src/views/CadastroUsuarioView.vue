@@ -1,8 +1,8 @@
 <template>
-  <div class="gradient-bg">
+  <div class="gradient-bg container">
     <NavBar />
-    <div class="">
-      <h1 class="text-light">Cadastrar Usuário</h1>
+    <div class="mt-3">
+      <h2 class="text-white col-12">Cadastrar Usuário</h2>
       <CadastroUsuario />
     </div>
   </div>
