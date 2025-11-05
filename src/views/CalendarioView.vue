@@ -42,4 +42,11 @@ export default {
     #26a199 100%
   );
 }
+
+.container h1 {
+  color: #ffffff;
+  font-size: 1.9rem;
+  margin-top: -50px;
+}
+
 </style>
