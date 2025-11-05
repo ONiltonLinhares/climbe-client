@@ -29,6 +29,9 @@
         </tr>
       </tbody>
     </table>
+        <button class="btn-add-contrato" title="Novo Contrato">
+      <i class="bi bi-plus"></i>
+    </button>
   </div>
 </template>
 
@@ -175,6 +178,28 @@ tbody tr:hover {
   display: flex;
   justify-content: space-between;
   gap: 10px;
+}
+.btn-add-contrato {
+  position: fixed;
+  right: 24px;
+  bottom: 20px;
+  width: 49px;
+  height: 49px;
+  border-radius: 50%;
+  background: #14bfa4;
+  color: #11343e;
+  border: none;
+  font-size: 1.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 14px 0 rgba(29, 233, 182, 0.22);
+  transition: background 0.18s;
+  z-index: 2;
+}
+
+.btn-add-contrato:hover {
+  background: #1de9b6;
 }
 
 @media (max-width: 600px) {
