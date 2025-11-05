@@ -37,8 +37,8 @@ const calendarOptions = ref({
   initialView: 'dayGridMonth',
   headerToolbar: {
     left: 'prev,next today',
-    center: 'title',
-    right: ''
+    center: '',
+    right: 'title'
   },
   locale: 'pt-br',
   events: (fetchInfo, successCallback, failureCallback) => {
@@ -72,6 +72,23 @@ onMounted(() => {
   }, 1500)
 })
 </script>
+
+<style>
+:root {
+  --font-family: 'Poppins', sans-serif;
+  --bg-primary: #15243b;
+  --bg-secondary: #0d1a2e;
+  --border-color: #2c3e50;
+  --accent-color: #7ac1bd;
+  --accent-glow: rgba(122, 193, 189, 0.4);
+  --event-blue: #3498db;
+  --event-green: #1abc9c;
+  --event-orange: #f39c12;
+  --event-yellow: #f1c40f;
+  --text-primary: #e0e0e0;
+  --text-secondary: #bdc3c7;
+}
+</style>
 
 <style scoped>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
@@ -108,9 +125,9 @@ onMounted(() => {
 .calendar-wrapper {
   position: relative;
   width: 100%;
-  max-width: 900px;
+  max-width: 1400px;
   margin: 0 auto;
-  margin-top: 20px;
+  margin-top: 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -140,12 +157,16 @@ onMounted(() => {
 
 .custom-calendar {
   background-color: var(--bg-primary);
+  height: 700px;
   padding: 1.5rem;
   border-radius: 16px;
   border: none;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
   color: var(--text-primary);
   font-family: var(--font-family);
+  width: 70%;
+  color: var(--text-primary)
+
 }
 
 .fc .fc-toolbar-title {
@@ -173,20 +194,34 @@ onMounted(() => {
   transform: scale(1.1);
 }
 
+.fc-daygrid-day-frame {
+  padding: 10px;
+}
+
 .fc-daygrid-day {
   border-color: var(--border-color);
 }
 
 .fc-daygrid-day-number {
   color: var(--text-secondary);
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.fc-daygrid-day-number:visited {
+  color: var(--text-primary) !important;
+}
+
+.fc-daygrid-day-number:hover {
+  color: var(--accent-color) !important;
 }
 
 .fc-event {
   border: none;
   border-radius: 6px;
-  padding: 4px 8px;
+  padding: 6px 10px;
   color: #fff;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
@@ -202,18 +237,19 @@ onMounted(() => {
   animation: slideIn 0.4s ease;
 }
 
-/* Legenda */
 .calendar-legend {
   display: flex;
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
-  gap: 1.5rem;
+  gap: 1rem;
   margin-top: 1rem;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   font-size: 15px;
-  letter-spacing: 0.3px;
+  letter-spacing: 1px;
   font-family: var(--font-family);
+  vertical-align: middle;
+  line-height: 1;
 }
 
 .calendar-legend .legend-dot {
@@ -221,7 +257,7 @@ onMounted(() => {
   height: 10px;
   border-radius: 50%;
   display: inline-block;
-  margin-right: 6px;
+  margin-right: -6px;
   vertical-align: middle;
 }
 </style>
