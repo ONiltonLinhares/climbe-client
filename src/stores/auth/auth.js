@@ -29,7 +29,7 @@ export const useAuthStore = defineStore('auth', {
     async loginComGoogle(tokenGoogle) {
       try {
         const requestBody = {
-          tokenGoogle: tokenGoogle,
+          tokenGoogle: tokenGoogle
         }
         const responseData = await api.post('/auth/login', requestBody)
         const token = responseData
