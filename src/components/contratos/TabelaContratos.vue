@@ -29,19 +29,26 @@
         </tr>
       </tbody>
     </table>
-    <button class="btn-add-contrato" title="Novo Contrato">
+    <button class="btn-add-contrato" title="Novo Contrato" @click="modalAberto = true">
       <i class="bi bi-plus"></i>
     </button>
   </div>
+  <ModalNovoContrato
+    v-if="modalAberto"
+    :value="novoContrato"
+    @close="modalAberto = false"
+    @save="salvarContrato"
+  />
 </template>
 
 <script>
 import FormPesquisa from '@/components/contratos/FormPesquisa.vue'
 import FiltroDropdown from './FiltroDropdown.vue'
+import ModalNovoContrato from '@/components/contratos/ModalNovoContrato.vue'
 
 export default {
   name: 'TabelaContratos',
-  components: { FormPesquisa, FiltroDropdown },
+  components: { FormPesquisa, FiltroDropdown, ModalNovoContrato },
 
   props: {
     items: { type: Array, required: true },
@@ -51,6 +58,8 @@ export default {
     return {
       filtroDePesquisa: '',
       filtroDeStatus: '',
+      modalAberto: false,
+      novoContrato: { id: '', cliente: '', criacao: '', vencimento: '', status: 'Ativo' },
     }
   },
 
@@ -104,6 +113,11 @@ export default {
         default:
           return ''
       }
+    },
+    salvarContrato(contrato) {
+      this.$emit('add-contrato', contrato)
+      this.modalAberto = false
+      this.novoContrato = { id: '', cliente: '', criacao: '', vencimento: '', status: 'Ativo' }
     },
   },
 }
