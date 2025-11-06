@@ -29,25 +29,37 @@
         </tr>
       </tbody>
     </table>
+    <button class="btn-add-contrato" title="Novo Contrato" @click="modalAberto = true">
+      <i class="bi bi-plus"></i>
+    </button>
   </div>
+  <ModalNovoContrato
+    v-if="modalAberto"
+    :value="novoContrato"
+    @close="modalAberto = false"
+    @save="salvarContrato"
+  />
 </template>
 
 <script>
 import FormPesquisa from '@/components/contratos/FormPesquisa.vue'
 import FiltroDropdown from './FiltroDropdown.vue'
+import ModalNovoContrato from '@/components/contratos/ModalNovoContrato.vue'
 
 export default {
   name: 'TabelaContratos',
-  components: { FormPesquisa, FiltroDropdown },
+  components: { FormPesquisa, FiltroDropdown, ModalNovoContrato },
 
   props: {
-    items: { type: Array, required: true }
+    items: { type: Array, required: true },
   },
 
   data() {
     return {
       filtroDePesquisa: '',
-      filtroDeStatus: ''
+      filtroDeStatus: '',
+      modalAberto: false,
+      novoContrato: { id: '', cliente: '', criacao: '', vencimento: '', status: 'Ativo' },
     }
   },
 
@@ -57,29 +69,30 @@ export default {
 
       switch (this.filtroDeStatus) {
         case 'ativos':
-          lista = lista.filter(item => item.status === 'Ativo')
+          lista = lista.filter((item) => item.status === 'Ativo')
           break
         case 'expirados':
-          lista = lista.filter(item => item.status === 'Expirado')
+          lista = lista.filter((item) => item.status === 'Expirado')
           break
         case 'analise':
-          lista = lista.filter(item => item.status === 'Em Análise')
+          lista = lista.filter((item) => item.status === 'Em Análise')
           break
       }
 
       if (this.filtroDePesquisa) {
         const busca = this.filtroDePesquisa.toLowerCase()
-        lista = lista.filter(item =>
-          item.id.toString().includes(busca) ||
-          item.cliente.toLowerCase().includes(busca) ||
-          item.status.toLowerCase().includes(busca) ||
-          item.criacao.toLowerCase().includes(busca) ||
-          item.vencimento.toLowerCase().includes(busca)
+        lista = lista.filter(
+          (item) =>
+            item.id.toString().includes(busca) ||
+            item.cliente.toLowerCase().includes(busca) ||
+            item.status.toLowerCase().includes(busca) ||
+            item.criacao.toLowerCase().includes(busca) ||
+            item.vencimento.toLowerCase().includes(busca),
         )
       }
 
       return lista
-    }
+    },
   },
 
   methods: {
@@ -91,16 +104,24 @@ export default {
     },
     statusClass(status) {
       switch (status) {
-        case 'Ativo': return 'status-ativo'
-        case 'Em Análise': return 'status-analise'
-        case 'Expirado': return 'status-expirado'
-        default: return ''
+        case 'Ativo':
+          return 'status-ativo'
+        case 'Em Análise':
+          return 'status-analise'
+        case 'Expirado':
+          return 'status-expirado'
+        default:
+          return ''
       }
-    }
-  }
+    },
+    salvarContrato(contrato) {
+      this.$emit('add-contrato', contrato)
+      this.modalAberto = false
+      this.novoContrato = { id: '', cliente: '', criacao: '', vencimento: '', status: 'Ativo' }
+    },
+  },
 }
 </script>
-
 
 <style scoped>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
@@ -139,7 +160,7 @@ tbody tr:hover {
   border-bottom-left-radius: 20px;
   border-top-left-radius: 20px;
 }
-.status-col{
+.status-col {
   border-bottom-right-radius: 20px;
   border-top-right-radius: 20px;
 }
@@ -171,10 +192,32 @@ tbody tr:hover {
   color: #000;
 }
 
-.filtros{
+.filtros {
   display: flex;
   justify-content: space-between;
   gap: 10px;
+}
+.btn-add-contrato {
+  position: fixed;
+  right: 24px;
+  bottom: 20px;
+  width: 49px;
+  height: 49px;
+  border-radius: 50%;
+  background: #14bfa4;
+  color: #11343e;
+  border: none;
+  font-size: 1.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 14px 0 rgba(29, 233, 182, 0.22);
+  transition: background 0.18s;
+  z-index: 2;
+}
+
+.btn-add-contrato:hover {
+  background: #1de9b6;
 }
 
 @media (max-width: 600px) {

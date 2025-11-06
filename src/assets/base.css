@@ -60,10 +60,17 @@
 
 body {
   overflow-x: hidden;
-  padding-top: 10vh;
+  padding-top: 90px;
   min-height: 100vh;
   color: var(--color-text);
-  background: var(--color-background);
+  background: linear-gradient(
+    -150deg,
+    #101729 0%,
+    #15243b 30%,
+    #173548 70%,
+    #1a4458 85%,
+    #26a199 100%
+  );
   transition:
     color 0.5s,
     background-color 0.5s;

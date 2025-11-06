@@ -1,7 +1,7 @@
 <template>
   <div class="filtro-select">
     <select @change="filter" class="select-filtro">
-      <option value="todos" selected>Todos</option>
+      <option value="todos" selected>Status</option>
       <option value="ativos">Ativos</option>
       <option value="expirados">Expirados</option>
       <option value="analise">Em Análise</option>
@@ -16,8 +16,8 @@ export default {
   methods: {
     filter(event) {
       this.$emit('filter', event.target.value)
-    }
-  }
+    },
+  },
 }
 </script>
 
