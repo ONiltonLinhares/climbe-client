@@ -1,7 +1,7 @@
 <template>
   <div class="container gradient-bg">
     <NavBar />
-    <h2 class="text-white col-12 ">Contratos</h2>
+    <h2 class="text-white col-12">Contratos</h2>
     <TabelaContratos :items="items" />
   </div>
 </template>
@@ -110,7 +110,6 @@ export default {
           vencimento: '2026-10-03',
           status: 'Ativo',
         },
-
       ],
     }
   },

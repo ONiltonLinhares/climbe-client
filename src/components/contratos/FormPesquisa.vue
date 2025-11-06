@@ -52,8 +52,7 @@ export default {
   color: #ffffff8c;
 }
 
-.form-control:focus  {
+.form-control:focus {
   box-shadow: none;
 }
-
 </style>

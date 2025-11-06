@@ -16,8 +16,8 @@ export default {
   methods: {
     filter(event) {
       this.$emit('filter', event.target.value)
-    }
-  }
+    },
+  },
 }
 </script>
 
