@@ -39,12 +39,25 @@ export default {
     }
   },
   methods: {
+    // Converte "yyyy-MM-dd" → "dd/mm/yyyy"
+    formatarData(isoDate) {
+      if (!isoDate) return ''
+      const [ano, mes, dia] = isoDate.split('-')
+      return `${dia}/${mes}/${ano}`
+    },
+
     emitirSalvar() {
-      this.$emit('save', { ...this.form })
+      const dadosFormatados = {
+        ...this.form,
+        criacao: this.formatarData(this.form.criacao),
+        vencimento: this.formatarData(this.form.vencimento),
+      }
+      this.$emit('save', dadosFormatados)
     },
   },
 }
 </script>
+
 <style scoped>
 .modal-overlay {
   position: fixed;
@@ -59,12 +72,11 @@ export default {
   z-index: 50;
 }
 
-/* Aumentado o tamanho, mas com limite e responsividade */
 .modal-card {
   background: #1e293b;
   padding: 40px;
-  width: 500px; /* antes 330px */
-  max-width: 90vw; /* para não estourar em telas pequenas */
+  width: 500px;
+  max-width: 90vw;
   border-radius: 16px;
   color: white;
   border: 1px solid #475569;
@@ -73,7 +85,6 @@ export default {
   gap: 14px;
 }
 
-/* Inputs mais confortáveis */
 .modal-input {
   background: #334155;
   border: 1px solid #475569;
@@ -115,7 +126,6 @@ export default {
   color: #11343e;
 }
 
-/* 📱 Responsividade extra para telas pequenas */
 @media (max-width: 480px) {
   .modal-card {
     padding: 30px;
