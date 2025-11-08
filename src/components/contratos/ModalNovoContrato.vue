@@ -146,4 +146,10 @@ export default {
     padding: 8px 14px;
   }
 }
+@media (max-width: 1024px) {
+  .modal-card {
+    padding: 30px;
+    margin-top: auto;
+  }
+}
 </style>
