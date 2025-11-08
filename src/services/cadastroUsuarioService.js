@@ -2,7 +2,6 @@ import api from './api'
 
 export const cadastrarUsuario = {
   cadastrarUsuario(dadosUsuario) {
-
     const formData = new FormData()
 
     for (const key in dadosUsuario) {
@@ -17,10 +16,6 @@ export const cadastrarUsuario = {
       })
     }
 
-
     return api.post('/usuarios', formData, {}, true)
   },
-
-
-
 }

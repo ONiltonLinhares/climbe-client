@@ -48,5 +48,4 @@ export default {
   font-size: 1.9rem;
   margin-top: -50px;
 }
-
 </style>
