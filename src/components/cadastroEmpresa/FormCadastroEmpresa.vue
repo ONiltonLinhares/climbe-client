@@ -8,14 +8,8 @@
             <div class="row">
               <div class="col-md-6 mb-3">
                 <label for="razaoSocial" class="form-label">Razão Social</label>
-                <input
-                  type="text"
-                  id="razaoSocial"
-                  class="form-control"
-                  :class="{ 'is-invalid': errors.razaoSocial }"
-                  v-model="form.razaoSocial"
-                  placeholder="Insira a razão social"
-                />
+                <input type="text" id="razaoSocial" class="form-control" :class="{ 'is-invalid': errors.razaoSocial }"
+                  v-model="form.razaoSocial" placeholder="Insira a razão social" />
                 <div v-if="errors.razaoSocial" class="invalid-feedback">
                   {{ errors.razaoSocial }}
                 </div>
@@ -23,14 +17,8 @@
 
               <div class="col-md-6 mb-3">
                 <label for="nomeFantasia" class="form-label">Nome Fantasia</label>
-                <input
-                  type="text"
-                  id="nomeFantasia"
-                  class="form-control"
-                  :class="{ 'is-invalid': errors.nomeFantasia }"
-                  v-model="form.nomeFantasia"
-                  placeholder="Insira o nome fantasia"
-                />
+                <input type="text" id="nomeFantasia" class="form-control" :class="{ 'is-invalid': errors.nomeFantasia }"
+                  v-model="form.nomeFantasia" placeholder="Insira o nome fantasia" />
                 <div v-if="errors.nomeFantasia" class="invalid-feedback">
                   {{ errors.nomeFantasia }}
                 </div>
@@ -38,83 +26,45 @@
 
               <div class="col-md-6 mb-3">
                 <label for="cnpj" class="form-label">CNPJ</label>
-                <input
-                  type="text"
-                  id="cnpj"
-                  class="form-control"
-                  :class="{ 'is-invalid': errors.cnpj }"
-                  v-model="form.cnpj"
-                  @input="formatCnpj"
-                  placeholder="00.000.000/0000-00"
-                />
+                <input type="text" id="cnpj" class="form-control" :class="{ 'is-invalid': errors.cnpj }"
+                  v-model="form.cnpj" @input="formatCnpj" placeholder="00.000.000/0000-00" />
                 <div v-if="errors.cnpj" class="invalid-feedback">{{ errors.cnpj }}</div>
               </div>
 
               <div class="col-md-6 mb-3">
                 <label for="logradouro" class="form-label">Logradouro</label>
-                <input
-                  type="text"
-                  id="logradouro"
-                  class="form-control"
-                  :class="{ 'is-invalid': errors.logradouro }"
-                  v-model="form.logradouro"
-                  placeholder="Rua, Avenida, etc."
-                />
+                <input type="text" id="logradouro" class="form-control" :class="{ 'is-invalid': errors.logradouro }"
+                  v-model="form.logradouro" placeholder="Rua, Avenida, etc." />
                 <div v-if="errors.logradouro" class="invalid-feedback">{{ errors.logradouro }}</div>
               </div>
 
               <div class="col-md-6 mb-3">
                 <label for="numero" class="form-label">Número</label>
-                <input
-                  type="text"
-                  id="numero"
-                  class="form-control"
-                  :class="{ 'is-invalid': errors.numero }"
-                  v-model="form.numero"
-                  placeholder="Nº"
-                />
+                <input type="text" id="numero" class="form-control" :class="{ 'is-invalid': errors.numero }"
+                  v-model="form.numero" placeholder="Nº" />
                 <div v-if="errors.numero" class="invalid-feedback">{{ errors.numero }}</div>
               </div>
 
               <div class="col-md-6 mb-3">
                 <label for="bairro" class="form-label">Bairro</label>
-                <input
-                  type="text"
-                  id="bairro"
-                  class="form-control"
-                  :class="{ 'is-invalid': errors.bairro }"
-                  v-model="form.bairro"
-                  placeholder="Bairro"
-                />
+                <input type="text" id="bairro" class="form-control" :class="{ 'is-invalid': errors.bairro }"
+                  v-model="form.bairro" placeholder="Bairro" />
                 <div v-if="errors.bairro" class="invalid-feedback">{{ errors.bairro }}</div>
               </div>
 
               <div class="col-md-6 mb-3">
                 <label for="uf" class="form-label">UF</label>
                 <div class="custom-select" ref="ufSelect">
-                  <div
-                    class="select-trigger"
-                    :class="{ open: ufDropdownOpen, 'is-invalid': errors.uf }"
-                    @click="toggleUfDropdown"
-                  >
+                  <div class="select-trigger" :class="{ open: ufDropdownOpen, 'is-invalid': errors.uf }"
+                    @click="toggleUfDropdown">
                     {{ form.uf ? form.uf : 'Selecione um estado' }}
                   </div>
                   <transition name="fade">
                     <div v-if="ufDropdownOpen" class="options-container">
-                      <input
-                        type="text"
-                        class="search-input"
-                        v-model="ufSearchQuery"
-                        placeholder="Buscar estado ou sigla..."
-                        ref="ufSearchInput"
-                        @click.stop
-                      />
-                      <div
-                        v-for="estado in filteredEstados"
-                        :key="estado.id"
-                        class="option-item"
-                        @click="selectUf(estado)"
-                      >
+                      <input type="text" class="search-input" v-model="ufSearchQuery"
+                        placeholder="Buscar estado ou sigla..." ref="ufSearchInput" @click.stop />
+                      <div v-for="estado in filteredEstados" :key="estado.id" class="option-item"
+                        @click="selectUf(estado)">
                         {{ estado.sigla }} - {{ estado.nome }}
                       </div>
                       <div v-if="filteredEstados.length === 0" class="option-item disabled">
@@ -129,11 +79,8 @@
               <div class="col-md-6 mb-3">
                 <label for="cidade" class="form-label">Cidade</label>
                 <div class="custom-select" :class="{ disabled: !form.uf }" ref="cidadeSelect">
-                  <div
-                    class="select-trigger"
-                    :class="{ open: cidadeDropdownOpen, 'is-invalid': errors.cidade }"
-                    @click="toggleCidadeDropdown"
-                  >
+                  <div class="select-trigger" :class="{ open: cidadeDropdownOpen, 'is-invalid': errors.cidade }"
+                    @click="toggleCidadeDropdown">
                     {{
                       form.cidade
                         ? form.cidade
@@ -144,20 +91,10 @@
                   </div>
                   <transition name="fade">
                     <div v-if="cidadeDropdownOpen && form.uf" class="options-container">
-                      <input
-                        type="text"
-                        class="search-input"
-                        v-model="cidadeSearchQuery"
-                        placeholder="Buscar cidade..."
-                        ref="cidadeSearchInput"
-                        @click.stop
-                      />
-                      <div
-                        v-for="cidade in filteredCidades"
-                        :key="cidade.id"
-                        class="option-item"
-                        @click="selectCidade(cidade)"
-                      >
+                      <input type="text" class="search-input" v-model="cidadeSearchQuery" placeholder="Buscar cidade..."
+                        ref="cidadeSearchInput" @click.stop />
+                      <div v-for="cidade in filteredCidades" :key="cidade.id" class="option-item"
+                        @click="selectCidade(cidade)">
                         {{ cidade.nome }}
                       </div>
                       <div v-if="filteredCidades.length === 0" class="option-item disabled">
@@ -171,29 +108,16 @@
 
               <div class="col-md-6 mb-3">
                 <label for="cep" class="form-label">CEP</label>
-                <input
-                  type="text"
-                  id="cep"
-                  class="form-control"
-                  :class="{ 'is-invalid': errors.cep }"
-                  v-model="form.cep"
-                  @input="formatCep"
-                  placeholder="00000-000"
-                />
+                <input type="text" id="cep" class="form-control" :class="{ 'is-invalid': errors.cep }"
+                  v-model="form.cep" @input="formatCep" placeholder="00000-000" />
                 <div v-if="errors.cep" class="invalid-feedback">{{ errors.cep }}</div>
               </div>
 
               <div class="col-md-6 mb-3">
                 <label for="telefoneEmpresa" class="form-label">Telefone para contato</label>
-                <input
-                  type="tel"
-                  id="telefoneEmpresa"
-                  class="form-control"
-                  :class="{ 'is-invalid': errors.telefoneEmpresa }"
-                  v-model="form.telefoneEmpresa"
-                  @input="formatTelefone('telefoneEmpresa')"
-                  placeholder="(00) 00000-0000"
-                />
+                <input type="tel" id="telefoneEmpresa" class="form-control"
+                  :class="{ 'is-invalid': errors.telefoneEmpresa }" v-model="form.telefoneEmpresa"
+                  @input="formatTelefone('telefoneEmpresa')" placeholder="(00) 00000-0000" />
                 <div v-if="errors.telefoneEmpresa" class="invalid-feedback">
                   {{ errors.telefoneEmpresa }}
                 </div>
@@ -201,14 +125,9 @@
 
               <div class="col-md-6 mb-3">
                 <label for="emailEmpresa" class="form-label">E-mail para contato</label>
-                <input
-                  type="email"
-                  id="emailEmpresa"
-                  class="form-control"
-                  :class="{ 'is-invalid': errors.emailEmpresa }"
-                  v-model="form.emailEmpresa"
-                  placeholder="contato@empresa.com"
-                />
+                <input type="email" id="emailEmpresa" class="form-control"
+                  :class="{ 'is-invalid': errors.emailEmpresa }" v-model="form.emailEmpresa"
+                  placeholder="contato@empresa.com" />
                 <div v-if="errors.emailEmpresa" class="invalid-feedback">
                   {{ errors.emailEmpresa }}
                 </div>
@@ -221,14 +140,9 @@
             <div class="row">
               <div class="col-md-6 mb-3">
                 <label for="nomeRepresentante" class="form-label">Nome do completo</label>
-                <input
-                  type="text"
-                  id="nomeRepresentante"
-                  class="form-control"
-                  :class="{ 'is-invalid': errors.nomeRepresentante }"
-                  v-model="form.nomeRepresentante"
-                  placeholder="Insira o nome do representante"
-                />
+                <input type="text" id="nomeRepresentante" class="form-control"
+                  :class="{ 'is-invalid': errors.nomeRepresentante }" v-model="form.nomeRepresentante"
+                  placeholder="Insira o nome do representante" />
                 <div v-if="errors.nomeRepresentante" class="invalid-feedback">
                   {{ errors.nomeRepresentante }}
                 </div>
@@ -236,15 +150,9 @@
 
               <div class="col-md-6 mb-3">
                 <label for="cpfRepresentante" class="form-label">CPF</label>
-                <input
-                  type="text"
-                  id="cpfRepresentante"
-                  class="form-control"
-                  :class="{ 'is-invalid': errors.cpfRepresentante }"
-                  v-model="form.cpfRepresentante"
-                  @input="formatCpf"
-                  placeholder="000.000.000-00"
-                />
+                <input type="text" id="cpfRepresentante" class="form-control"
+                  :class="{ 'is-invalid': errors.cpfRepresentante }" v-model="form.cpfRepresentante" @input="formatCpf"
+                  placeholder="000.000.000-00" />
                 <div v-if="errors.cpfRepresentante" class="invalid-feedback">
                   {{ errors.cpfRepresentante }}
                 </div>
@@ -252,15 +160,9 @@
 
               <div class="col-md-6 mb-3">
                 <label for="telefoneRepresentante" class="form-label">Telefone para contato</label>
-                <input
-                  type="tel"
-                  id="telefoneRepresentante"
-                  class="form-control"
-                  :class="{ 'is-invalid': errors.telefoneRepresentante }"
-                  v-model="form.telefoneRepresentante"
-                  @input="formatTelefone('telefoneRepresentante')"
-                  placeholder="(00) 00000-0000"
-                />
+                <input type="tel" id="telefoneRepresentante" class="form-control"
+                  :class="{ 'is-invalid': errors.telefoneRepresentante }" v-model="form.telefoneRepresentante"
+                  @input="formatTelefone('telefoneRepresentante')" placeholder="(00) 00000-0000" />
                 <div v-if="errors.telefoneRepresentante" class="invalid-feedback">
                   {{ errors.telefoneRepresentante }}
                 </div>
@@ -268,14 +170,9 @@
 
               <div class="col-md-6 mb-3">
                 <label for="emailRepresentante" class="form-label">E-mail para contato</label>
-                <input
-                  type="email"
-                  id="emailRepresentante"
-                  class="form-control"
-                  :class="{ 'is-invalid': errors.emailRepresentante }"
-                  v-model="form.emailRepresentante"
-                  placeholder="representante@email.com"
-                />
+                <input type="email" id="emailRepresentante" class="form-control"
+                  :class="{ 'is-invalid': errors.emailRepresentante }" v-model="form.emailRepresentante"
+                  placeholder="representante@email.com" />
                 <div v-if="errors.emailRepresentante" class="invalid-feedback">
                   {{ errors.emailRepresentante }}
                 </div>
@@ -288,17 +185,10 @@
           <h3 class="section-title">Documentação (Obrigatório)</h3>
           <label for="file-upload" class="upload-box" :class="{ 'is-invalid': errors.documentos }">
             <div v-if="form.documentos.length === 0" class="upload-placeholder">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="64"
-                height="64"
-                fill="currentColor"
-                class="bi bi-cloud-arrow-up-fill"
-                viewBox="0 0 16 16"
-              >
+              <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="currentColor"
+                class="bi bi-cloud-arrow-up-fill" viewBox="0 0 16 16">
                 <path
-                  d="M8 2a5.53 5.53 0 0 0-3.594 1.342c-.766.66-1.321 1.52-1.464 2.383C1.266 6.095 0 7.555 0 9.318 0 11.366 1.708 13 3.781 13h8.906C14.502 13 16 11.57 16 9.773c0-1.636-1.242-2.969-2.834-3.194C12.923 3.999 10.69 2 8 2zm2.354 5.146a.5.5 0 0 1-.708.708L8.5 6.707V10.5a.5.5 0 0 1-1 0V6.707L6.354 7.854a.5.5 0 1 1-.708-.708l2-2a.5.5 0 0 1 .708 0l2 2z"
-                />
+                  d="M8 2a5.53 5.53 0 0 0-3.594 1.342c-.766.66-1.321 1.52-1.464 2.383C1.266 6.095 0 7.555 0 9.318 0 11.366 1.708 13 3.781 13h8.906C14.502 13 16 11.57 16 9.773c0-1.636-1.242-2.969-2.834-3.194C12.923 3.999 10.69 2 8 2zm2.354 5.146a.5.5 0 0 1-.708.708L8.5 6.707V10.5a.5.5 0 0 1-1 0V6.707L6.354 7.854a.5.5 0 1 1-.708-.708l2-2a.5.5 0 0 1 .708 0l2 2z" />
               </svg>
             </div>
             <div v-else class="file-list">
@@ -307,14 +197,7 @@
               </div>
             </div>
           </label>
-          <input
-            id="file-upload"
-            type="file"
-            @change="handleFileUpload"
-            hidden
-            ref="fileInputRef"
-            multiple
-          />
+          <input id="file-upload" type="file" @change="handleFileUpload" hidden ref="fileInputRef" multiple />
           <button type="button" class="btn btn-upload mt-3" @click="triggerFileUpload">
             Anexar
           </button>
@@ -732,6 +615,8 @@ form {
   border-bottom: 1px solid #334155;
 }
 
+
+
 .form-label {
   color: #ffffff;
   margin-bottom: 0.5rem;
@@ -770,6 +655,7 @@ form {
   border-color: #22d3ee;
   box-shadow: 0 0 0 0.25rem rgba(34, 211, 238, 0.25);
 }
+
 
 .custom-select {
   position: relative;

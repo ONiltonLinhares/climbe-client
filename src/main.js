@@ -1,9 +1,9 @@
 import './assets/main.css'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import 'bootstrap/dist/js/bootstrap.bundle.min.js'
-import 'bootstrap-icons/font/bootstrap-icons.css'
 import vue3GoogleLogin from 'vue3-google-login'
 import piniaPluginPersistedState from 'pinia-plugin-persistedstate'
+
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import VCalendar from 'v-calendar'
