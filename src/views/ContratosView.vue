@@ -9,7 +9,7 @@
 <script>
 import NavBar from '@/components/NavBar.vue'
 import TabelaContratos from '@/components/contratos/TabelaContratos.vue'
-import { fetchContratos, salvarContratoAPI } from '@/services/contratosService'
+import { contratosService } from '@/services/contratosService'
 
 export default {
   components: { NavBar, TabelaContratos },
@@ -26,31 +26,30 @@ export default {
     }
   },
 
-  methods: {
-    async adicionarContrato(contrato) {
-      const salvo = await salvarContratoAPI(contrato)
+  async created() {
+    const dadosAPI = await contratosService.listar()
 
-      if (salvo) {
-        this.contratos.push(salvo) // voltou da API
-      } else {
-        this.ultimoId = Number(this.ultimoId) || 3
-        this.ultimoId++
-        contrato.id = String(this.ultimoId).padStart(3, '0')
-        this.contratos.push({ ...contrato })
-      }
-    }
-  },
-
-  async mounted() {
-    const dadosAPI = await fetchContratos()
-
-    if (dadosAPI) {
+    if (dadosAPI && Array.isArray(dadosAPI)) {
       this.contratos = dadosAPI
       this.ultimoId = dadosAPI.length
     } else {
       this.contratos = [...this.contratosMock]
     }
-  }
+  },
+
+  methods: {
+    async adicionarContrato(contrato) {
+      const salvo = await contratosService.salvar(contrato)
+
+      if (salvo) {
+        this.contratos.push(salvo)
+      } else {
+        this.ultimoId++
+        contrato.id = String(this.ultimoId).padStart(3, '0')
+        this.contratos.push({ ...contrato })
+      }
+    },
+  },
 }
 </script>
 

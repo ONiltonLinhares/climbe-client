@@ -4,13 +4,32 @@
       <h3>Novo Contrato</h3>
 
       <label>Cliente:</label>
-      <input type="text" v-model="form.cliente" class="modal-input" />
+      <input
+        type="text"
+        v-model="form.cliente"
+        class="modal-input"
+        :class="{ erro: erro.cliente }"
+        placeholder="Digite o nome do cliente"
+      />
+      <small v-if="erro.cliente" class="msg-erro">Campo obrigatório</small>
 
       <label>Data de Criação:</label>
-      <input type="date" v-model="form.criacao" class="modal-input" />
+      <input
+        type="date"
+        v-model="form.criacao"
+        class="modal-input"
+        :class="{ erro: erro.criacao }"
+      />
+      <small v-if="erro.criacao" class="msg-erro">Selecione uma data</small>
 
       <label>Vencimento:</label>
-      <input type="date" v-model="form.vencimento" class="modal-input" />
+      <input
+        type="date"
+        v-model="form.vencimento"
+        class="modal-input"
+        :class="{ erro: erro.vencimento }"
+      />
+      <small v-if="erro.vencimento" class="msg-erro">Selecione uma data</small>
 
       <label>Status:</label>
       <select v-model="form.status" class="modal-input">
@@ -28,6 +47,8 @@
 </template>
 
 <script>
+import { contratosService } from '@/services/contratosService'
+
 export default {
   name: 'ModalNovoContrato',
   props: {
@@ -36,23 +57,47 @@ export default {
   data() {
     return {
       form: { ...this.value },
+      erro: {
+        cliente: false,
+        criacao: false,
+        vencimento: false,
+      },
     }
   },
   methods: {
-    // Converte "yyyy-MM-dd" → "dd/mm/yyyy"
     formatarData(isoDate) {
       if (!isoDate) return ''
       const [ano, mes, dia] = isoDate.split('-')
       return `${dia}/${mes}/${ano}`
     },
 
-    emitirSalvar() {
+    validar() {
+      this.erro.cliente = !this.form.cliente
+      this.erro.criacao = !this.form.criacao
+      this.erro.vencimento = !this.form.vencimento
+
+      return !(this.erro.cliente || this.erro.criacao || this.erro.vencimento)
+    },
+
+    async emitirSalvar() {
+      if (!this.validar()) return
+
       const dadosFormatados = {
         ...this.form,
         criacao: this.formatarData(this.form.criacao),
         vencimento: this.formatarData(this.form.vencimento),
       }
-      this.$emit('save', dadosFormatados)
+
+      // tenta salvar na API
+      const salvo = await contratosService.salvar(dadosFormatados)
+
+      // se conseguir, retorna o salvo
+      if (salvo) {
+        this.$emit('save', salvo)
+      } else {
+        // fallback → retorna local
+        this.$emit('save', dadosFormatados)
+      }
     },
   },
 }
@@ -61,10 +106,7 @@ export default {
 <style scoped>
 .modal-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+  inset: 0;
   background: #00000085;
   display: flex;
   justify-content: center;
@@ -94,10 +136,14 @@ export default {
   font-size: 0.95rem;
 }
 
-.modal-card h3 {
-  text-align: center;
-  margin-bottom: 6px;
-  font-size: 1.25rem;
+.modal-input.erro {
+  border-color: #ff6b6b;
+}
+
+.msg-erro {
+  color: #ff6b6b;
+  font-size: 0.8rem;
+  margin-top: -10px;
 }
 
 .modal-actions {
@@ -124,32 +170,5 @@ export default {
   background: #14bfa4;
   border: none;
   color: #11343e;
-}
-
-@media (max-width: 480px) {
-  .modal-card {
-    padding: 30px;
-    width: 90vw;
-  }
-
-  .modal-card h3 {
-    font-size: 1.1rem;
-  }
-
-  .modal-input {
-    font-size: 0.9rem;
-  }
-
-  .btn-cancelar,
-  .btn-salvar {
-    font-size: 0.85rem;
-    padding: 8px 14px;
-  }
-}
-@media (max-width: 1024px) {
-  .modal-card {
-    padding: 30px;
-    margin-top: auto;
-  }
 }
 </style>
