@@ -22,9 +22,9 @@ const router = createRouter({
       meta: { requiresAuth: true },
     },
     {
-      path: '/calendario',
-      name: 'calendario',
-      component: () => import('@/views/CalendarioView.vue'),
+      path: '/reuniao',
+      name: 'reuniao',
+      component: () => import('@/views/reuniaoView.vue'),
       meta: { requiresAuth: true },
     },
     {
