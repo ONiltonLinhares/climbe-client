@@ -26,32 +26,29 @@
 
       <!-- CONTEÚDO PRINCIPAL -->
       <div class="row g-4">
-        <!-- CALENDÁRIO -->
+        <!-- CALENDÁRIO (FullCalendar) -->
         <div class="col-md-6">
           <div class="metric-card p-4">
             <h6 class="mb-3">Agenda</h6>
 
             <div class="calendar-wrapper">
-              <DatePicker 
-                v-model="selectedDate" 
-                inline
-              >
-                <template #date="slotProps">
-                  <div 
-                    :class="getDateClass(slotProps.date)"
-                    class="custom-date-cell"
-                  >
-                    {{ slotProps.date.day }}
-                  </div>
-                </template>
-              </DatePicker>
-            </div>
+              <div v-if="isLoading" class="loading-overlay">
+                <div class="spinner"></div>
+              </div>
 
-            <div class="mt-3 small text-light">
-              <span class="me-3"><span class="dot reuniao"></span> Reunião</span>
-              <span class="me-3"><span class="dot vencimento"></span> Vencimento</span>
-              <span class="me-3"><span class="dot entrega"></span> Entrega</span>
-              <span><span class="dot pagamento"></span> Pagamento</span>
+              <FullCalendar
+                v-else
+                ref="calendar"
+                :options="calendarOptions"
+                class="custom-calendar"
+              />
+
+              <div class="calendar-legend mt-3">
+                <span class="legend-dot" style="background-color: var(--event-blue)"></span> Entrega
+                <span class="legend-dot" style="background-color: var(--event-green)"></span> Pagamento
+                <span class="legend-dot" style="background-color: var(--event-orange)"></span> Reunião
+                <span class="legend-dot" style="background-color: #f1c40f"></span> Vencimento
+              </div>
             </div>
           </div>
         </div>
@@ -71,18 +68,20 @@
 <script>
 import NavBar from '@/components/NavBar.vue'
 import BarChartComponent from '@/components/dashboard/BarChartComponent.vue'
-import DatePicker from 'primevue/datepicker'
+import FullCalendar from '@fullcalendar/vue3'
+import dayGridPlugin from '@fullcalendar/daygrid'
+import interactionPlugin from '@fullcalendar/interaction'
 
 export default {
   name: 'MainView',
   components: {
     NavBar,
     BarChartComponent,
-    DatePicker,
+    FullCalendar,
   },
   data() {
     return {
-      selectedDate: new Date(),
+      isLoading: true,
       cards: [
         { titulo: 'Contratos Totais', valor: 12 },
         { titulo: 'Propostas em Análise', valor: 5 },
@@ -93,260 +92,173 @@ export default {
       ],
       graficoLabels: ['Jan','Fev','Mar','Abr','Mai','Jun','Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
       graficoValues: [33, 50, 60, 80, 40, 55, 70, 30, 20, 15, 22, 60],
-      eventos: [
-        {
-          tipo: 'reuniao',
-          date: new Date(2025, 10, 18),
-          label: 'Reunião',
+      calendarOptions: {
+        plugins: [dayGridPlugin, interactionPlugin],
+        initialView: 'dayGridMonth',
+        headerToolbar: {
+          left: 'prev,next today',
+          center: '',
+          right: 'title'
         },
-        {
-          tipo: 'entrega',
-          date: new Date(2025, 10, 20),
-          label: 'Entrega',
+        locale: 'pt-br',
+        events: [],
+        eventDisplay: 'block',
+        eventDidMount: (info) => {
+          info.el.classList.add('animated-bar')
         },
-        {
-          tipo: 'pagamento',
-          date: new Date(2025, 10, 25),
-          label: 'Pagamento',
-        },
-        {
-          tipo: 'vencimento',
-          date: new Date(2025, 10, 15),
-          label: 'Vencimento',
-        },
-      ],
+        dayMaxEventRows: 3,
+      },
     }
   },
-  methods: {
-    getDateClass(date) {
-      const evento = this.eventos.find(e => 
-        e.date.getDate() === date.day &&
-        e.date.getMonth() === date.month &&
-        e.date.getFullYear() === date.year
-      )
-      
-      if (evento) {
-        return `has-event event-${evento.tipo}`
-      }
-      return ''
-    }
+  mounted() {
+    setTimeout(() => {
+      this.calendarOptions.events = [
+        { title: 'Entrega de Produto', start: '2025-11-10', color: 'var(--event-blue)' },
+        { title: 'Pagamento Empresa C', start: '2025-11-15', color: 'var(--event-green)' },
+        { title: 'Reunião de Alinhamento', start: '2025-11-22', color: 'var(--event-orange)' },
+        { title: 'Vencimento do Contrato A', start: '2025-11-28', color: '#f1c40f' }
+      ]
+      this.isLoading = false
+    }, 1200)
   }
 }
 </script>
 
-<style scoped>
+<style>
+
 .gradient-bg {
   background: linear-gradient(-150deg, #101729 0%, #15243b 30%, #173548 70%, #1a4458 85%, #26a199 100%);
   min-height: 100vh;
   min-width: 100vw;
   overflow-x: hidden;
 }
-
 .content-wrapper {
   max-width: 1200px;
   margin: 0 auto;
 }
-
 .metric-card {
   background-color: #1c2b3b;
   border-radius: 12px;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
 }
 
-/* Wrapper do calendário */
+/* Calendário alterado de V-Calendar para fullCalendar */
+
+:root {
+  --event-blue: #3498db;
+  --event-green: #1abc9c;
+  --event-orange: #f39c12;
+  --text-primary: #e0e0e0;
+  --border-color: #2c3e50;
+  --accent-color: #7ac1bd;
+  --bg-primary: #15243b;
+}
+
 .calendar-wrapper {
-  background-color: #1c2b3b;
-  border-radius: 12px;
-  padding: 1rem;
-}
-
-/* ---- CALENDÁRIO PRIMEVUE - FORÇAR CORES ---- */
-.calendar-wrapper :deep(*) {
-  box-sizing: border-box;
-}
-
-.calendar-wrapper :deep(.p-datepicker) {
-  width: 100%;
-  background-color: #1c2b3b !important;
-  border: none !important;
-  color: #ffffff !important;
-  box-shadow: none !important;
-  font-family: inherit !important;
-}
-
-.calendar-wrapper :deep(.p-datepicker-header) {
-  background-color: #1c2b3b !important;
-  border: none !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
-  padding: 1rem 0.5rem !important;
-  margin-bottom: 1rem !important;
-}
-
-.calendar-wrapper :deep(.p-datepicker-title) {
-  color: #ffffff !important;
-  font-weight: 600 !important;
-  font-size: 1rem !important;
-}
-
-.calendar-wrapper :deep(.p-datepicker-view-month),
-.calendar-wrapper :deep(.p-datepicker-year) {
-  color: #ffffff !important;
-  background: transparent !important;
-}
-
-.calendar-wrapper :deep(.p-datepicker-prev-button),
-.calendar-wrapper :deep(.p-datepicker-next-button) {
-  color: #ffffff !important;
-  background: transparent !important;
-  border: none !important;
-  width: 2rem !important;
-  height: 2rem !important;
-  border-radius: 50% !important;
-}
-
-.calendar-wrapper :deep(.p-datepicker-prev-button:hover),
-.calendar-wrapper :deep(.p-datepicker-next-button:hover) {
-  background-color: rgba(38, 161, 153, 0.2) !important;
-  color: #ffffff !important;
-}
-
-.calendar-wrapper :deep(.p-datepicker-calendar-container) {
-  background-color: #1c2b3b !important;
-}
-
-.calendar-wrapper :deep(.p-datepicker-calendar) {
-  width: 100% !important;
-  background-color: #1c2b3b !important;
-}
-
-.calendar-wrapper :deep(.p-datepicker-weekheader) {
-  background-color: #1c2b3b !important;
-}
-
-.calendar-wrapper :deep(.p-datepicker-weekheader span) {
-  color: #d0d0d0 !important;
-  font-weight: 600 !important;
-  font-size: 0.85rem !important;
-}
-
-.calendar-wrapper :deep(.p-datepicker-calendar thead) {
-  background-color: #1c2b3b !important;
-}
-
-.calendar-wrapper :deep(.p-datepicker-calendar thead th) {
-  color: #d0d0d0 !important;
-  font-weight: 600 !important;
-  padding: 0.5rem !important;
-  background-color: #1c2b3b !important;
-  text-align: center !important;
-}
-
-.calendar-wrapper :deep(.p-datepicker-calendar tbody) {
-  background-color: #1c2b3b !important;
-}
-
-.calendar-wrapper :deep(.p-datepicker-calendar td) {
-  padding: 0.2rem !important;
-  background-color: #1c2b3b !important;
-  text-align: center !important;
-}
-
-.calendar-wrapper :deep(.p-datepicker-calendar td > *) {
-  width: 2.5rem !important;
-  height: 2.5rem !important;
-  border-radius: 50% !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  color: #ffffff !important;
-  background-color: transparent !important;
-  transition: all 0.2s !important;
-  border: none !important;
-  margin: 0 auto !important;
-}
-
-.calendar-wrapper :deep(.p-datepicker-calendar td.p-datepicker-today > *) {
-  background-color: rgba(38, 161, 153, 0.4) !important;
-  color: #ffffff !important;
-  font-weight: 700 !important;
-}
-
-.calendar-wrapper :deep(.p-datepicker-calendar td:not(.p-disabled):hover > *) {
-  background-color: rgba(38, 161, 153, 0.3) !important;
-  color: #ffffff !important;
-}
-
-.calendar-wrapper :deep(.p-datepicker-calendar td.p-disabled > *) {
-  color: rgba(255, 255, 255, 0.25) !important;
-  background-color: transparent !important;
-}
-
-.calendar-wrapper :deep(.p-datepicker-weeknumber) {
-  color: rgba(255, 255, 255, 0.5) !important;
-  font-size: 0.75rem !important;
-  background-color: #1c2b3b !important;
-}
-
-/* Eventos no calendário */
-.calendar-wrapper :deep(.custom-date-cell) {
   position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+.loading-overlay {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  height: 100%;
-  color: #ffffff !important;
+  background-color: rgba(21, 36, 59, 0.8);
+  border-radius: 16px;
+  z-index: 10;
 }
 
-.calendar-wrapper :deep(.custom-date-cell.has-event) {
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid var(--border-color);
+  border-top-color: var(--accent-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.custom-calendar {
+  background-color: var(--bg-primary);
+  height: 600px;
+  padding: 1rem;
+  border-radius: 16px;
+  border: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  color: var(--text-primary);
+  width: 100%;
+}
+
+.fc .fc-toolbar-title {
+  color: var(--text-primary);
   font-weight: 600;
 }
 
-.calendar-wrapper :deep(.custom-date-cell.has-event::after) {
-  content: '';
-  position: absolute;
-  bottom: 3px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 5px;
-  height: 5px;
+.fc .fc-button {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
   border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  transition: all 0.3s ease;
+}
+.fc .fc-button:hover {
+  background-color: var(--border-color);
+  color: #fff;
 }
 
-.calendar-wrapper :deep(.custom-date-cell.event-reuniao::after) {
-  background-color: #26a199;
-  box-shadow: 0 0 4px #26a199;
+.fc-daygrid-day-number {
+  color: var(--text-primary);
+  text-decoration: none;
 }
 
-.calendar-wrapper :deep(.custom-date-cell.event-vencimento::after) {
-  background-color: #e8a317;
-  box-shadow: 0 0 4px #e8a317;
+.fc-event {
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: transform 0.3s ease;
+}
+.fc-event:hover {
+  transform: scale(1.03);
 }
 
-.calendar-wrapper :deep(.custom-date-cell.event-entrega::after) {
-  background-color: #17a2b8;
-  box-shadow: 0 0 4px #17a2b8;
+.calendar-legend {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1rem;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  padding-left: 1rem;
 }
 
-.calendar-wrapper :deep(.custom-date-cell.event-pagamento::after) {
-  background-color: #4caf50;
-  box-shadow: 0 0 4px #4caf50;
-}
-
-/* ---- LEGENDA ---- */
-.dot {
-  display: inline-block;
+.legend-dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
+  display: inline-block;
   margin-right: 5px;
-}
-.reuniao { background-color: #26a199; }
-.vencimento { background-color: #e8a317; }
-.entrega { background-color: #17a2b8; }
-.pagamento { background-color: #4caf50; }
-
-.metric-card > .bar-wrapper {
-  height: 250px;
 }
 </style>
