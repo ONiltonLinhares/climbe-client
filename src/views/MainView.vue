@@ -25,44 +25,46 @@
       </div>
 
       <!-- CONTEÚDO PRINCIPAL -->
-      <div class="row g-4">
-        <!-- CALENDÁRIO (FullCalendar) -->
-        <div class="col-md-6">
-          <div class="metric-card p-4">
-            <h6 class="mb-3">Agenda</h6>
+      <div class="row g-4 align-items-stretch">
+      <!-- CALENDÁRIO (FullCalendar) -->
+      <div class="col-lg-6 col-md-12">
+        <div class="metric-card p-4 h-100">
+          <h6 class="mb-3">Agenda</h6>
 
-            <div class="calendar-wrapper">
-              <div v-if="isLoading" class="loading-overlay">
-                <div class="spinner"></div>
-              </div>
-
-              <FullCalendar
-                v-else
-                ref="calendar"
-                :options="calendarOptions"
-                class="custom-calendar"
-              />
-
-              <div class="calendar-legend mt-3">
-                <span class="legend-dot" style="background-color: var(--event-blue)"></span> Entrega
-                <span class="legend-dot" style="background-color: var(--event-green)"></span> Pagamento
-                <span class="legend-dot" style="background-color: var(--event-orange)"></span> Reunião
-                <span class="legend-dot" style="background-color: #f1c40f"></span> Vencimento
-              </div>
+          <div class="calendar-wrapper">
+            <div v-if="isLoading" class="loading-overlay">
+              <div class="spinner"></div>
             </div>
-          </div>
-        </div>
 
-        <!-- GRÁFICO -->
-        <div class="col-md-6">
-          <div class="metric-card p-4">
-            <h6 class="mb-3">Contratos por Mês</h6>
-            <BarChartComponent :labels="graficoLabels" :values="graficoValues" />
-          </div>
+          <FullCalendar
+            v-else
+            ref="calendar"
+            :options="calendarOptions"
+            class="custom-calendar"
+          />
+
+          <div class="calendar-legend mt-3">
+            <span class="legend-dot" style="background-color: var(--event-blue)"></span> Entrega
+            <span class="legend-dot" style="background-color: var(--event-green)"></span> Pagamento
+            <span class="legend-dot" style="background-color: var(--event-orange)"></span> Reunião
+            <span class="legend-dot" style="background-color: #f1c40f"></span> Vencimento
         </div>
       </div>
     </div>
   </div>
+
+        <!-- GRÁFICO (ao lado direito) -->
+        <div class="col-lg-6 col-md-12">
+          <div class="metric-card p-4 h-100 chart-card">
+          <h6 class="mb-3">Contratos por Mês</h6>
+            <div class="chart-wrapper">
+            <BarChartComponent :labels="graficoLabels" :values="graficoValues" />
+          </div>
+        </div>
+     </div>
+    </div>
+  </div>
+</div>
 </template>
 
 <script>
@@ -141,6 +143,30 @@ export default {
   border-radius: 12px;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
 }
+
+/* Gráfico de barras */
+.chart-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #1c2b3b;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  height: 100%;
+}
+
+.chart-wrapper {
+  flex-grow: 1;
+  height: 100%;
+  min-height: 100%;
+}
+
+@media (max-width: 991px) {
+  .chart-wrapper {
+    min-height: 400px;
+  }
+}
+
 
 /* Calendário alterado de V-Calendar para fullCalendar */
 
