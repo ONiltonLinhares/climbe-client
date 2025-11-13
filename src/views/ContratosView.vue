@@ -12,48 +12,115 @@ import TabelaContratos from '@/components/contratos/TabelaContratos.vue'
 import { contratosService } from '@/services/contratosService'
 
 export default {
+  name: 'ContratosView',
   components: { NavBar, TabelaContratos },
 
   data() {
     return {
       contratosMock: [
-        { id: '001', cliente: 'Empresa 1', criacao: '22/08/2023', vencimento: '23/09/2026', status: 'Ativo' },
-        { id: '002', cliente: 'Climbe Mock', criacao: '12/06/2022', vencimento: '12/07/2024', status: 'Expirado' },
-        { id: '003', cliente: 'JYP Entertainment', criacao: '02/08/2024', vencimento: '02/09/2026', status: 'Em Análise' },
+        {
+          id: '1',
+          empresaNome: 'Empresa Alfa',
+          propostaNome: 'Proposta Financeira A',
+          data_assinatura: '09/03/2024',
+          status: 'rascunho',
+        },
+        {
+          id: '2',
+          empresaNome: 'Beta Consultoria',
+          propostaNome: 'Proposta Digital B',
+          data_assinatura: '31/03/2024',
+          status: 'ativo',
+        },
+        {
+          id: '3',
+          empresaNome: 'Gamma Labs',
+          propostaNome: 'Proposta de Parceria C',
+          data_assinatura: '14/12/2023',
+          status: 'suspenso',
+        },
+        {
+          id: '4',
+          empresaNome: 'Delta Engenharia',
+          propostaNome: 'Proposta Técnica D',
+          data_assinatura: '20/08/2023',
+          status: 'encerrado',
+        },
+        {
+          id: '5',
+          empresaNome: 'Empresa Alfa',
+          propostaNome: 'Proposta Nova E',
+          data_assinatura: '14/11/2025',
+          status: 'rascunho',
+        },
       ],
       contratos: [],
-      ultimoId: 3,
+      ultimoId: 5,
     }
   },
 
   async created() {
-    const dadosAPI = await contratosService.listar()
+    try {
+      console.log('[ContratosView] → Buscando contratos da API...')
+      const dadosAPI = await contratosService.listar()
+      console.log('[ContratosView] → Retorno da API:', dadosAPI)
 
-    if (dadosAPI && Array.isArray(dadosAPI)) {
-      this.contratos = dadosAPI
-      this.ultimoId = dadosAPI.length
-    } else {
+      if (dadosAPI && Array.isArray(dadosAPI) && dadosAPI.length > 0) {
+        // Ajuste: mapear campos para manter compatibilidade com o front
+        this.contratos = dadosAPI.map((c) => ({
+          id: c.id_contrato ?? c.id ?? '',
+          empresaNome: c.empresa?.nome || c.empresaNome || 'Empresa Desconhecida',
+          propostaNome: c.proposta?.titulo || c.propostaNome || 'Proposta Desconhecida',
+          data_assinatura: c.data_assinatura
+            ? new Date(c.data_assinatura).toLocaleDateString('pt-BR')
+            : '-',
+          status: c.status || 'rascunho',
+        }))
+        this.ultimoId = this.contratos.length
+      } else {
+        console.warn('[ContratosView] → API vazia ou indisponível, usando mock.')
+        this.contratos = [...this.contratosMock]
+      }
+    } catch (e) {
+      console.error('[ContratosView] → Erro ao carregar contratos:', e)
       this.contratos = [...this.contratosMock]
     }
   },
 
   methods: {
     async adicionarContrato(contrato) {
-      const salvo = await contratosService.salvar(contrato)
+      console.log('[ContratosView] → Novo contrato recebido do modal:', contrato)
 
-      if (salvo) {
-        this.contratos.push(salvo)
-      } else {
+      try {
+        const salvo = await contratosService.salvar(contrato)
+        console.log('[ContratosView] → Resposta da API ao salvar:', salvo)
+
+        if (salvo) {
+          this.contratos.push({
+            id: salvo.id_contrato ?? salvo.id ?? String(this.ultimoId + 1),
+            empresaNome: salvo.empresa?.nome || contrato.empresaNome || 'Empresa Desconhecida',
+            propostaNome: salvo.proposta?.titulo || contrato.propostaNome || 'Proposta Desconhecida',
+            data_assinatura: salvo.data_assinatura
+              ? new Date(salvo.data_assinatura).toLocaleDateString('pt-BR')
+              : contrato.data_assinatura,
+            status: salvo.status || contrato.status,
+          })
+        } else {
+          // Fallback local
+          this.ultimoId++
+          contrato.id = String(this.ultimoId)
+          this.contratos.push({ ...contrato })
+        }
+      } catch (e) {
+        console.error('[ContratosView] → Erro ao salvar contrato:', e)
         this.ultimoId++
-        contrato.id = String(this.ultimoId).padStart(3, '0')
+        contrato.id = String(this.ultimoId)
         this.contratos.push({ ...contrato })
       }
     },
   },
 }
 </script>
-
-
 <style scoped>
 .container {
   margin: 0;
