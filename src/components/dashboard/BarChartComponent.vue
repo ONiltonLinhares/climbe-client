@@ -24,7 +24,20 @@ export default {
   props: {
     labels: {
       type: Array,
-      default: () => ['Jan','Fev','Mar','Abr','Mai','Jun','Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+      default: () => [
+        'Jan',
+        'Fev',
+        'Mar',
+        'Abr',
+        'Mai',
+        'Jun',
+        'Jul',
+        'Ago',
+        'Set',
+        'Out',
+        'Nov',
+        'Dez',
+      ],
     },
     values: {
       type: Array,
@@ -77,6 +90,6 @@ export default {
 <style scoped>
 .chart-container {
   height: 310px;
-  width: 100%; 
+  width: 100%;
 }
 </style>

@@ -7,16 +7,15 @@
 
       <!-- CARDS -->
       <div class="row g-4 mb-4">
-        <div
-          v-for="(item, index) in cards"
-          :key="index"
-          class="col-6 col-md-4 col-lg-2"
-        >
+        <div v-for="(item, index) in cards" :key="index" class="col-6 col-md-4 col-lg-2">
           <div class="metric-card p-3 text-center h-100">
             <h6 class="text-light mb-2">{{ item.titulo }}</h6>
             <h3
               class="fw-bold"
-              :class="{ 'text-info': item.tipo === 'valor', 'text-warning': item.tipo === 'alerta' }"
+              :class="{
+                'text-info': item.tipo === 'valor',
+                'text-warning': item.tipo === 'alerta',
+              }"
             >
               {{ item.valor }}
             </h3>
@@ -45,8 +44,10 @@
 
               <div class="calendar-legend mt-3">
                 <span class="legend-dot" style="background-color: var(--event-blue)"></span> Entrega
-                <span class="legend-dot" style="background-color: var(--event-green)"></span> Pagamento
-                <span class="legend-dot" style="background-color: var(--event-orange)"></span> Reunião
+                <span class="legend-dot" style="background-color: var(--event-green)"></span>
+                Pagamento
+                <span class="legend-dot" style="background-color: var(--event-orange)"></span>
+                Reunião
                 <span class="legend-dot" style="background-color: #f1c40f"></span> Vencimento
               </div>
             </div>
@@ -90,7 +91,20 @@ export default {
         { titulo: 'Valor Médio', valor: 'R$ 20.000', tipo: 'valor' },
         { titulo: 'Contratos a Vencer', valor: 4, tipo: 'alerta' },
       ],
-      graficoLabels: ['Jan','Fev','Mar','Abr','Mai','Jun','Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+      graficoLabels: [
+        'Jan',
+        'Fev',
+        'Mar',
+        'Abr',
+        'Mai',
+        'Jun',
+        'Jul',
+        'Ago',
+        'Set',
+        'Out',
+        'Nov',
+        'Dez',
+      ],
       graficoValues: [33, 50, 60, 80, 40, 55, 70, 30, 20, 15, 22, 60],
       calendarOptions: {
         plugins: [dayGridPlugin, interactionPlugin],
@@ -98,7 +112,7 @@ export default {
         headerToolbar: {
           left: 'prev,next today',
           center: '',
-          right: 'title'
+          right: 'title',
         },
         locale: 'pt-br',
         events: [],
@@ -116,18 +130,24 @@ export default {
         { title: 'Entrega de Produto', start: '2025-11-10', color: 'var(--event-blue)' },
         { title: 'Pagamento Empresa C', start: '2025-11-15', color: 'var(--event-green)' },
         { title: 'Reunião de Alinhamento', start: '2025-11-22', color: 'var(--event-orange)' },
-        { title: 'Vencimento do Contrato A', start: '2025-11-28', color: '#f1c40f' }
+        { title: 'Vencimento do Contrato A', start: '2025-11-28', color: '#f1c40f' },
       ]
       this.isLoading = false
     }, 1200)
-  }
+  },
 }
 </script>
 
 <style>
-
 .gradient-bg {
-  background: linear-gradient(-150deg, #101729 0%, #15243b 30%, #173548 70%, #1a4458 85%, #26a199 100%);
+  background: linear-gradient(
+    -150deg,
+    #101729 0%,
+    #15243b 30%,
+    #173548 70%,
+    #1a4458 85%,
+    #26a199 100%
+  );
   min-height: 100vh;
   min-width: 100vw;
   overflow-x: hidden;
@@ -184,11 +204,17 @@ export default {
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .custom-calendar {

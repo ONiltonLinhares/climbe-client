@@ -130,8 +130,16 @@
             </ul>
 
             <ul class="navbar-nav right-icons">
-              <li class="nav-item">
-                <a class="nav-link icon-link" href="#" aria-label="Notificações">
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link icon-link dropdown-toggle"
+                  href="#"
+                  id="notificationDropdown"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-label="Notificações"
+                >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="22"
@@ -146,7 +154,111 @@
                   </svg>
                   <span class="notification-dot"></span>
                 </a>
+
+                <ul
+                  class="dropdown-menu dropdown-menu-dark dropdown-menu-end"
+                  aria-labelledby="notificationDropdown"
+                  style="min-width: 320px; max-height: 400px; overflow-y: auto"
+                >
+                  <li>
+                    <h6 class="dropdown-header">Notificações</h6>
+                  </li>
+
+                  <li>
+                    <a class="dropdown-item" href="#">
+                      <div class="notification-item">
+                        <div class="d-flex justify-content-between">
+                          <span class="fw-bold">Reunião Agendada</span>
+                          <small>10m atrás</small>
+                        </div>
+                        <p class="mb-0 small text-muted">
+                          Sua reunião com "Empresa X" foi confirmada.
+                        </p>
+
+                        <div class="notification-actions mt-2 text-end">
+                          <button
+                            class="btn btn-sm btn-outline-danger btn-icon-action"
+                            @click.stop.prevent="deleteNotification(1)"
+                          >
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              fill="currentColor"
+                              class="bi bi-trash3"
+                              viewBox="0 0 16 16"
+                            >
+                              <path
+                                d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zM4.118 4l-.793 9.913a1 1 0 0 0 .995.953h6.36a1 1 0 0 0 .995-.953l-.793-9.913zM8.5 7v4a.5.5 0 0 1-1 0V7a.5.5 0 0 1 1 0"
+                              />
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+                    </a>
+                  </li>
+
+                  <li>
+                    <a class="dropdown-item" href="#">
+                      <div class="notification-item notification-read">
+                        <div class="d-flex justify-content-between">
+                          <span class="fw-bold">Contrato Enviado</span>
+                          <small>1h atrás</small>
+                        </div>
+                        <p class="mb-0 small text-muted">
+                          O contrato #2025 foi enviado para assinatura.
+                        </p>
+
+                        <div class="notification-actions mt-2 text-end">
+                          <button
+                            class="btn btn-sm btn-outline-danger btn-icon-action"
+                            @click.stop.prevent="deleteNotification(2)"
+                          >
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              fill="currentColor"
+                              class="bi bi-trash3"
+                              viewBox="0 0 16 16"
+                            >
+                              <path
+                                d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zM4.118 4l-.793 9.913a1 1 0 0 0 .995.953h6.36a1 1 0 0 0 .995-.953l-.793-9.913zM8.5 7v4a.5.5 0 0 1-1 0V7a.5.5 0 0 1 1 0"
+                              />
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+                    </a>
+                  </li>
+
+                  <li>
+                    <hr class="dropdown-divider" />
+                  </li>
+                  <li>
+                    <a
+                      class="dropdown-item text-center clear-all-link"
+                      href="#"
+                      @click.prevent="clearAllNotifications"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-trash3 me-1"
+                        viewBox="0 0 16 16"
+                      >
+                        <path
+                          d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zM4.118 4l-.793 9.913a1 1 0 0 0 .995.953h6.36a1 1 0 0 0 .995-.953l-.793-9.913zM8.5 7v4a.5.5 0 0 1-1 0V7a.5.5 0 0 1 1 0"
+                        />
+                      </svg>
+                      Limpar todas as notificações
+                    </a>
+                  </li>
+                </ul>
               </li>
+
               <li class="nav-item dropdown">
                 <a
                   class="nav-link profile-link profile-dropdown-toggle"
@@ -175,11 +287,20 @@
     </header>
   </div>
 </template>
+
 <script>
 export default {
   computed: {
     isCadastroActive() {
       return this.$route.path.startsWith('/cadastro')
+    },
+  },
+  methods: {
+    deleteNotification(notificationId) {
+      console.log('Excluir notificação:', notificationId)
+    },
+    clearAllNotifications() {
+      console.log('Limpar todas as notificações')
     },
   },
 }
@@ -392,12 +513,23 @@ export default {
   padding: 0.75rem 1.5rem;
   border-radius: 8px;
   transition: all 0.3s var(--smooth-easing);
+  width: auto;
+  white-space: normal;
 }
 
 .dropdown-item:hover {
   background-color: #7ac1bd;
-  color: #ffffff;
+  color: #000;
   transform: translateX(5px);
+}
+
+.dropdown-item:hover .notification-item .text-muted {
+  color: #212529 !important;
+  opacity: 0.9;
+}
+
+.dropdown-item:hover small {
+  color: #000 !important;
 }
 
 .dropdown-divider {
@@ -409,6 +541,92 @@ export default {
   left: auto !important;
   transform: translateX(0);
   min-width: 180px;
+}
+
+.notification-actions {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.dropdown-item:hover .notification-actions {
+  opacity: 1;
+}
+
+.notification-actions .btn-icon-action {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border-width: 0;
+}
+
+.clear-all-link {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.clear-all-link:hover {
+  color: #dc3545 !important;
+  background-color: rgba(220, 53, 69, 0.1) !important;
+  transform: translateX(0);
+}
+
+.notification-read {
+  opacity: 1;
+}
+
+[aria-labelledby='notificationDropdown'] .dropdown-item {
+  color: #eceff1;
+}
+
+[aria-labelledby='notificationDropdown'] .dropdown-item small {
+  color: #b0bec5;
+}
+
+[aria-labelledby='notificationDropdown'] .dropdown-item .text-muted {
+  color: #b0bec5 !important;
+}
+
+[aria-labelledby='notificationDropdown'] .notification-read .fw-bold,
+[aria-labelledby='notificationDropdown'] .notification-read small,
+[aria-labelledby='notificationDropdown'] .notification-read .text-muted {
+  color: #90a4ae !important;
+}
+
+[aria-labelledby='notificationDropdown'].dropdown-menu .dropdown-item:hover {
+  background-color: transparent;
+  color: #ffffff;
+  transform: translateX(5px);
+}
+
+[aria-labelledby='notificationDropdown'].dropdown-menu .dropdown-item:hover .text-muted {
+  color: #eceff1 !important;
+}
+
+[aria-labelledby='notificationDropdown'].dropdown-menu .dropdown-item:hover small {
+  color: #eceff1 !important;
+}
+
+[aria-labelledby='notificationDropdown'].dropdown-menu .dropdown-item:hover .btn-outline-danger {
+  color: #ff8a8a;
+  border-color: #ff8a8a;
+  background-color: transparent;
+}
+
+[aria-labelledby='notificationDropdown'].dropdown-menu
+  .dropdown-item:hover
+  .btn-outline-danger:hover {
+  color: #fff;
+  background-color: #dc3545;
+  border-color: #dc3545;
 }
 
 @media (min-width: 992px) {
