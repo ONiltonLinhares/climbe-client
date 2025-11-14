@@ -7,8 +7,15 @@
             <img src="/public/img/climbe-logo.png" alt="Climbe Logo" height="45px" />
           </a>
 
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavContent"
-            aria-controls="navbarNavContent" aria-expanded="false" aria-label="Alternar navegação">
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNavContent"
+            aria-controls="navbarNavContent"
+            aria-expanded="false"
+            aria-label="Alternar navegação"
+          >
             <span class="navbar-toggler-icon"></span>
           </button>
 
@@ -16,20 +23,34 @@
             <ul class="navbar-nav main-navigation">
               <li class="nav-item">
                 <router-link class="nav-link" :to="{ name: 'main' }">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="19" height="20" fill="currentColor"
-                    class="bi bi-grid-1x2-fill" viewBox="0 0 16 16">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="19"
+                    height="20"
+                    fill="currentColor"
+                    class="bi bi-grid-1x2-fill"
+                    viewBox="0 0 16 16"
+                  >
                     <path
-                      d="M0 1a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1zm9 0a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1z" />
+                      d="M0 1a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1zm9 0a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1z"
+                    />
                   </svg>
                   <span>Dashboard</span>
                 </router-link>
               </li>
               <li class="nav-item">
                 <router-link class="nav-link" :to="{ name: 'contratos' }">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor"
-                    class="bi bi-file-text-fill" viewBox="0 0 16 16">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="18"
+                    fill="currentColor"
+                    class="bi bi-file-text-fill"
+                    viewBox="0 0 16 16"
+                  >
                     <path
-                      d="M12 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2M5 4h6a.5.5 0 0 1 0 1H5a.5.5 0 0 1 0-1m-.5 2.5A.5.5 0 0 1 5 6h6a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5M5 8h6a.5.5 0 0 1 0 1H5a.5.5 0 0 1 0-1m0 2h3a.5.5 0 0 1 0 1H5a.5.5 0 0 1 0-1" />
+                      d="M12 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2M5 4h6a.5.5 0 0 1 0 1H5a.5.5 0 0 1 0-1m-.5 2.5A.5.5 0 0 1 5 6h6a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5M5 8h6a.5.5 0 0 1 0 1H5a.5.5 0 0 1 0-1m0 2h3a.5.5 0 0 1 0 1H5a.5.5 0 0 1 0-1"
+                    />
                   </svg>
                   <span>Contratos</span>
                 </router-link>
@@ -37,10 +58,17 @@
 
               <li class="nav-item">
                 <router-link class="nav-link" :to="{ name: 'reuniao' }">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor"
-                    class="bi bi-people-fill" viewBox="0 0 16 16">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="18"
+                    fill="currentColor"
+                    class="bi bi-people-fill"
+                    viewBox="0 0 16 16"
+                  >
                     <path
-                      d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6m-5.784 6A2.24 2.24 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.3 6.3 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1zM4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5" />
+                      d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6m-5.784 6A2.24 2.24 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.3 6.3 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1zM4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5"
+                    />
                   </svg>
                   <span>Reuniões</span>
                 </router-link>
@@ -48,26 +76,52 @@
 
               <li class="nav-item">
                 <router-link class="nav-link" :to="{ name: 'propostas' }">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor"
-                    class="bi bi-file-earmark-arrow-up-fill" viewBox="0 0 16 16">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="18"
+                    fill="currentColor"
+                    class="bi bi-file-earmark-arrow-up-fill"
+                    viewBox="0 0 16 16"
+                  >
                     <path
-                      d="M9.293 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.707A1 1 0 0 0 13.707 4L10 .293A1 1 0 0 0 9.293 0M9.5 3.5v-2l3 3h-2a1 1 0 0 1-1-1M6.354 9.854a.5.5 0 0 1-.708-.708l2-2a.5.5 0 0 1 .708 0l2 2a.5.5 0 0 1-.708.708L8.5 8.207v3.293a.5.5 0 0 1-1 0V8.207z" />
+                      d="M9.293 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.707A1 1 0 0 0 13.707 4L10 .293A1 1 0 0 0 9.293 0M9.5 3.5v-2l3 3h-2a1 1 0 0 1-1-1M6.354 9.854a.5.5 0 0 1-.708-.708l2-2a.5.5 0 0 1 .708 0l2 2a.5.5 0 0 1-.708.708L8.5 8.207v3.293a.5.5 0 0 1-1 0V8.207z"
+                    />
                   </svg>
                   <span>Propostas</span>
                 </router-link>
               </li>
               <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                  aria-expanded="false" :class="{ active: isCadastroActive }">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
-                    class="bi bi-person-fill-add" viewBox="0 0 16 16">
-                    <path d="M1 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
-                    <path fill-rule="evenodd"
-                      d="M13.5 5a.5.5 0 0 1 .5.5V7h1.5a.5.5 0 0 1 0 1H14v1.5a.5.5 0 0 1-1 0V8h-1.5a.5.5 0 0 1 0-1H13V5.5a.5.5 0 0 1 .5-.5" />
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  :class="{ active: isCadastroActive }"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    fill="currentColor"
+                    class="bi bi-person-fill-add"
+                    viewBox="0 0 16 16"
+                  >
+                    <path
+                      d="M1 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"
+                    />
+                    <path
+                      fill-rule="evenodd"
+                      d="M13.5 5a.5.5 0 0 1 .5.5V7h1.5a.5.5 0 0 1 0 1H14v1.5a.5.5 0 0 1-1 0V8h-1.5a.5.5 0 0 1 0-1H13V5.5a.5.5 0 0 1 .5-.5"
+                    />
                   </svg>
                   <span>Cadastro</span>
                 </a>
-                <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="navbarDropdownMenuLink">
+                <ul
+                  class="dropdown-menu dropdown-menu-dark"
+                  aria-labelledby="navbarDropdownMenuLink"
+                >
                   <li><a class="dropdown-item" href="/cadastroEmpresa">Cadastrar Empresa</a></li>
                   <li><a class="dropdown-item" href="/cadastroUsuario">Cadastrar Sócio</a></li>
                   <li><a class="dropdown-item" href="#">Cadastrar Representante</a></li>
@@ -77,18 +131,35 @@
 
             <ul class="navbar-nav right-icons">
               <li class="nav-item dropdown">
-                <a class="nav-link icon-link dropdown-toggle" href="#" id="notificationDropdown" role="button"
-                  data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notificações">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
-                    class="bi bi-bell-fill" viewBox="0 0 16 16">
+                <a
+                  class="nav-link icon-link dropdown-toggle"
+                  href="#"
+                  id="notificationDropdown"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-label="Notificações"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="22"
+                    height="22"
+                    fill="currentColor"
+                    class="bi bi-bell-fill"
+                    viewBox="0 0 16 16"
+                  >
                     <path
-                      d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2m.995-14.901a1 1 0 1 0-1.99 0A5 5 0 0 0 3 6c0 1.098-.5 6-2 7h14c-1.5-1-2-5.902-2-7 0-2.42-1.72-4.44-4.005-4.901" />
+                      d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2m.995-14.901a1 1 0 1 0-1.99 0A5 5 0 0 0 3 6c0 1.098-.5 6-2 7h14c-1.5-1-2-5.902-2-7 0-2.42-1.72-4.44-4.005-4.901"
+                    />
                   </svg>
                   <span class="notification-dot"></span>
                 </a>
 
-                <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end" aria-labelledby="notificationDropdown"
-                  style="min-width: 320px; max-height: 400px; overflow-y: auto;">
+                <ul
+                  class="dropdown-menu dropdown-menu-dark dropdown-menu-end"
+                  aria-labelledby="notificationDropdown"
+                  style="min-width: 320px; max-height: 400px; overflow-y: auto"
+                >
                   <li>
                     <h6 class="dropdown-header">Notificações</h6>
                   </li>
@@ -100,15 +171,26 @@
                           <span class="fw-bold">Reunião Agendada</span>
                           <small>10m atrás</small>
                         </div>
-                        <p class="mb-0 small text-muted">Sua reunião com "Empresa X" foi confirmada.</p>
+                        <p class="mb-0 small text-muted">
+                          Sua reunião com "Empresa X" foi confirmada.
+                        </p>
 
                         <div class="notification-actions mt-2 text-end">
-                          <button class="btn btn-sm btn-outline-danger btn-icon-action"
-                            @click.stop.prevent="deleteNotification(1)">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                              class="bi bi-trash3" viewBox="0 0 16 16">
+                          <button
+                            class="btn btn-sm btn-outline-danger btn-icon-action"
+                            @click.stop.prevent="deleteNotification(1)"
+                          >
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              fill="currentColor"
+                              class="bi bi-trash3"
+                              viewBox="0 0 16 16"
+                            >
                               <path
-                                d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zM4.118 4l-.793 9.913a1 1 0 0 0 .995.953h6.36a1 1 0 0 0 .995-.953l-.793-9.913zM8.5 7v4a.5.5 0 0 1-1 0V7a.5.5 0 0 1 1 0" />
+                                d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zM4.118 4l-.793 9.913a1 1 0 0 0 .995.953h6.36a1 1 0 0 0 .995-.953l-.793-9.913zM8.5 7v4a.5.5 0 0 1-1 0V7a.5.5 0 0 1 1 0"
+                              />
                             </svg>
                           </button>
                         </div>
@@ -123,15 +205,26 @@
                           <span class="fw-bold">Contrato Enviado</span>
                           <small>1h atrás</small>
                         </div>
-                        <p class="mb-0 small text-muted">O contrato #2025 foi enviado para assinatura.</p>
+                        <p class="mb-0 small text-muted">
+                          O contrato #2025 foi enviado para assinatura.
+                        </p>
 
                         <div class="notification-actions mt-2 text-end">
-                          <button class="btn btn-sm btn-outline-danger btn-icon-action"
-                            @click.stop.prevent="deleteNotification(2)">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                              class="bi bi-trash3" viewBox="0 0 16 16">
+                          <button
+                            class="btn btn-sm btn-outline-danger btn-icon-action"
+                            @click.stop.prevent="deleteNotification(2)"
+                          >
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              fill="currentColor"
+                              class="bi bi-trash3"
+                              viewBox="0 0 16 16"
+                            >
                               <path
-                                d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zM4.118 4l-.793 9.913a1 1 0 0 0 .995.953h6.36a1 1 0 0 0 .995-.953l-.793-9.913zM8.5 7v4a.5.5 0 0 1-1 0V7a.5.5 0 0 1 1 0" />
+                                d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zM4.118 4l-.793 9.913a1 1 0 0 0 .995.953h6.36a1 1 0 0 0 .995-.953l-.793-9.913zM8.5 7v4a.5.5 0 0 1-1 0V7a.5.5 0 0 1 1 0"
+                              />
                             </svg>
                           </button>
                         </div>
@@ -143,11 +236,22 @@
                     <hr class="dropdown-divider" />
                   </li>
                   <li>
-                    <a class="dropdown-item text-center clear-all-link" href="#" @click.prevent="clearAllNotifications">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                        class="bi bi-trash3 me-1" viewBox="0 0 16 16">
+                    <a
+                      class="dropdown-item text-center clear-all-link"
+                      href="#"
+                      @click.prevent="clearAllNotifications"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-trash3 me-1"
+                        viewBox="0 0 16 16"
+                      >
                         <path
-                          d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zM4.118 4l-.793 9.913a1 1 0 0 0 .995.953h6.36a1 1 0 0 0 .995-.953l-.793-9.913zM8.5 7v4a.5.5 0 0 1-1 0V7a.5.5 0 0 1 1 0" />
+                          d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zM4.118 4l-.793 9.913a1 1 0 0 0 .995.953h6.36a1 1 0 0 0 .995-.953l-.793-9.913zM8.5 7v4a.5.5 0 0 1-1 0V7a.5.5 0 0 1 1 0"
+                        />
                       </svg>
                       Limpar todas as notificações
                     </a>
@@ -156,8 +260,14 @@
               </li>
 
               <li class="nav-item dropdown">
-                <a class="nav-link profile-link profile-dropdown-toggle" href="#" role="button"
-                  data-bs-toggle="dropdown" aria-expanded="false" aria-label="Ver Perfil">
+                <a
+                  class="nav-link profile-link profile-dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-label="Ver Perfil"
+                >
                   <div class="profile-circle"></div>
                   <span class="dropdown-toggle-icon"></span>
                 </a>
@@ -187,12 +297,12 @@ export default {
   },
   methods: {
     deleteNotification(notificationId) {
-      console.log('Excluir notificação:', notificationId);
+      console.log('Excluir notificação:', notificationId)
     },
     clearAllNotifications() {
-      console.log('Limpar todas as notificações');
-    }
-  }
+      console.log('Limpar todas as notificações')
+    },
+  },
 }
 </script>
 
@@ -216,7 +326,6 @@ export default {
 }
 
 @keyframes notification-pulse {
-
   0%,
   100% {
     transform: scale(1);
@@ -408,7 +517,6 @@ export default {
   white-space: normal;
 }
 
-
 .dropdown-item:hover {
   background-color: #7ac1bd;
   color: #000;
@@ -423,7 +531,6 @@ export default {
 .dropdown-item:hover small {
   color: #000 !important;
 }
-
 
 .dropdown-divider {
   border-color: #4f5a69;
@@ -472,57 +579,55 @@ export default {
   transform: translateX(0);
 }
 
-
 .notification-read {
   opacity: 1;
 }
 
-[aria-labelledby="notificationDropdown"] .dropdown-item {
+[aria-labelledby='notificationDropdown'] .dropdown-item {
   color: #eceff1;
 }
 
-[aria-labelledby="notificationDropdown"] .dropdown-item small {
+[aria-labelledby='notificationDropdown'] .dropdown-item small {
   color: #b0bec5;
 }
 
-[aria-labelledby="notificationDropdown"] .dropdown-item .text-muted {
+[aria-labelledby='notificationDropdown'] .dropdown-item .text-muted {
   color: #b0bec5 !important;
 }
 
-[aria-labelledby="notificationDropdown"] .notification-read .fw-bold,
-[aria-labelledby="notificationDropdown"] .notification-read small,
-[aria-labelledby="notificationDropdown"] .notification-read .text-muted {
+[aria-labelledby='notificationDropdown'] .notification-read .fw-bold,
+[aria-labelledby='notificationDropdown'] .notification-read small,
+[aria-labelledby='notificationDropdown'] .notification-read .text-muted {
   color: #90a4ae !important;
 }
 
-
-[aria-labelledby="notificationDropdown"].dropdown-menu .dropdown-item:hover {
+[aria-labelledby='notificationDropdown'].dropdown-menu .dropdown-item:hover {
   background-color: transparent;
   color: #ffffff;
   transform: translateX(5px);
 }
 
-[aria-labelledby="notificationDropdown"].dropdown-menu .dropdown-item:hover .text-muted {
+[aria-labelledby='notificationDropdown'].dropdown-menu .dropdown-item:hover .text-muted {
   color: #eceff1 !important;
 }
 
-[aria-labelledby="notificationDropdown"].dropdown-menu .dropdown-item:hover small {
+[aria-labelledby='notificationDropdown'].dropdown-menu .dropdown-item:hover small {
   color: #eceff1 !important;
 }
 
-[aria-labelledby="notificationDropdown"].dropdown-menu .dropdown-item:hover .btn-outline-danger {
+[aria-labelledby='notificationDropdown'].dropdown-menu .dropdown-item:hover .btn-outline-danger {
   color: #ff8a8a;
   border-color: #ff8a8a;
   background-color: transparent;
 }
 
-[aria-labelledby="notificationDropdown"].dropdown-menu .dropdown-item:hover .btn-outline-danger:hover {
+[aria-labelledby='notificationDropdown'].dropdown-menu
+  .dropdown-item:hover
+  .btn-outline-danger:hover {
   color: #fff;
   background-color: #dc3545;
   border-color: #dc3545;
 }
-
-
 
 @media (min-width: 992px) {
   .dropdown-menu {
@@ -534,7 +639,7 @@ export default {
     transition: all 0.3s ease-out;
   }
 
-  .dropdown:hover>.dropdown-menu {
+  .dropdown:hover > .dropdown-menu {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
