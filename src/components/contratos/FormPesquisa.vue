@@ -1,6 +1,6 @@
 <template>
   <form class="my-2 my-lg-0">
-    <label for="pesquisa" class="sr-only mt-2">Pesquisar</label>
+    <label for="pesquisa" class="sr-only mt-2"></label>
     <div class="input-group">
       <input
         type="text"

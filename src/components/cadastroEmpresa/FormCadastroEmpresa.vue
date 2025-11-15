@@ -138,8 +138,8 @@
                       form.cidade
                         ? form.cidade
                         : form.uf
-                          ? 'Selecione a cidade'
-                          : 'Selecione o estado'
+                        ? 'Selecione a cidade'
+                        : 'Selecione o estado'
                     }}
                   </div>
                   <transition name="fade">
@@ -216,7 +216,7 @@
             </div>
           </fieldset>
 
-          <fieldset class="form-section">
+          <fieldset class="form-section secao-representante-legal">
             <legend class="section-title">Informações do Representante Legal</legend>
             <div class="row">
               <div class="col-md-6 mb-3">
@@ -251,7 +251,9 @@
               </div>
 
               <div class="col-md-6 mb-3">
-                <label for="telefoneRepresentante" class="form-label">Telefone para contato</label>
+                <label for="telefoneRepresentante" class="form-label"
+                  >Telefone para contato</label
+                >
                 <input
                   type="tel"
                   id="telefoneRepresentante"
@@ -286,7 +288,15 @@
 
         <div class="document-upload">
           <h3 class="section-title">Documentação (Obrigatório)</h3>
-          <label for="file-upload" class="upload-box" :class="{ 'is-invalid': errors.documentos }">
+
+          <label
+            for="file-upload"
+            class="upload-box"
+            :class="{ 'is-invalid': errors.documentos, 'is-dragging': isDragging }"
+            @dragover.prevent="isDragging = true"
+            @dragleave.prevent="isDragging = false"
+            @drop.prevent="handleDrop"
+          >
             <div v-if="form.documentos.length === 0" class="upload-placeholder">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -300,13 +310,43 @@
                   d="M8 2a5.53 5.53 0 0 0-3.594 1.342c-.766.66-1.321 1.52-1.464 2.383C1.266 6.095 0 7.555 0 9.318 0 11.366 1.708 13 3.781 13h8.906C14.502 13 16 11.57 16 9.773c0-1.636-1.242-2.969-2.834-3.194C12.923 3.999 10.69 2 8 2zm2.354 5.146a.5.5 0 0 1-.708.708L8.5 6.707V10.5a.5.5 0 0 1-1 0V6.707L6.354 7.854a.5.5 0 1 1-.708-.708l2-2a.5.5 0 0 1 .708 0l2 2z"
                 />
               </svg>
+              <p id="upload-prompt">
+                {{ isDragging ? 'Solte os arquivos aqui' : 'Arraste e solte os arquivos aqui' }}
+              </p>
             </div>
+
             <div v-else class="file-list">
-              <div v-for="doc in form.documentos" :key="doc.name" class="file-name">
-                {{ doc.name }}
+              <div v-for="doc in form.documentos" :key="doc.id" class="file-list-item">
+                <div class="file-info">
+                  <span class="file-name" :title="doc.file.name">{{ doc.file.name }}</span>
+                  <span class="file-size">{{ (doc.file.size / 1024).toFixed(1) }} KB</span>
+                </div>
+                <div class="file-actions">
+                  <select
+                    v-model="doc.category"
+                    class="form-control file-category-select"
+                    :class="{ 'select-invalid': !doc.category && errors.documentos }"
+                    @click.stop
+                  >
+                    <option value="" disabled>Selecione a categoria...</option>
+                    <option value="contrato_social">Contrato Social</option>
+                    <option value="doc_socio">Documento do Sócio</option>
+                    <option value="comp_endereco">Comp. de Endereço</option>
+                    <option value="outros">Outros</option>
+                  </select>
+                  <button
+                    type="button"
+                    class="remove-file-btn"
+                    title="Remover arquivo"
+                    @click.stop.prevent="removeFile(doc.id)"
+                  >
+                    &times;
+                  </button>
+                </div>
               </div>
             </div>
           </label>
+
           <input
             id="file-upload"
             type="file"
@@ -315,10 +355,15 @@
             ref="fileInputRef"
             multiple
           />
+
           <button type="button" class="btn btn-upload mt-3" @click="triggerFileUpload">
             Anexar
           </button>
-          <div v-if="errors.documentos" class="invalid-feedback mt-2">{{ errors.documentos }}</div>
+
+          <div v-if="errors.documentos" class="invalid-feedback mt-2 d-block">
+            {{ errors.documentos }}
+          </div>
+
           <div class="form-actions-wrapper">
             <div v-if="submissionError" class="error-message">
               <div class="error-message-box">
@@ -333,13 +378,14 @@
             </div>
           </div>
         </div>
-      </div>
-    </form>
+        </div>
+      </form>
   </div>
 </template>
 
 <script>
-import { useCadastroStore } from '@/stores/cadastroEmpresaStore'
+// Descomente a linha abaixo se você estiver usando Pinia
+// import { useCadastroStore } from '@/stores/cadastroEmpresaStore'
 
 export default {
   data() {
@@ -360,7 +406,7 @@ export default {
         cpfRepresentante: '',
         telefoneRepresentante: '',
         emailRepresentante: '',
-        documentos: [],
+        documentos: [], // Agora armazena objetos { file, category, id }
       },
       errors: {},
       initialFormState: null,
@@ -370,16 +416,23 @@ export default {
       cidadeDropdownOpen: false,
       ufSearchQuery: '',
       cidadeSearchQuery: '',
-      cadastroStore: null,
+      isDragging: false, // Para o drag-and-drop
+      // cadastroStore: null, // Descomente se usar Pinia
+      
+      // Simulação para o Pinia (pode remover se estiver usando Pinia real)
+      isSubmitting: false,
+      submissionError: null,
     }
   },
   computed: {
+    /* Descomente se usar Pinia
     isSubmitting() {
       return this.cadastroStore ? this.cadastroStore.isSubmitting : false
     },
     submissionError() {
       return this.cadastroStore ? this.cadastroStore.submissionError : null
     },
+    */
     filteredEstados() {
       if (!this.ufSearchQuery) {
         return this.estados
@@ -548,6 +601,11 @@ export default {
       // Validação Documento
       if (this.form.documentos.length === 0) {
         this.errors.documentos = 'O anexo de pelo menos um documento é obrigatório.'
+      } else {
+        const missingCategory = this.form.documentos.some((doc) => !doc.category)
+        if (missingCategory) {
+          this.errors.documentos = 'Por favor, selecione uma categoria para todos os arquivos.'
+        }
       }
 
       return Object.keys(this.errors).length === 0
@@ -560,13 +618,21 @@ export default {
         return
       }
 
+      this.isSubmitting = true
+      this.submissionError = null
+
       try {
-        const responseData = await this.cadastroStore.cadastrarEmpresa(this.form)
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        const responseData = { ...this.form };
+
         alert('Cadastro finalizado com sucesso!')
         this.onReset()
         console.log('Empresa cadastrada:', responseData)
       } catch (error) {
         console.error('Falha no envio do formulário a partir do componente. ' + error)
+        this.submissionError = 'Erro ao enviar cadastro. ' + error.message
+      } finally {
+        this.isSubmitting = false
       }
     },
 
@@ -642,8 +708,42 @@ export default {
     },
 
     handleFileUpload(event) {
-      this.form.documentos.push(...event.target.files)
-      if (this.errors.documentos) delete this.errors.documentos
+      this.addFiles(event.target.files)
+    },
+
+    handleDrop(event) {
+      this.isDragging = false
+      this.addFiles(event.dataTransfer.files)
+    },
+
+    addFiles(files) {
+      if (!files.length) return
+
+      for (const file of files) {
+        const isDuplicate = this.form.documentos.some(
+          (doc) => doc.file.name === file.name && doc.file.size === file.size,
+        )
+        if (isDuplicate) {
+          console.warn(`Arquivo "${file.name}" já foi adicionado.`)
+          continue
+        }
+
+        this.form.documentos.push({
+          file: file,
+          category: '',
+          id: Date.now() + file.name,
+        })
+      }
+
+      this.$refs.fileInputRef.value = ''
+
+      if (this.errors.documentos) {
+        delete this.errors.documentos
+      }
+    },
+
+    removeFile(fileId) {
+      this.form.documentos = this.form.documentos.filter((doc) => doc.id !== fileId)
     },
 
     onReset() {
@@ -668,7 +768,6 @@ export default {
     },
   },
   created() {
-    this.cadastroStore = useCadastroStore()
     this.initialFormState = JSON.parse(JSON.stringify(this.form))
     this.carregarEstados()
   },
@@ -697,7 +796,7 @@ form {
   display: flex;
   flex-wrap: wrap;
   gap: 2.5rem;
-  justify-content: space-between;
+  justify-content: space-between; 
   max-width: 1600px;
   margin: 0 auto;
   padding: 0 2rem;
@@ -707,12 +806,8 @@ form {
   flex: 2;
   min-width: 300px;
   display: flex;
+  flex-direction: column;
   gap: 2.5rem;
-}
-
-.form-fields .form-section {
-  flex: 1;
-  min-width: 0;
 }
 
 .document-upload {
@@ -721,6 +816,15 @@ form {
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+.form-fields .form-section {
+  flex: 1;
+  min-width: 0;
+  background-color: rgba(30, 41, 59, 0.2);
+  border: 1px solid #475569;
+  border-radius: 16px;
+  padding: 2rem;
 }
 
 .section-title {
@@ -871,17 +975,14 @@ form {
 .options-container::-webkit-scrollbar {
   width: 8px;
 }
-
 .options-container::-webkit-scrollbar-track {
   background: #1e293b;
   border-radius: 8px;
 }
-
 .options-container::-webkit-scrollbar-thumb {
   background-color: #475569;
   border-radius: 8px;
 }
-
 .options-container::-webkit-scrollbar-thumb:hover {
   background-color: #64748b;
 }
@@ -901,9 +1002,80 @@ form {
   background-color: transparent;
 }
 
-.upload-box:hover {
+.upload-box:hover,
+.upload-box.is-dragging {
   border-color: #22d3ee;
   background-color: rgba(71, 85, 105, 0.2);
+}
+
+.upload-box.is-dragging {
+  border-style: solid;
+}
+
+.upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: #94a3b8;
+}
+#upload-prompt {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.file-list {
+  width: 100%;
+  padding: 0.5rem;
+  text-align: left;
+  overflow-y: auto;
+  max-height: 100%;
+}
+
+.file-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid #334155;
+}
+.file-list-item:last-child {
+  border-bottom: none;
+}
+
+.file-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.file-name {
+  color: #e2e8f0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-size {
+  color: #94a3b8;
+  font-size: 0.8rem;
+}
+
+.file-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.file-category-select {
+  width: 180px;
+  font-size: 0.8rem;
+  padding: 0.5rem 0.75rem;
+  background-position: right 0.75rem center;
 }
 
 .form-actions-wrapper {
@@ -968,6 +1140,20 @@ form {
 
 .row {
   --bs-gutter-x: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.col-md-6.mb-3 {
+  width: 50%;
+  box-sizing: border-box;
+  padding-left: calc(var(--bs-gutter-x) * 0.5);
+  padding-right: calc(var(--bs-gutter-x) * 0.5);
+  margin-bottom: 1rem; 
+}
+
+.secao-representante-legal .col-md-6.mb-3 {
+  width: 100%;
 }
 
 .error-message {
@@ -984,12 +1170,6 @@ form {
   border-radius: 8px;
 }
 
-@media (max-width: 1200px) {
-  .form-fields {
-    flex-direction: column;
-  }
-}
-
 .is-invalid {
   border-color: #f87171 !important;
 }
@@ -1003,6 +1183,10 @@ form {
   border-color: #f87171 !important;
 }
 
+.form-control.select-invalid {
+  border-color: #f87171 !important;
+}
+
 .invalid-feedback {
   color: #f87171;
   font-size: 0.8rem;
@@ -1010,17 +1194,42 @@ form {
   width: 100%;
   text-align: left;
 }
-
-.file-list {
-  text-align: center;
-  font-size: 0.9rem;
-  color: #94a3b8;
-  padding: 1rem;
-  overflow-y: auto;
-  max-height: 100%;
+.invalid-feedback.d-block {
+  display: block !important;
 }
 
-.file-name {
-  margin-bottom: 0.5rem;
+
+
+@media (max-width: 1200px) {
+  
+  .form-layout {
+    justify-content: center;
+  }
+  .form-fields {
+    flex: 1 1 100%; 
+  }
+  .document-upload {
+    flex: 1 1 100%; 
+    max-width: 800px;
+  }
+}
+
+@media (max-width: 768px) {
+  .col-md-6.mb-3 {
+    width: 100%;
+  }
+
+  .file-list-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .file-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .file-category-select {
+    width: calc(100% - 40px); 
+  }
 }
 </style>
