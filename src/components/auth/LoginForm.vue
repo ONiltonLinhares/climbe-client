@@ -65,7 +65,9 @@
         ></span>
         {{ isLoading ? 'ACESSANDO...' : 'ACESSAR' }}
       </button>
-
+      <div class="text-center mt-4">
+        <GoogleLoginButton @loginSuccess="handleSuccessfulGoogleLogin" />
+      </div>
       <Transition name="fade-form-element">
         <div v-if="alertaUser" class="alert alert-danger mt-3">
           {{ alertaUser }}
@@ -84,7 +86,11 @@
 
 <script>
 import { useAuthStore } from '@/stores/auth/auth'
+import GoogleLoginButton from './GoogleLoginButton.vue'
 export default {
+  components: {
+    GoogleLoginButton,
+  },
   emits: ['showRegister'],
   data() {
     return {
@@ -357,5 +363,40 @@ export default {
 .fade-form-element-enter-from,
 .fade-form-element-leave-to {
   opacity: 0;
+}
+
+:deep(button) {
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+
+  background-color: #7ac1bd !important;
+  border-color: #7ac1bd !important;
+  color: #fff !important;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+:deep(button:hover) {
+  background-color: #6ab3ad !important;
+  border-color: #6ab3ad !important;
+  color: #fff !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+  transform: translateY(-2px);
+}
+
+:deep(button:active) {
+  background-color: #61a39e !important;
+  border-color: #61a39e !important;
+  color: #ffffff !important;
+  transform: translateY(1px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 </style>

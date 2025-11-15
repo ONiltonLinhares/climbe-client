@@ -1,42 +1,145 @@
 <template>
-  <div class="main-container text-white">
-    <nav-bar></nav-bar>
-    <h1>Bem-vindo à Página Principal!</h1>
-    <p v-if="authStore.user">
-      Você está logado como:
-      <strong>{{ authStore.currentUser }}</strong>
-    </p>
-    <button @click="authStore.logout()">Sair (Logout)</button>
+  <div class="gradient-bg text-white min-vh-100">
+    <NavBar />
+
+    <div class="container py-5 content-wrapper">
+      <h3 class="fw-semibold mb-4">Dashboard</h3>
+
+      <!-- CARDS -->
+      <div class="row g-4 mb-4">
+        <div v-for="(item, index) in cards" :key="index" class="col-6 col-md-4 col-lg-2">
+          <div class="metric-card p-3 text-center h-100">
+            <h6 class="text-light mb-2">{{ item.titulo }}</h6>
+            <h3
+              class="fw-bold"
+              :class="{
+                'text-info': item.tipo === 'valor',
+                'text-warning': item.tipo === 'alerta',
+              }"
+            >
+              {{ item.valor }}
+            </h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTEÚDO PRINCIPAL -->
+      <div class="row g-4">
+        <!-- CALENDÁRIO (FullCalendar) -->
+        <div class="col-md-6">
+          <div class="metric-card p-4">
+            <h6 class="mb-3">Agenda</h6>
+
+            <div class="calendar-wrapper">
+              <div v-if="isLoading" class="loading-overlay">
+                <div class="spinner"></div>
+              </div>
+
+              <FullCalendar
+                v-else
+                ref="calendar"
+                :options="calendarOptions"
+                class="custom-calendar"
+              />
+
+              <div class="calendar-legend mt-3">
+                <span class="legend-dot" style="background-color: var(--event-blue)"></span> Entrega
+                <span class="legend-dot" style="background-color: var(--event-green)"></span>
+                Pagamento
+                <span class="legend-dot" style="background-color: var(--event-orange)"></span>
+                Reunião
+                <span class="legend-dot" style="background-color: #f1c40f"></span> Vencimento
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GRÁFICO -->
+        <div class="col-md-6">
+          <div class="metric-card p-4">
+            <h6 class="mb-3">Contratos por Mês</h6>
+            <BarChartComponent :labels="graficoLabels" :values="graficoValues" />
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
 <script>
 import NavBar from '@/components/NavBar.vue'
-import { useAuthStore } from '@/stores/auth/auth'
+import BarChartComponent from '@/components/dashboard/BarChartComponent.vue'
+import FullCalendar from '@fullcalendar/vue3'
+import dayGridPlugin from '@fullcalendar/daygrid'
+import interactionPlugin from '@fullcalendar/interaction'
 
 export default {
+  name: 'MainView',
   components: {
     NavBar,
+    BarChartComponent,
+    FullCalendar,
   },
-  computed: {
-    authStore() {
-      return useAuthStore()
-    },
+  data() {
+    return {
+      isLoading: true,
+      cards: [
+        { titulo: 'Contratos Totais', valor: 12 },
+        { titulo: 'Propostas em Análise', valor: 5 },
+        { titulo: 'Documentos em Análise', valor: 5 },
+        { titulo: 'Valor Total', valor: 'R$ 250.000', tipo: 'valor' },
+        { titulo: 'Valor Médio', valor: 'R$ 20.000', tipo: 'valor' },
+        { titulo: 'Contratos a Vencer', valor: 4, tipo: 'alerta' },
+      ],
+      graficoLabels: [
+        'Jan',
+        'Fev',
+        'Mar',
+        'Abr',
+        'Mai',
+        'Jun',
+        'Jul',
+        'Ago',
+        'Set',
+        'Out',
+        'Nov',
+        'Dez',
+      ],
+      graficoValues: [33, 50, 60, 80, 40, 55, 70, 30, 20, 15, 22, 60],
+      calendarOptions: {
+        plugins: [dayGridPlugin, interactionPlugin],
+        initialView: 'dayGridMonth',
+        headerToolbar: {
+          left: 'prev,next today',
+          center: '',
+          right: 'title',
+        },
+        locale: 'pt-br',
+        events: [],
+        eventDisplay: 'block',
+        eventDidMount: (info) => {
+          info.el.classList.add('animated-bar')
+        },
+        dayMaxEventRows: 3,
+      },
+    }
+  },
+  mounted() {
+    setTimeout(() => {
+      this.calendarOptions.events = [
+        { title: 'Entrega de Produto', start: '2025-11-10', color: 'var(--event-blue)' },
+        { title: 'Pagamento Empresa C', start: '2025-11-15', color: 'var(--event-green)' },
+        { title: 'Reunião de Alinhamento', start: '2025-11-22', color: 'var(--event-orange)' },
+        { title: 'Vencimento do Contrato A', start: '2025-11-28', color: '#f1c40f' },
+      ]
+      this.isLoading = false
+    }, 1200)
   },
 }
 </script>
 
-<style scoped>
-.main-container {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  gap: 20px;
-  min-width: 100vw;
-  overflow-x: hidden;
+<style>
+.gradient-bg {
   background: linear-gradient(
     -150deg,
     #101729 0%,
@@ -45,10 +148,143 @@ export default {
     #1a4458 85%,
     #26a199 100%
   );
+  min-height: 100vh;
+  min-width: 100vw;
+  overflow-x: hidden;
+}
+.content-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.metric-card {
+  background-color: #1c2b3b;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
 }
 
-button {
-  padding: 10px 20px;
-  cursor: pointer;
+/* Calendário alterado de V-Calendar para fullCalendar */
+
+:root {
+  --event-blue: #3498db;
+  --event-green: #1abc9c;
+  --event-orange: #f39c12;
+  --text-primary: #e0e0e0;
+  --border-color: #2c3e50;
+  --accent-color: #7ac1bd;
+  --bg-primary: #15243b;
+}
+
+.calendar-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(21, 36, 59, 0.8);
+  border-radius: 16px;
+  z-index: 10;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid var(--border-color);
+  border-top-color: var(--accent-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.custom-calendar {
+  background-color: var(--bg-primary);
+  height: 600px;
+  padding: 1rem;
+  border-radius: 16px;
+  border: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  color: var(--text-primary);
+  width: 100%;
+}
+
+.fc .fc-toolbar-title {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.fc .fc-button {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  transition: all 0.3s ease;
+}
+.fc .fc-button:hover {
+  background-color: var(--border-color);
+  color: #fff;
+}
+
+.fc-daygrid-day-number {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.fc-event {
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: transform 0.3s ease;
+}
+.fc-event:hover {
+  transform: scale(1.03);
+}
+
+.calendar-legend {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1rem;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  padding-left: 1rem;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 5px;
 }
 </style>
