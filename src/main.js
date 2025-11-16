@@ -6,11 +6,9 @@ import piniaPluginPersistedState from 'pinia-plugin-persistedstate'
 
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
-import VCalendar from 'v-calendar'
-import 'v-calendar/dist/style.css'
-
 import App from './App.vue'
 import router from './router'
+
 const app = createApp(App)
 const pinia = createPinia()
 
@@ -20,5 +18,4 @@ app.use(vue3GoogleLogin, {
   clientId: import.meta.env.VITE_GOOGLE_CLIENT_ID,
 })
 pinia.use(piniaPluginPersistedState)
-app.use(VCalendar, {})
 app.mount('#app')
