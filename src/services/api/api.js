@@ -1,7 +1,7 @@
 import { useAuthStore } from '@/stores/auth/auth'
 import router from '@/router'
 
-const API_BASE_URL = 'https://climbe-backend-mz1c.onrender.com/api'
+const API_BASE_URL = 'https://climbe-backend-1.onrender.com/api'
 // const API_BASE_URL = 'http://localhost:3000/api'
 async function apiFetch(endpoint, options = {}) {
   const authStore = useAuthStore()
