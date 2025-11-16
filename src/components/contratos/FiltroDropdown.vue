@@ -2,9 +2,10 @@
   <div class="filtro-select">
     <select @change="filter" class="select-filtro">
       <option value="todos" selected>Status</option>
-      <option value="ativos">Ativos</option>
-      <option value="expirados">Expirados</option>
-      <option value="analise">Em Análise</option>
+      <option value="rascunho">Rascunho</option>
+      <option value="ativo">Ativo</option>
+      <option value="suspenso">Suspenso</option>
+      <option value="encerrado">Encerrado</option>
     </select>
   </div>
 </template>

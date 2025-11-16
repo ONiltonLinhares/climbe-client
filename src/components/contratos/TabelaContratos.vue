@@ -9,30 +9,39 @@
       <thead class="header">
         <tr>
           <th scope="col">Código</th>
-          <th scope="col">Cliente</th>
-          <th scope="col">Criação</th>
-          <th scope="col">Vencimento</th>
+          <th scope="col">Empresa</th>
+          <th scope="col">Proposta</th>
+          <th scope="col">Data Assinatura</th>
           <th scope="col">Status</th>
+          <th scope="col">Ações</th>
         </tr>
       </thead>
+
       <tbody>
         <tr v-for="item in filteredItems" :key="item.id">
-          <th class="id-col" scope="row">{{ item.id }}</th>
-          <td>{{ item.cliente }}</td>
-          <td>{{ item.criacao }}</td>
-          <td>{{ item.vencimento }}</td>
-          <td class="status-col">
+          <td class="id-col">{{ item.id }}</td>
+          <td>{{ item.empresaNome }}</td>
+          <td>{{ item.propostaNome }}</td>
+          <td>{{ item.data_assinatura }}</td>
+          <td>
             <span :class="['status-badge', statusClass(item.status)]">
-              {{ item.status.charAt(0).toUpperCase() + item.status.slice(1) }}
+              {{ formatarStatus(item.status) }}
             </span>
+          </td>
+          <td class="acao-col">
+            <button class="btn-acao" title="Baixar contrato" @click="baixarContrato(item)">
+              <i class="bi bi-download"></i>
+            </button>
           </td>
         </tr>
       </tbody>
     </table>
+
     <button class="btn-add-contrato" title="Novo Contrato" @click="modalAberto = true">
       <i class="bi bi-plus"></i>
     </button>
   </div>
+
   <ModalNovoContrato
     v-if="modalAberto"
     :value="novoContrato"
@@ -59,7 +68,13 @@ export default {
       filtroDePesquisa: '',
       filtroDeStatus: '',
       modalAberto: false,
-      novoContrato: { id: '', cliente: '', criacao: '', vencimento: '', status: 'Ativo' },
+      novoContrato: {
+        id: '',
+        empresaNome: '',
+        propostaNome: '',
+        data_assinatura: '',
+        status: 'rascunho',
+      },
     }
   },
 
@@ -67,16 +82,10 @@ export default {
     filteredItems() {
       let lista = this.items
 
-      switch (this.filtroDeStatus) {
-        case 'ativos':
-          lista = lista.filter((item) => item.status === 'Ativo')
-          break
-        case 'expirados':
-          lista = lista.filter((item) => item.status === 'Expirado')
-          break
-        case 'analise':
-          lista = lista.filter((item) => item.status === 'Em Análise')
-          break
+      if (this.filtroDeStatus && this.filtroDeStatus !== 'todos') {
+        lista = lista.filter(
+          (item) => item.status && item.status.toLowerCase() === this.filtroDeStatus.toLowerCase()
+        )
       }
 
       if (this.filtroDePesquisa) {
@@ -84,10 +93,9 @@ export default {
         lista = lista.filter(
           (item) =>
             item.id.toString().includes(busca) ||
-            item.cliente.toLowerCase().includes(busca) ||
-            item.status.toLowerCase().includes(busca) ||
-            item.criacao.toLowerCase().includes(busca) ||
-            item.vencimento.toLowerCase().includes(busca),
+            item.empresaNome?.toLowerCase().includes(busca) ||
+            item.propostaNome?.toLowerCase().includes(busca) ||
+            item.status?.toLowerCase().includes(busca)
         )
       }
 
@@ -102,22 +110,41 @@ export default {
     handleFilter(filter) {
       this.filtroDeStatus = filter
     },
+    formatarStatus(status) {
+      if (!status) return ''
+      return status.charAt(0).toUpperCase() + status.slice(1)
+    },
     statusClass(status) {
-      switch (status) {
-        case 'Ativo':
+      switch (status?.toLowerCase()) {
+        case 'ativo':
           return 'status-ativo'
-        case 'Em Análise':
-          return 'status-analise'
-        case 'Expirado':
-          return 'status-expirado'
+        case 'rascunho':
+          return 'status-rascunho'
+        case 'suspenso':
+          return 'status-suspenso'
+        case 'encerrado':
+          return 'status-encerrado'
         default:
           return ''
       }
     },
     salvarContrato(contrato) {
+      // garante que o nome apareça na tabela
+      if (!contrato.empresaNome) contrato.empresaNome = 'Empresa Mock'
+      if (!contrato.propostaNome) contrato.propostaNome = 'Proposta Mock'
       this.$emit('add-contrato', contrato)
       this.modalAberto = false
-      this.novoContrato = { id: '', cliente: '', criacao: '', vencimento: '', status: 'Ativo' }
+      this.novoContrato = {
+        id: '',
+        empresaNome: '',
+        propostaNome: '',
+        data_assinatura: '',
+        status: 'rascunho',
+      }
+    },
+    baixarContrato(item) {
+      console.log('[TabelaContratos] → Baixar contrato clicado:', item)
+      // ainda não implementado no backend
     },
   },
 }
@@ -125,26 +152,33 @@ export default {
 
 <style scoped>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+.filtros {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  width: 100%;
+  max-width: 1100px;
+}
+
 .main-container {
-  padding: 50px;
+  padding: 40px;
   border-radius: 20px;
   width: 85vw;
-  overflow: hidden;
   background-color: #1e293b4a;
   border: solid 0.2px #475569;
   font-family: 'Poppins', sans-serif;
+  color: white;
+  overflow-x: auto;
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 600px;
   color: white;
 }
-.header {
-  color: #ffffff8c;
-  font-size: larger;
-}
+
 th,
 td {
   padding: 10px;
@@ -156,47 +190,55 @@ tbody tr:hover {
   color: black;
   border-radius: 20px;
 }
+
 .id-col {
   border-bottom-left-radius: 20px;
   border-top-left-radius: 20px;
 }
-.status-col {
-  border-bottom-right-radius: 20px;
-  border-top-right-radius: 20px;
-}
 
 .status-badge {
   display: inline-block;
-  min-width: 88px;
+  min-width: 90px;
   text-align: center;
-  font-size: 1.01rem;
-  font-weight: 300;
+  font-size: 1rem;
+  font-weight: 500;
   border-radius: 15px;
   padding: 4px 0;
   letter-spacing: 0.03em;
   box-shadow: 0 2px 8px #0001;
+  color: black;
 }
 
 .status-ativo {
   background: #64ff41a7;
-  color: #000;
 }
-
-.status-analise {
+.status-rascunho {
   background: #ffee009a;
-  color: #000;
 }
-
-.status-expirado {
+.status-suspenso {
+  background: #5cc1ffb0;
+}
+.status-encerrado {
   background: #ff4741a8;
-  color: #000;
 }
 
-.filtros {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
+.acao-col {
+  border-bottom-right-radius: 20px;
+  border-top-right-radius: 20px;
 }
+
+.btn-acao {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: white;
+  font-size: 1.2rem;
+  transition: color 0.2s;
+}
+.btn-acao:hover {
+  color: #1de9b6;
+}
+
 .btn-add-contrato {
   position: fixed;
   right: 24px;
@@ -218,11 +260,5 @@ tbody tr:hover {
 
 .btn-add-contrato:hover {
   background: #1de9b6;
-}
-
-@media (max-width: 600px) {
-  .main-container {
-    overflow: scroll;
-  }
 }
 </style>
