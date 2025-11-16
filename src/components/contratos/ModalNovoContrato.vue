@@ -5,11 +5,7 @@
 
       <!-- Empresa -->
       <label>Empresa:</label>
-      <select
-        v-model="form.empresa_id"
-        class="modal-input"
-        :class="{ erro: erro.empresa_id }"
-      >
+      <select v-model="form.empresa_id" class="modal-input" :class="{ erro: erro.empresa_id }">
         <option disabled value="">Selecione a empresa</option>
         <option v-for="empresa in empresas" :key="empresa.id" :value="empresa.id">
           {{ empresa.nome }}
@@ -19,11 +15,7 @@
 
       <!-- Proposta -->
       <label>Proposta:</label>
-      <select
-        v-model="form.proposta_id"
-        class="modal-input"
-        :class="{ erro: erro.proposta_id }"
-      >
+      <select v-model="form.proposta_id" class="modal-input" :class="{ erro: erro.proposta_id }">
         <option disabled value="">Selecione a proposta</option>
         <option v-for="proposta in propostas" :key="proposta.id" :value="proposta.id">
           {{ proposta.titulo }}
@@ -45,11 +37,7 @@
 
       <!-- Data de Assinatura -->
       <label>Data de Assinatura:</label>
-      <input
-        type="date"
-        v-model="form.data_assinatura"
-        class="modal-input"
-      />
+      <input type="date" v-model="form.data_assinatura" class="modal-input" />
 
       <!-- Status -->
       <label>Status:</label>
@@ -150,8 +138,10 @@ export default {
         console.log('[ModalNovoContrato] Resposta da API:', salvo)
 
         // preenche dados auxiliares p/ tabela
-        const empresaSelecionada = this.empresas.find(e => e.id === Number(this.form.empresa_id))
-        const propostaSelecionada = this.propostas.find(p => p.id === Number(this.form.proposta_id))
+        const empresaSelecionada = this.empresas.find((e) => e.id === Number(this.form.empresa_id))
+        const propostaSelecionada = this.propostas.find(
+          (p) => p.id === Number(this.form.proposta_id),
+        )
 
         const contratoFormatado = {
           ...this.form,

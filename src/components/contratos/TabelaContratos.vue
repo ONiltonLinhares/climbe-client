@@ -84,7 +84,7 @@ export default {
 
       if (this.filtroDeStatus && this.filtroDeStatus !== 'todos') {
         lista = lista.filter(
-          (item) => item.status && item.status.toLowerCase() === this.filtroDeStatus.toLowerCase()
+          (item) => item.status && item.status.toLowerCase() === this.filtroDeStatus.toLowerCase(),
         )
       }
 
@@ -95,7 +95,7 @@ export default {
             item.id.toString().includes(busca) ||
             item.empresaNome?.toLowerCase().includes(busca) ||
             item.propostaNome?.toLowerCase().includes(busca) ||
-            item.status?.toLowerCase().includes(busca)
+            item.status?.toLowerCase().includes(busca),
         )
       }
 

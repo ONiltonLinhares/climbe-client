@@ -99,7 +99,8 @@ export default {
           this.contratos.push({
             id: salvo.id_contrato ?? salvo.id ?? String(this.ultimoId + 1),
             empresaNome: salvo.empresa?.nome || contrato.empresaNome || 'Empresa Desconhecida',
-            propostaNome: salvo.proposta?.titulo || contrato.propostaNome || 'Proposta Desconhecida',
+            propostaNome:
+              salvo.proposta?.titulo || contrato.propostaNome || 'Proposta Desconhecida',
             data_assinatura: salvo.data_assinatura
               ? new Date(salvo.data_assinatura).toLocaleDateString('pt-BR')
               : contrato.data_assinatura,
