@@ -4,13 +4,7 @@
       <div class="spinner"></div>
     </div>
 
-    <FullCalendar
-      v-else
-      ref="calendar"
-      :options="calendarOptions"
-      class="custom-calendar"
-    />
-
+    <FullCalendar v-else ref="calendar" :options="calendarOptions" class="custom-calendar" />
 
     <div class="calendar-legend">
       <span class="legend-dot" style="background-color: var(--event-blue)"></span> Entrega
@@ -27,10 +21,8 @@ import FullCalendar from '@fullcalendar/vue3'
 import dayGridPlugin from '@fullcalendar/daygrid'
 import interactionPlugin from '@fullcalendar/interaction'
 
-
 const isLoading = ref(true)
 const events = ref([])
-
 
 const calendarOptions = ref({
   plugins: [dayGridPlugin, interactionPlugin],
@@ -38,17 +30,16 @@ const calendarOptions = ref({
   headerToolbar: {
     left: 'prev,next today',
     center: '',
-    right: 'title'
+    right: 'title',
   },
   locale: 'pt-br',
   events: (fetchInfo, successCallback, failureCallback) => {
     fetch('/api/eventos')
-      .then(res => res.json())
-      .then(data => successCallback(data))
-      .catch(err => failureCallback(err))
+      .then((res) => res.json())
+      .then((data) => successCallback(data))
+      .catch((err) => failureCallback(err))
   },
   eventDidMount: (info) => {
-
     info.el.classList.add('animated-bar')
   },
   eventDisplay: 'block',
@@ -56,22 +47,21 @@ const calendarOptions = ref({
   dayMaxEventRows: 3,
 })
 
-
 onMounted(() => {
   setTimeout(() => {
     events.value = [
       { title: 'Entrega de Produto', start: '2025-09-10', color: 'var(--event-blue)' },
       { title: 'Pagamento Empresa C', start: '2025-09-15', color: 'var(--event-green)' },
       { title: 'Reunião de Alinhamento', start: '2025-09-22', color: 'var(--event-orange)' },
-      { title: 'Vencimento do Contrato A', start: '2025-09-28', color: '#f1c40f' }
+      { title: 'Vencimento do Contrato A', start: '2025-09-28', color: '#f1c40f' },
     ]
-
 
     calendarOptions.value.events = events.value
     isLoading.value = false
   }, 1500)
 })
-</script>|
+</script>
+|
 
 <style>
 :root {
@@ -107,19 +97,30 @@ onMounted(() => {
   --event-orange: #f39c12;
 }
 
-
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes slideIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .calendar-wrapper {
@@ -154,7 +155,6 @@ onMounted(() => {
   animation: spin 1s linear infinite;
 }
 
-
 .custom-calendar {
   background-color: var(--bg-primary);
   height: 700px;
@@ -165,8 +165,7 @@ onMounted(() => {
   color: var(--text-primary);
   font-family: var(--font-family);
   width: 70%;
-  color: var(--text-primary)
-
+  color: var(--text-primary);
 }
 
 .fc .fc-toolbar-title {

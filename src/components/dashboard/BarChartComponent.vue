@@ -24,7 +24,20 @@ export default {
   props: {
     labels: {
       type: Array,
-      default: () => ['Jan','Fev','Mar','Abr','Mai','Jun','Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+      default: () => [
+        'Jan',
+        'Fev',
+        'Mar',
+        'Abr',
+        'Mai',
+        'Jun',
+        'Jul',
+        'Ago',
+        'Set',
+        'Out',
+        'Nov',
+        'Dez',
+      ],
     },
     values: {
       type: Array,
@@ -79,5 +92,7 @@ export default {
   height: 80%;
   width: 100%;
   margin-top: 5%;
+  height: 310px;
+  width: 100%;
 }
 </style>
