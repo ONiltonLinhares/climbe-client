@@ -413,7 +413,7 @@ export default {
         cpfRepresentante: '',
         telefoneRepresentante: '',
         emailRepresentante: '',
-        documentos: [], // Agora armazena objetos { file, category, id, otherCategoryName }
+        documentos: [],
       },
       errors: {},
       initialFormState: null,
