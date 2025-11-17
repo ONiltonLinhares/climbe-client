@@ -1,73 +1,70 @@
-import { api } from './api/api'
+import { api } from '../services'
 
 export const contratosService = {
   async listar() {
-    console.log('[ContratosService] → GET /contratos')
+    console.log('[contratosService] solicitando GET /contratos')
     try {
       const data = await api.get('/contratos')
-      console.log('[ContratosService] Dados recebidos:', data)
+      console.log('[contratosService] resposta listar:', data)
       return data
     } catch (e) {
-      console.warn('[ContratosService] API indisponível, usando mock.')
+      console.warn('[contratosService] API indisponível ou erro listar:', e.message, e.body || '')
+      // MOCK EXEMPLO (comentado): caso queira usar mock local, descomente
+      /*
+      const mock = [
+        { id_contrato: 1, empresa: { nome_fantasia: 'Climbe Soluções Digitais' }, proposta: { titulo: 'Proposta de Serviços Contábeis' }, data_assinatura: '2025-11-16T17:57:21.000Z', status: 'rascunho' },
+        { id_contrato: 2, empresa: { nome_fantasia: 'HYBE' }, proposta: { titulo: 'Proposta de Serviços Contábeis' }, data_assinatura: '2025-11-15T10:03:00.000Z', status: 'ativo' },
+      ]
+      return mock
+      */
       return null
     }
   },
 
-  async salvar(contrato) {
-    console.log('[ContratosService] → POST /contratos', contrato)
+  async salvar(contratoPayload) {
+    console.log('[contratosService] POST /contratos payload (antes de enviar):', contratoPayload)
     try {
-      const data = await api.post('/contratos', contrato)
-      console.log('[ContratosService] Contrato salvo com sucesso:', data)
+      const data = await api.post('/contratos', contratoPayload)
+      console.log('[contratosService] resposta salvar:', data)
       return data
     } catch (e) {
-      console.warn('[ContratosService] Falha ao salvar contrato na API.', e)
+      console.warn('[contratosService] Não foi possível salvar na API. Erro:', e.message, e.body || '')
       return null
     }
   },
-  // -----------------------------------------------------------------------------------
-  // Métodos preparados para integração futura de selects no modal (ainda comentados)
-  // -----------------------------------------------------------------------------------
-  /*
+
+  async remover(id) {
+    console.log('[contratosService] DELETE /contratos/' + id)
+    try {
+      await api.delete(`/contratos/${id}`)
+      console.log('[contratosService] removido:', id)
+      return true
+    } catch (e) {
+      console.warn('[contratosService] Erro ao remover contrato:', e.message)
+      return false
+    }
+  },
+
   async listarEmpresas() {
-    console.log('[ContratosService] → GET /empresas')
+    console.log('[contratosService] GET /empresas')
     try {
       const data = await api.get('/empresas')
-      console.log('[ContratosService] Empresas recebidas:', data)
       return data
     } catch (e) {
-      console.warn('[ContratosService] Falha ao carregar empresas. Usando mock.')
+      console.warn('[contratosService] Erro listar empresas:', e.message)
       return null
     }
   },
 
   async listarPropostas() {
-    console.log('[ContratosService] → GET /propostas')
+    console.log('[contratosService] GET /propostas')
     try {
       const data = await api.get('/propostas')
-      console.log('[ContratosService] Propostas recebidas:', data)
       return data
     } catch (e) {
-      console.warn('[ContratosService] Falha ao carregar propostas. Usando mock.')
+      console.warn('[contratosService] Erro listar propostas:', e.message)
       return null
     }
   },
-  */
-  // -----------------------------------------------------------------------------------
-  // Mock local (usado no modal enquanto a integração não é ativada)
-  // -----------------------------------------------------------------------------------
-  getEmpresasMock() {
-    return [
-      { id: 1, nome: 'Empresa XPTO' },
-      { id: 2, nome: 'Climbe Ltda' },
-      { id: 3, nome: 'TechNova Soluções' },
-    ]
-  },
 
-  getPropostasMock() {
-    return [
-      { id: 1, nome: 'Proposta A - Site Corporativo' },
-      { id: 2, nome: 'Proposta B - Aplicativo Mobile' },
-      { id: 3, nome: 'Proposta C - Consultoria Digital' },
-    ]
-  },
 }
