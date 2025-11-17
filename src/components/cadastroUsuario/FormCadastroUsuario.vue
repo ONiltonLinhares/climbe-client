@@ -103,10 +103,10 @@
                 </button>
               </div>
             </div>
-            </fieldset>
+          </fieldset>
         </div>
-        </div>
-      </form>
+      </div>
+    </form>
   </div>
 </template>
 
@@ -214,7 +214,7 @@ export default {
 
         // Em caso de sucesso:
         console.log('Dados enviados:', this.form)
-        alert('Cadastro realizado com sucesso!')
+        alert('Cadastro realizado com sucesso!') // ATENÇÃO: Substituir por um modal/toast na aplicação real
         this.onReset()
       } catch (error) {
         console.error('Falha no envio do formulário:', error)
@@ -239,7 +239,6 @@ export default {
 </script>
 
 <style scoped>
-/* ESTILOS COPIADOS DO PRIMEIRO ARQUIVO PARA MANTER A IDENTIDADE VISUAL */
 form {
   color: #fff;
   background-color: transparent;
@@ -255,8 +254,8 @@ form {
   display: flex;
   flex-wrap: wrap;
   gap: 2.5rem;
-  justify-content: center; /* Alterado de space-between */
-  max-width: 800px; /* Alterado de 1600px */
+  justify-content: center; 
+  max-width: 800px; 
   margin: 0 auto;
   padding: 0 2rem;
 }
@@ -271,6 +270,10 @@ form {
 .form-fields .form-section {
   flex: 1;
   min-width: 0;
+  background-color: rgba(30, 41, 59, 0.25);
+  border: 1px solid #475569;
+  border-radius: 16px;
+  padding: 2rem;
 }
 
 .section-title {
@@ -297,7 +300,6 @@ form {
   padding: 0.75rem 1rem;
 }
 
-/* Estilo para o <select> ter a aparência dark */
 select.form-control {
   background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2394a3b8' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
   background-repeat: no-repeat;
@@ -413,7 +415,6 @@ select.form-control.is-invalid {
 }
 
 .col-md-6mb-3 {
-  background-color: rgba(0, 0, 0, 0.09);
   padding: 2%;
 }
 </style>

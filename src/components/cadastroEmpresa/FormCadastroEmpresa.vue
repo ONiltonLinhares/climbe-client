@@ -138,8 +138,8 @@
                       form.cidade
                         ? form.cidade
                         : form.uf
-                        ? 'Selecione a cidade'
-                        : 'Selecione o estado'
+                          ? 'Selecione a cidade'
+                          : 'Selecione o estado'
                     }}
                   </div>
                   <transition name="fade">
@@ -330,10 +330,11 @@
                   >
                     <option value="" disabled>Selecione a categoria...</option>
                     <option value="contrato_social">Contrato Social</option>
+                    <option value="dre">Demonstração de Resultados (DRE)</option>
+                    <option value="balanco">Balanço da Empresa</option>
                     <option value="doc_socio">Documento do Sócio</option>
-                    <option value="comp_endereco">Comp. de Endereço</option>
                     <option value="outros">Outros</option>
-                  </select>
+                    </select>
                   <button
                     type="button"
                     class="remove-file-btn"
@@ -342,7 +343,15 @@
                   >
                     &times;
                   </button>
-                </div>
+                  <input
+                    v-if="doc.category === 'outros'"
+                    type="text"
+                    class="form-control other-category-input"
+                    v-model="doc.otherCategoryName"
+                    placeholder="Especifique o tipo de documento..."
+                    @click.stop
+                  />
+                  </div>
               </div>
             </div>
           </label>
@@ -378,14 +387,12 @@
             </div>
           </div>
         </div>
-        </div>
-      </form>
+      </div>
+    </form>
   </div>
 </template>
 
 <script>
-// Descomente a linha abaixo se você estiver usando Pinia
-// import { useCadastroStore } from '@/stores/cadastroEmpresaStore'
 
 export default {
   data() {
@@ -406,7 +413,7 @@ export default {
         cpfRepresentante: '',
         telefoneRepresentante: '',
         emailRepresentante: '',
-        documentos: [], // Agora armazena objetos { file, category, id }
+        documentos: [], // Agora armazena objetos { file, category, id, otherCategoryName }
       },
       errors: {},
       initialFormState: null,
@@ -416,23 +423,12 @@ export default {
       cidadeDropdownOpen: false,
       ufSearchQuery: '',
       cidadeSearchQuery: '',
-      isDragging: false, // Para o drag-and-drop
-      // cadastroStore: null, // Descomente se usar Pinia
-      
-      // Simulação para o Pinia (pode remover se estiver usando Pinia real)
+      isDragging: false,
       isSubmitting: false,
       submissionError: null,
     }
   },
   computed: {
-    /* Descomente se usar Pinia
-    isSubmitting() {
-      return this.cadastroStore ? this.cadastroStore.isSubmitting : false
-    },
-    submissionError() {
-      return this.cadastroStore ? this.cadastroStore.submissionError : null
-    },
-    */
     filteredEstados() {
       if (!this.ufSearchQuery) {
         return this.estados
@@ -598,15 +594,39 @@ export default {
       else if (!this.isValidEmail(this.form.emailRepresentante))
         this.errors.emailRepresentante = 'Formato de e-mail inválido.'
 
-      // Validação Documento
+      // *** MUDANÇA AQUI: Validação de Documento ***
+      const friendlyNames = {
+        contrato_social: 'Contrato Social',
+        dre: 'DRE',
+        balanco: 'Balanço da Empresa',
+        doc_socio: 'Documento do Sócio',
+      }
+      const requiredCategories = Object.keys(friendlyNames)
+
       if (this.form.documentos.length === 0) {
-        this.errors.documentos = 'O anexo de pelo menos um documento é obrigatório.'
+        this.errors.documentos = 'O anexo de documentos é obrigatório.'
       } else {
-        const missingCategory = this.form.documentos.some((doc) => !doc.category)
-        if (missingCategory) {
-          this.errors.documentos = 'Por favor, selecione uma categoria para todos os arquivos.'
+        const categoriesPresent = new Set(this.form.documentos.map((doc) => doc.category))
+        const missingRequired = requiredCategories.filter((cat) => !categoriesPresent.has(cat))
+
+        // 1. Verifica se todos os 4 documentos obrigatórios estão presentes
+        if (missingRequired.length > 0) {
+          const missingNames = missingRequired.map((cat) => friendlyNames[cat]).join(', ')
+          this.errors.documentos = `Documentos obrigatórios faltando: ${missingNames}.`
+        }
+
+        // 2. Verifica se algum arquivo está sem categoria ou com "Outros" incompleto
+        const incompleteFile = this.form.documentos.some(
+          (doc) => !doc.category || (doc.category === 'outros' && !doc.otherCategoryName.trim()),
+        )
+
+        if (incompleteFile && !this.errors.documentos) {
+          // Só mostra este erro se o erro de "obrigatórios faltando" não foi ativado
+          this.errors.documentos =
+            'Por favor, selecione uma categoria para todos os arquivos. Se "Outros" for selecionado, especifique o tipo.'
         }
       }
+      // *** FIM DA MUDANÇA ***
 
       return Object.keys(this.errors).length === 0
     },
@@ -622,8 +642,8 @@ export default {
       this.submissionError = null
 
       try {
-        await new Promise(resolve => setTimeout(resolve, 1000));
-        const responseData = { ...this.form };
+        await new Promise((resolve) => setTimeout(resolve, 1000))
+        const responseData = { ...this.form }
 
         alert('Cadastro finalizado com sucesso!')
         this.onReset()
@@ -728,11 +748,14 @@ export default {
           continue
         }
 
+        // *** MUDANÇA AQUI ***
         this.form.documentos.push({
           file: file,
           category: '',
           id: Date.now() + file.name,
+          otherCategoryName: '', // Adiciona o novo campo
         })
+        // *** FIM DA MUDANÇA ***
       }
 
       this.$refs.fileInputRef.value = ''
@@ -796,7 +819,7 @@ form {
   display: flex;
   flex-wrap: wrap;
   gap: 2.5rem;
-  justify-content: space-between; 
+  justify-content: space-between;
   max-width: 1600px;
   margin: 0 auto;
   padding: 0 2rem;
@@ -821,7 +844,7 @@ form {
 .form-fields .form-section {
   flex: 1;
   min-width: 0;
-  background-color: rgba(30, 41, 59, 0.2);
+  background-color: rgba(30, 41, 59, 0.25);
   border: 1px solid #475569;
   border-radius: 16px;
   padding: 2rem;
@@ -999,12 +1022,12 @@ form {
   transition:
     border-color 0.3s,
     background-color 0.3s;
-  background-color: transparent;
+  background-color: rgba(30, 41, 59, 0.5);
 }
 
 .upload-box:hover,
 .upload-box.is-dragging {
-  border-color: #22d3ee;
+  border-color: #2dd4bf;
   background-color: rgba(71, 85, 105, 0.2);
 }
 
@@ -1040,8 +1063,26 @@ form {
   padding: 0.75rem 0.5rem;
   border-bottom: 1px solid #334155;
 }
+
 .file-list-item:last-child {
   border-bottom: none;
+}
+
+.file-list::-webkit-scrollbar {
+  width: 12px;
+}
+
+.file-list::-webkit-scrollbar-track {
+  border-radius: 8px;
+}
+
+.file-list::-webkit-scrollbar-thumb {
+  background-color: #475569;
+  border-radius: 8px;
+}
+
+.file-list::-webkit-scrollbar-thumb:hover {
+  background-color: #64748b;
 }
 
 .file-info {
@@ -1069,6 +1110,8 @@ form {
   align-items: center;
   gap: 0.5rem;
   flex-shrink: 0;
+  flex-wrap: wrap; /* Permite que o input "Outros" quebre a linha */
+  justify-content: flex-end;
 }
 
 .file-category-select {
@@ -1077,6 +1120,26 @@ form {
   padding: 0.5rem 0.75rem;
   background-position: right 0.75rem center;
 }
+
+.file-category-select:hover {
+  background-color: #334155;
+}
+
+.file-category-select option {
+  background-color: #1e293b;
+  color: #e2e8f0;
+  padding: 0.5rem;
+  border-radius: 16px;
+}
+
+/* *** MUDANÇA AQUI: Estilo para o input "Outros" *** */
+.other-category-input {
+  width: 100%;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  padding: 0.5rem 0.75rem;
+}
+/* *** FIM DA MUDANÇA *** */
 
 .form-actions-wrapper {
   width: 100%;
@@ -1101,13 +1164,13 @@ form {
 }
 
 .btn-upload {
-  background-color: #22d3ee;
-  color: #0f172a;
+  background-color: #14b8a6;
+  color: #ffffff;
   width: 100%;
 }
 
 .btn-upload:hover {
-  background-color: #67e8f9;
+  background-color: #2dd4bf;
   transform: translateY(-2px);
 }
 
@@ -1149,7 +1212,7 @@ form {
   box-sizing: border-box;
   padding-left: calc(var(--bs-gutter-x) * 0.5);
   padding-right: calc(var(--bs-gutter-x) * 0.5);
-  margin-bottom: 1rem; 
+  margin-bottom: 1rem;
 }
 
 .secao-representante-legal .col-md-6.mb-3 {
@@ -1198,18 +1261,26 @@ form {
   display: block !important;
 }
 
+.remove-file-btn {
+  background-color: #14b8a6;
+  border-radius: 25%;
+  transition: background-color 0.3s;
+}
 
+.remove-file-btn:hover {
+  background-color: #2dd4bf;
+  border-radius: 25%;
+}
 
 @media (max-width: 1200px) {
-  
   .form-layout {
     justify-content: center;
   }
   .form-fields {
-    flex: 1 1 100%; 
+    flex: 1 1 100%;
   }
   .document-upload {
-    flex: 1 1 100%; 
+    flex: 1 1 100%;
     max-width: 800px;
   }
 }
@@ -1224,12 +1295,19 @@ form {
     align-items: flex-start;
     gap: 0.75rem;
   }
+  
   .file-actions {
     width: 100%;
     justify-content: space-between;
+    flex-wrap: wrap; 
   }
   .file-category-select {
-    width: calc(100% - 40px); 
+    flex-grow: 1;
+    min-width: 180px; 
   }
+  .remove-file-btn {
+    flex-shrink: 0; 
+  }
+  
 }
 </style>
