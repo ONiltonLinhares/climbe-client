@@ -24,9 +24,8 @@
         </div>
       </div>
 
-      <!-- CONTEÚDO PRINCIPAL -->
+
       <div class="row g-4 align-items-stretch">
-      <!-- CALENDÁRIO (FullCalendar) -->
       <div class="col-lg-6 col-md-12">
         <div class="metric-card p-4 h-100">
           <h6 class="mb-3">Agenda</h6>
@@ -43,6 +42,46 @@
             class="custom-calendar"
           />
 
+            <div v-if="showModal" class="modal-overlay">
+              <div class="modal-box">
+
+                <h4 class="mb-3">Agendar Reunião</h4>
+
+                <div class="form-group">
+                  <label>Data</label>
+                  <input type="date" v-model="form.data" class="form-control" />
+                </div>
+
+                <div class="form-group">
+                  <label>Hora</label>
+                  <input type="time" v-model="form.hora" class="form-control" />
+                </div>
+
+                <div class="form-group">
+                  <label>Tipo</label>
+                  <select v-model="form.tipo" class="form-control">
+                    <option value="">Selecione</option>
+                    <option value="Presencial">Presencial</option>
+                    <option value="Online">Online</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label>Pauta</label>
+                  <textarea v-model="form.pauta" rows="3" class="form-control"></textarea>
+                </div>
+
+                <div class="modal-actions">
+                  <button class="btn btn-success" @click="salvarAgendamento">Salvar</button>
+                  <button class="btn btn-secondary" @click="showModal = false">Cancelar</button>
+                </div>
+
+                <div v-if="successMessage" class="success-message">
+                  {{ successMessage }}
+                </div>
+              </div>
+            </div>
+
           <div class="calendar-legend mt-3">
             <span class="legend-dot" style="background-color: var(--event-blue)"></span> Entrega
             <span class="legend-dot" style="background-color: var(--event-green)"></span> Pagamento
@@ -53,7 +92,6 @@
     </div>
   </div>
 
-        <!-- GRÁFICO (ao lado direito) -->
         <div class="col-lg-6 col-md-12">
           <div class="metric-card p-4 h-100 chart-card">
           <h6 class="mb-3">Contratos por Mês</h6>
@@ -61,7 +99,30 @@
             <BarChartComponent :labels="graficoLabels" :values="graficoValues" />
           </div>
         </div>
-     </div>
+     <!-- MODAL AO CLICAR NO EVENTO -->
+        <div v-if="showEventoModal" class="modal-overlay">
+          <div class="modal-box">
+
+            <h4 class="mb-3">{{ eventoSelecionado.title }}</h4>
+
+            <p><strong>Data:</strong> {{ formatarData(eventoSelecionado.start) }}</p>
+
+            <p v-if="eventoSelecionado.extendedProps.tipo">
+              <strong>Tipo:</strong> {{ eventoSelecionado.extendedProps.tipo }}
+            </p>
+
+            <p v-if="eventoSelecionado.extendedProps.pauta">
+              <strong>Pauta:</strong> {{ eventoSelecionado.extendedProps.pauta }}
+            </p>
+
+            <div class="modal-actions">
+              <button class="btn btn-secondary" @click="showEventoModal = false">
+                Fechar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -94,6 +155,17 @@ export default {
       ],
       graficoLabels: ['Jan','Fev','Mar','Abr','Mai','Jun','Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
       graficoValues: [33, 50, 60, 80, 40, 55, 70, 30, 20, 15, 22, 60],
+      showModal: false,
+      showEventoModal: false,
+      eventoSelecionado: null,
+      successMessage: "",
+      selectedDate: null,
+      form: {
+        data: "",
+        hora: "",
+        tipo: "",
+        pauta: "",
+        },
       calendarOptions: {
         plugins: [dayGridPlugin, interactionPlugin],
         initialView: 'dayGridMonth',
@@ -104,25 +176,100 @@ export default {
         },
         locale: 'pt-br',
         events: [],
+        dateClick: (info) => this.abrirModal(info),
         eventDisplay: 'block',
         eventDidMount: (info) => {
           info.el.classList.add('animated-bar')
         },
-        dayMaxEventRows: 3,
-      },
+
+        eventContent: (arg) => {
+          const color =
+            arg.event.backgroundColor ||
+            arg.event.extendedProps.backgroundColor ||
+            arg.event.color ||
+            arg.event.extendedProps.color;
+
+          return {
+            html: `<div class="event-dot" style="background-color:${color}"></div>`
+          }
+
+        },
+
+        eventClick: (info) => {
+          this.eventoSelecionado = info.event
+          this.showEventoModal = true
+        }
+      }
     }
   },
+
   mounted() {
     setTimeout(() => {
       this.calendarOptions.events = [
-        { title: 'Entrega de Produto', start: '2025-11-10', color: 'var(--event-blue)' },
-        { title: 'Pagamento Empresa C', start: '2025-11-15', color: 'var(--event-green)' },
-        { title: 'Reunião de Alinhamento', start: '2025-11-22', color: 'var(--event-orange)' },
-        { title: 'Vencimento do Contrato A', start: '2025-11-28', color: '#f1c40f' }
+        { id: 1, title: 'Entrega de Produto', start: '2025-11-10', color: 'var(--event-blue)' },
+        { id: 2, title: 'Pagamento Empresa C', start: '2025-11-15', color: 'var(--event-green)' },
+        { id: 3, title: 'Reunião de Alinhamento', start: '2025-11-22', color: 'var(--event-orange)' },
+        { id: 4, title: 'Vencimento do Contrato A', start: '2025-11-28', color: '#f1c40f' }
       ]
       this.isLoading = false
     }, 1200)
-  }
+  },
+  methods: {
+  abrirModal(info) {
+    this.selectedDate = info.dateStr
+    this.form.data = info.dateStr
+    this.showModal = true
+  },
+
+  exibirEvento(event) {
+  alert(`Evento: ${event.title}\nData: ${event.startStr}`);
+  },
+
+  salvarAgendamento() {
+    if (!this.form.data || !this.form.hora || !this.form.tipo || !this.form.pauta) {
+      this.successMessage = "Preencha todos os campos."
+      setTimeout(() => this.successMessage = "", 2000)
+      return
+    }
+
+    const novoEvento = {
+      title: `Reunião - ${this.form.tipo}`,
+      start: `${this.form.data}T${this.form.hora}`,
+      color: "var(--event-orange)",
+
+      extendedProps: {
+        pauta: this.form.pauta,
+      }
+    }
+
+    const calendarApi = this.$refs.calendar.getApi()
+    calendarApi.addEvent(novoEvento)
+
+    this.successMessage = "Agendamento salvo com sucesso!"
+
+    setTimeout(() => {
+      this.successMessage = ""
+      this.showModal = false
+    }, 1500)
+
+    this.form = { data: "", hora: "", tipo: "", pauta: "" }
+  },
+
+  formatarData(data) {
+    const d = new Date(data)
+
+    const dia = d.getDate().toString().padStart(2, '0')
+    const mes = (d.getMonth() + 1).toString().padStart(2, '0')
+    const ano = d.getFullYear()
+
+    const horas = d.getHours().toString().padStart(2, '0')
+    const minutos = d.getMinutes().toString().padStart(2, '0')
+
+    return `${dia}/${mes}/${ano} às ${horas}:${minutos}`
+  },
+
+}
+
 }
 </script>
 
@@ -264,6 +411,13 @@ export default {
   text-overflow: ellipsis;
   transition: transform 0.3s ease;
 }
+
+.fc-daygrid-event {
+  background: none !important;
+  border: none !important;
+  padding: 1 !important;
+}
+
 .fc-event:hover {
   transform: scale(1.03);
 }
@@ -285,6 +439,137 @@ export default {
   height: 10px;
   border-radius: 50%;
   display: inline-block;
-  margin-right: 5px;
+  margin-right: -3px;
 }
+
+/* ===== Modal  ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.modal-box {
+  background: #1e2a38;
+  padding: 25px;
+  width: 420px;
+  border-radius: 16px;
+  color: #fff;
+  box-shadow: 0 0 25px rgba(0,0,0,0.4);
+  animation: fadeIn 0.25s ease;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  color: #cfd9e1;
+  margin-bottom: 5px;
+  display: block;
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px;
+  background: #15243b;
+  border: 1px solid #2c3e50;
+  border-radius: 10px;
+  color: #fff;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+
+/* Buttons */
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+.btn {
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-success {
+  background: #1abc9c;
+  color: #fff;
+}
+.btn-success:hover {
+  background: #159d82;
+}
+
+.btn-secondary {
+  background: #34495e;
+  color: #fff;
+}
+.btn-secondary:hover {
+  background: #2c3e50;
+}
+
+/* Mensagem de Sucesso */
+.success-message {
+  background: #27ae60;
+  padding: 10px;
+  margin-top: 15px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.fc-daygrid-day-events {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 4px !important;
+  justify-content: left !important;
+  padding-top: 0px !important;
+  padding-left: 10px;
+}
+
+.fc-daygrid-event,
+.fc-daygrid-event.fc-event {
+  display: inline-flex !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.event-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 60%;
+  display: inline-block;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.25);
+  border: 1px solid rgba(255,255,255,0.06);
+  vertical-align: left;
+}
+
+.fc-daygrid-event .event-dot + .fc-event-title,
+.fc-daygrid-event .fc-event-title {
+  display: none !important;
+}
+
 </style>

@@ -92,7 +92,7 @@ export default {
   height: 80%;
   width: 100%;
   margin-top: 5%;
-  height: 310px;
+  height: 600px;
   width: 100%;
 }
 </style>
