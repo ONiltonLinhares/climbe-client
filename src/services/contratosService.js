@@ -1,46 +1,54 @@
-import { api } from '../services'
+// Serviço que fala com a API (GET/POST/PUT/DELETE) - logs para debug
+import { api } from '@/services/api/api'
 
 export const contratosService = {
   async listar() {
-    console.log('[contratosService] solicitando GET /contratos')
+    console.log('[contratosService] GET /contratos')
     try {
       const data = await api.get('/contratos')
-      console.log('[contratosService] resposta listar:', data)
+      console.log(
+        '[contratosService] listar response length:',
+        Array.isArray(data) ? data.length : 'non-array',
+      )
       return data
     } catch (e) {
-      console.warn('[contratosService] API indisponível ou erro listar:', e.message, e.body || '')
-      // MOCK EXEMPLO (comentado): caso queira usar mock local, descomente
-      /*
-      const mock = [
-        { id_contrato: 1, empresa: { nome_fantasia: 'Climbe Soluções Digitais' }, proposta: { titulo: 'Proposta de Serviços Contábeis' }, data_assinatura: '2025-11-16T17:57:21.000Z', status: 'rascunho' },
-        { id_contrato: 2, empresa: { nome_fantasia: 'HYBE' }, proposta: { titulo: 'Proposta de Serviços Contábeis' }, data_assinatura: '2025-11-15T10:03:00.000Z', status: 'ativo' },
-      ]
-      return mock
-      */
+      console.warn('[contratosService] erro listar:', e.message)
       return null
     }
   },
 
   async salvar(contratoPayload) {
-    console.log('[contratosService] POST /contratos payload (antes de enviar):', contratoPayload)
+    console.log('[contratosService] POST /contratos payload:', contratoPayload)
     try {
       const data = await api.post('/contratos', contratoPayload)
-      console.log('[contratosService] resposta salvar:', data)
+      console.log('[contratosService] salvar response:', data)
       return data
     } catch (e) {
-      console.warn('[contratosService] Não foi possível salvar na API. Erro:', e.message, e.body || '')
+      console.warn('[contratosService] erro salvar:', e.message)
       return null
     }
   },
 
-  async remover(id) {
-    console.log('[contratosService] DELETE /contratos/' + id)
+  async atualizar(id_contrato, payload) {
+    console.log('[contratosService] PUT /contratos/' + id_contrato, payload)
     try {
-      await api.delete(`/contratos/${id}`)
-      console.log('[contratosService] removido:', id)
+      const data = await api.put(`/contratos/${id_contrato}`, payload)
+      console.log('[contratosService] atualizar response:', data)
+      return data
+    } catch (e) {
+      console.warn('[contratosService] erro atualizar:', e.message)
+      return null
+    }
+  },
+
+  async remover(id_contrato) {
+    console.log('[contratosService] DELETE /contratos/' + id_contrato)
+    try {
+      await api.delete(`/contratos/${id_contrato}`)
+      console.log('[contratosService] removido id_contrato:', id_contrato)
       return true
     } catch (e) {
-      console.warn('[contratosService] Erro ao remover contrato:', e.message)
+      console.warn('[contratosService] erro remover:', e.message)
       return false
     }
   },
@@ -51,7 +59,7 @@ export const contratosService = {
       const data = await api.get('/empresas')
       return data
     } catch (e) {
-      console.warn('[contratosService] Erro listar empresas:', e.message)
+      console.warn('[contratosService] erro listarEmpresas:', e.message)
       return null
     }
   },
@@ -62,9 +70,8 @@ export const contratosService = {
       const data = await api.get('/propostas')
       return data
     } catch (e) {
-      console.warn('[contratosService] Erro listar propostas:', e.message)
+      console.warn('[contratosService] erro listarPropostas:', e.message)
       return null
     }
   },
-
 }
