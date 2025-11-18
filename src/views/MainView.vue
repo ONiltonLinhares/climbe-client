@@ -45,7 +45,7 @@
             <div v-if="showModal" class="modal-overlay">
               <div class="modal-box">
 
-                <h4 class="mb-3">Agendar Reunião</h4>
+                <h4 class="mb-3">Criar Evento</h4>
 
                 <div class="form-group">
                   <label>Data</label>
@@ -58,11 +58,13 @@
                 </div>
 
                 <div class="form-group">
-                  <label>Tipo</label>
+                  <label>Tipo do Evento</label>
                   <select v-model="form.tipo" class="form-control">
                     <option value="">Selecione</option>
-                    <option value="Presencial">Presencial</option>
-                    <option value="Online">Online</option>
+                    <option value="Entrega">Entrega</option>
+                    <option value="Pagamento">Pagamento</option>
+                    <option value="Reunião">Reunião</option>
+                    <option value="Vencimento">Vencimento</option>
                   </select>
                 </div>
 
@@ -226,33 +228,40 @@ export default {
   },
 
   salvarAgendamento() {
-    if (!this.form.data || !this.form.hora || !this.form.tipo || !this.form.pauta) {
-      this.successMessage = "Preencha todos os campos."
-      setTimeout(() => this.successMessage = "", 2000)
-      return
+  if (!this.form.data || !this.form.tipo) {
+    this.successMessage = "Preencha a data e o tipo do evento."
+    setTimeout(() => this.successMessage = "", 2000)
+    return
+  }
+
+  const cores = {
+    "Entrega": "var(--event-blue)",
+    "Pagamento": "var(--event-green)",
+    "Reunião": "var(--event-orange)",
+    "Vencimento": "#f1c40f"
+  }
+
+  const novoEvento = {
+    title: this.form.tipo,
+    start: `${this.form.data}${this.form.hora ? 'T'+this.form.hora : ''}`,
+    color: cores[this.form.tipo],
+    extendedProps: {
+      tipo: this.form.tipo,
+      pauta: this.form.pauta || ""
     }
+  }
 
-    const novoEvento = {
-      title: `Reunião - ${this.form.tipo}`,
-      start: `${this.form.data}T${this.form.hora}`,
-      color: "var(--event-orange)",
+  const calendarApi = this.$refs.calendar.getApi()
+  calendarApi.addEvent(novoEvento)
 
-      extendedProps: {
-        pauta: this.form.pauta,
-      }
-    }
+  this.successMessage = "Evento criado com sucesso!"
 
-    const calendarApi = this.$refs.calendar.getApi()
-    calendarApi.addEvent(novoEvento)
+  setTimeout(() => {
+    this.successMessage = ""
+    this.showModal = false
+  }, 1500)
 
-    this.successMessage = "Agendamento salvo com sucesso!"
-
-    setTimeout(() => {
-      this.successMessage = ""
-      this.showModal = false
-    }, 1500)
-
-    this.form = { data: "", hora: "", tipo: "", pauta: "" }
+  this.form = { data: "", hora: "", tipo: "", pauta: "" }
   },
 
   formatarData(data) {
@@ -322,6 +331,7 @@ export default {
   --event-green: #1abc9c;
   --event-orange: #f39c12;
   --text-primary: #e0e0e0;
+  --text-secondary: #c0c0c0;
   --border-color: #2c3e50;
   --accent-color: #7ac1bd;
   --bg-primary: #15243b;
@@ -375,6 +385,16 @@ export default {
   width: 100%;
 }
 
+.fc-col-header-cell-cushion {
+  color: var(--text-primary)!important;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.fc-col-header {
+  background-color: rgb(36, 61, 71) !important;
+}
+
 .fc .fc-toolbar-title {
   color: var(--text-primary);
   font-weight: 600;
@@ -389,9 +409,26 @@ export default {
   height: 36px;
   transition: all 0.3s ease;
 }
+
 .fc .fc-button:hover {
   background-color: var(--border-color);
   color: #fff;
+}
+
+.fc-daygrid-day:hover {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+.fc-daygrid-day:hover .fc-daygrid-day-number {
+  font-weight: 600 !important;
+}
+
+.fc .fc-button.fc-today-button span {
+  display: inline-block;
+  background-color: var(--accent-color) !important;
+  color: #fff !important;
+  padding: 6px 14px !important;
+  border-radius: 8px !important;
 }
 
 .fc-daygrid-day-number {
@@ -532,6 +569,34 @@ export default {
 @keyframes fadeIn {
   from { opacity: 0; transform: scale(0.95); }
   to { opacity: 1; transform: scale(1); }
+}
+
+.fc-daygrid-day {
+  border: 1px solid var(--text-secondary) !important;
+}
+
+.fc .fc-scrollgrid {
+  border: 2px solid var(--text-secondary) !important;
+  border-radius: 12px;
+}
+
+.fc {
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+
+.fc .fc-scrollgrid-liquid {
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+
+.fc .fc-scrollgrid {
+  border-radius: 8px !important;
+}
+
+.fc-theme-standard td,
+.fc-theme-standard th {
+  border-color: rgba(255,255,255,0.25) !important;
 }
 
 .fc-daygrid-day-events {
