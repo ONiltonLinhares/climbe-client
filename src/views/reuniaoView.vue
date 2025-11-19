@@ -1,40 +1,71 @@
 <template>
-  <div class="main-container">
+  <div class="container gradient-bg">
     <NavBar />
-    <ReuniaoComponent />
+
+    <h2 class="text-white col-12">Reuniões</h2>
+
+    <!-- Componente principal -->
+    <ReuniaoComponent
+      :reunioes="store.reunioes"
+      @abrir-modal="modalAberto = true"
+    />
+
+    <!-- Modal -->
+    <ModalReuniao
+      v-if="modalAberto"
+      @close="modalAberto = false"
+      @save="handleSaveReuniao"
+    />
   </div>
 </template>
 
 <script>
-import ReuniaoComponent from '@/components/reuniao/ReuniaoComponent.vue'
 import NavBar from '@/components/NavBar.vue'
+import ReuniaoComponent from '@/components/reunioes/ReuniaoComponent.vue'
+import ModalReuniao from '@/components/reunioes/ModalReuniao.vue'
+import { useReuniaoStore } from '@/stores/reuniaoStore'
 
 export default {
-  components: {
-    ReuniaoComponent,
-    NavBar,
+  name: 'ReuniaoView',
+  components: { NavBar, ReuniaoComponent, ModalReuniao },
+
+  data() {
+    return {
+      store: null,
+      modalAberto: false,
+    }
   },
+
+  created() {
+    this.store = useReuniaoStore()
+  },
+
+  async mounted() {
+    await this.store.listarReunioes()
+  },
+
+  methods: {
+    async handleSaveReuniao(payload) {
+      await this.store.criarReuniao(payload)
+      this.modalAberto = false
+    }
+  }
 }
 </script>
 
 <style scoped>
-.main-container {
+.container {
   margin: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   min-height: 100vh;
   gap: 20px;
   min-width: 100vw;
   overflow-x: hidden;
-  background: linear-gradient(
-    -150deg,
-    #101729 0%,
-    #15243b 30%,
-    #173548 70%,
-    #1a4458 85%,
-    #26a199 100%
-  );
+}
+
+.gradient-bg {
+  background: transparent;
 }
 </style>

@@ -24,7 +24,7 @@ const router = createRouter({
     {
       path: '/reuniao',
       name: 'reuniao',
-      component: () => import('@/views/reuniaoView.vue'),
+      component: () => import('@/views/ReuniaoView.vue'),
       //meta: { requiresAuth: true },
     },
     {
