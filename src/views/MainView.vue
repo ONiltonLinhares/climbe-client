@@ -72,6 +72,7 @@ import BarChartComponent from '@/components/dashboard/BarChartComponent.vue'
 import FullCalendar from '@fullcalendar/vue3'
 import dayGridPlugin from '@fullcalendar/daygrid'
 import interactionPlugin from '@fullcalendar/interaction'
+import { dashboardService } from '@/services/dashboardService'
 
 export default {
   name: 'MainView',
@@ -84,26 +85,16 @@ export default {
     return {
       isLoading: true,
       cards: [
-        { titulo: 'Contratos Totais', valor: 12 },
-        { titulo: 'Propostas em Análise', valor: 5 },
-        { titulo: 'Documentos em Análise', valor: 5 },
-        { titulo: 'Valor Total', valor: 'R$ 250.000', tipo: 'valor' },
-        { titulo: 'Valor Médio', valor: 'R$ 20.000', tipo: 'valor' },
-        { titulo: 'Contratos a Vencer', valor: 4, tipo: 'alerta' },
+        { titulo: 'Contratos Totais', valor: 0 },
+        { titulo: 'Propostas em Análise', valor: 0 },
+        { titulo: 'Documentos em Análise', valor: 0 },
+        { titulo: 'Valor Total', valor: 'R$ 0', tipo: 'valor' },
+        { titulo: 'Valor Médio', valor: 'R$ 0', tipo: 'valor' },
+        { titulo: 'Contratos a Vencer', valor: 0, tipo: 'alerta' },
       ],
       graficoLabels: [
-        'Jan',
-        'Fev',
-        'Mar',
-        'Abr',
-        'Mai',
-        'Jun',
-        'Jul',
-        'Ago',
-        'Set',
-        'Out',
-        'Nov',
-        'Dez',
+        'Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun',
+        'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez',
       ],
       graficoValues: [33, 50, 60, 80, 40, 55, 70, 30, 20, 15, 22, 60],
       calendarOptions: {
@@ -124,7 +115,23 @@ export default {
       },
     }
   },
-  mounted() {
+
+  async mounted() {
+    try {
+      const data = await dashboardService.loadCards()
+
+      // Atualizando os cards
+      this.cards[0].valor = data.totalContratos
+      this.cards[1].valor = data.propostasEmAnalise
+      this.cards[2].valor = data.documentosEmAnalise
+      this.cards[3].valor = `R$ ${data.valorTotal.toLocaleString('pt-BR')}`
+      this.cards[4].valor = `R$ ${data.valorMedio.toLocaleString('pt-BR')}`
+      this.cards[5].valor = data.contratosAVencer
+    } catch (error) {
+      console.error('Erro ao carregar dashboard:', error)
+    }
+
+    // Mantém o calendário funcionando
     setTimeout(() => {
       this.calendarOptions.events = [
         { title: 'Entrega de Produto', start: '2025-11-10', color: 'var(--event-blue)' },
@@ -137,6 +144,7 @@ export default {
   },
 }
 </script>
+
 
 <style>
 .gradient-bg {
