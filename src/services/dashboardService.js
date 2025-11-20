@@ -1,44 +1,38 @@
-import { api } from './api/api'
+import { api } from "@/services/api/api"
 
 export const dashboardService = {
-  async loadCards() {
-    const [contratos, propostas, documentos] = await Promise.all([
-      api.get('/contratos'),
-      api.get('/propostas'),
-      api.get('/documentos'),
-    ])
-
-    const totalContratos = contratos.length
-
-    const propostasEmAnalise = propostas.filter(
-      (p) => p.status === 'analise' || p.status === 'em_analise'
-    ).length
-
-    const documentosEmAnalise = documentos.filter(
-      (d) => d.is_bloqueado === true || d.tipo === 'analise'
-    ).length
-
-    const valorTotal = contratos.reduce(
-      (acc, c) => acc + Number(c.valor_final || 0),
-      0
-    )
-
-    const valorMedio = totalContratos > 0 ? valorTotal / totalContratos : 0
-
-    const contratosAVencer = contratos.filter((c) => {
-      const assinatura = new Date(c.data_assinatura)
-      const hoje = new Date()
-      const diff = assinatura - hoje
-      return diff > 0 && diff <= 60 * 24 * 60 * 60 * 1000 // 60 dias
-    }).length
+  async getResumo() {
+    const contratos = await api.get("/contratos")
+    const propostas = await api.get("/propostas")
+    const documentos = await api.get("/documentos")
 
     return {
-      totalContratos,
-      propostasEmAnalise,
-      documentosEmAnalise,
-      valorTotal,
-      valorMedio,
-      contratosAVencer,
+      totalContratos: contratos.length,
+      propostasEmAnalise: propostas.length,
+      documentosEmAnalise: documentos.length,
+      valorTotal: contratos.reduce((acc, c) => acc + Number(c.valor_final || 0), 0),
+      valorMedio:
+        contratos.length > 0
+          ? contratos.reduce((acc, c) => acc + Number(c.valor_final || 0), 0) /
+            contratos.length
+          : 0,
+      contratosAVencer: contratos.filter(
+        (c) => c.status === "rascunho" || c.status === "suspenso"
+      ).length,
     }
   },
+
+  async getContratosPorMes() {
+    const contratos = await api.get("/contratos")
+
+    const meses = Array(12).fill(0)
+
+    contratos.forEach((c) => {
+      const data = new Date(c.createdAt)
+      const mes = data.getMonth()
+      meses[mes]++
+    })
+
+    return meses
+  }
 }

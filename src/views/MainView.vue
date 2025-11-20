@@ -58,7 +58,7 @@
         <div class="col-md-6">
           <div class="metric-card p-4">
             <h6 class="mb-3">Contratos por Mês</h6>
-            <BarChartComponent :labels="graficoLabels" :values="graficoValues" />
+            <BarChartComponent :labels="graficoLabels" :values="graficoValores" />
           </div>
         </div>
       </div>
@@ -84,19 +84,22 @@ export default {
   data() {
     return {
       isLoading: true,
+
       cards: [
         { titulo: 'Contratos Totais', valor: 0 },
         { titulo: 'Propostas em Análise', valor: 0 },
         { titulo: 'Documentos em Análise', valor: 0 },
-        { titulo: 'Valor Total', valor: 'R$ 0', tipo: 'valor' },
-        { titulo: 'Valor Médio', valor: 'R$ 0', tipo: 'valor' },
+        { titulo: 'Valor Total', valor: 'R$ 0,00', tipo: 'valor' },
+        { titulo: 'Valor Médio', valor: 'R$ 0,00', tipo: 'valor' },
         { titulo: 'Contratos a Vencer', valor: 0, tipo: 'alerta' },
       ],
+
       graficoLabels: [
         'Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun',
         'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez',
       ],
-      graficoValues: [33, 50, 60, 80, 40, 55, 70, 30, 20, 15, 22, 60],
+      graficoValores: [],
+
       calendarOptions: {
         plugins: [dayGridPlugin, interactionPlugin],
         initialView: 'dayGridMonth',
@@ -117,33 +120,50 @@ export default {
   },
 
   async mounted() {
-    try {
-      const data = await dashboardService.loadCards()
+    this.carregarCalendario()
+    await this.carregarCards()
+    await this.carregarGrafico()
+  },
 
-      // Atualizando os cards
-      this.cards[0].valor = data.totalContratos
-      this.cards[1].valor = data.propostasEmAnalise
-      this.cards[2].valor = data.documentosEmAnalise
-      this.cards[3].valor = `R$ ${data.valorTotal.toLocaleString('pt-BR')}`
-      this.cards[4].valor = `R$ ${data.valorMedio.toLocaleString('pt-BR')}`
-      this.cards[5].valor = data.contratosAVencer
-    } catch (error) {
-      console.error('Erro ao carregar dashboard:', error)
-    }
+  methods: {
+    carregarCalendario() {
+      setTimeout(() => {
+        this.calendarOptions.events = [
+          { title: 'Entrega de Produto', start: '2025-11-10', color: 'var(--event-blue)' },
+          { title: 'Pagamento Empresa C', start: '2025-11-15', color: 'var(--event-green)' },
+          { title: 'Reunião de Alinhamento', start: '2025-11-22', color: 'var(--event-orange)' },
+          { title: 'Vencimento do Contrato A', start: '2025-11-28', color: '#f1c40f' },
+        ]
+        this.isLoading = false
+      }, 1200)
+    },
 
-    // Mantém o calendário funcionando
-    setTimeout(() => {
-      this.calendarOptions.events = [
-        { title: 'Entrega de Produto', start: '2025-11-10', color: 'var(--event-blue)' },
-        { title: 'Pagamento Empresa C', start: '2025-11-15', color: 'var(--event-green)' },
-        { title: 'Reunião de Alinhamento', start: '2025-11-22', color: 'var(--event-orange)' },
-        { title: 'Vencimento do Contrato A', start: '2025-11-28', color: '#f1c40f' },
-      ]
-      this.isLoading = false
-    }, 1200)
+    async carregarCards() {
+      try {
+        const data = await dashboardService.getResumo()
+
+        this.cards[0].valor = data.totalContratos
+        this.cards[1].valor = data.propostasEmAnalise
+        this.cards[2].valor = data.documentosEmAnalise
+        this.cards[3].valor = `R$ ${data.valorTotal.toLocaleString('pt-BR')}`
+        this.cards[4].valor = `R$ ${data.valorMedio.toLocaleString('pt-BR')}`
+        this.cards[5].valor = data.contratosAVencer
+      } catch (e) {
+        console.error('Erro ao carregar cards:', e)
+      }
+    },
+
+    async carregarGrafico() {
+      try {
+        this.graficoValores = await dashboardService.getContratosPorMes()
+      } catch (e) {
+        console.error('Erro ao carregar gráfico:', e)
+      }
+    },
   },
 }
 </script>
+
 
 
 <style>
