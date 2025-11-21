@@ -89,7 +89,10 @@ export default {
 
 <style scoped>
 .chart-container {
-  height: 310px;
+  height: 80%;
+  width: 100%;
+  margin-top: 5%;
+  height: 600px;
   width: 100%;
 }
 </style>
