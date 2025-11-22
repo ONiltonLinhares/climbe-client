@@ -354,16 +354,15 @@ tbody tr:hover {
   position: relative;
 }
 .popover {
-  position: absolute;
-  right: 0;
-  top: 28px;
-  background: #0f1724;
-  color: #fff;
+  position: fixed;
+  width: 180px;
+  background: #0b1220;
   border: 1px solid #334155;
-  padding: 8px;
   border-radius: 8px;
-  z-index: 60;
-  min-width: 160px;
+  padding: 8px;
+  z-index: 9999;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.45);
+  color: white;
 }
 .popover-text {
   margin-bottom: 8px;
