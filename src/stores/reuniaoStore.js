@@ -1,32 +1,37 @@
-import { defineStore } from 'pinia'
-import { reuniaoService } from '@/services/reuniaoService'
+import { defineStore } from "pinia";
 
-export const useReuniaoStore = defineStore('reunioes', {
+export const useReuniaoStore = defineStore("reuniaoStore", {
   state: () => ({
-    reunioes: []
+    reunioes: [
+      // MOCK INICIAL PARA TESTE
+      {
+        id: 1,
+        data: "2025-01-10",
+        pauta: "Revisão do projeto",
+        tipo: "Online",
+        status: "pendente",
+        descricao: "Primeira reunião de alinhamento."
+      }
+    ],
+    carregando: false,
   }),
 
   actions: {
-    async listarReunioes() {
-      const r = await reuniaoService.listar()
-      this.reunioes = r || []
+    async fetchReunioes() {
+      // Como a API não existe ainda, mantemos os dados locais
+      return;
     },
 
-    async criarReuniao(payload) {
-      const r = await reuniaoService.criar(payload)
-      await this.listarReunioes()
-      return r
+    async adicionarReuniao(novaReuniao) {
+      novaReuniao.id = Date.now(); // Gera ID local
+      this.reunioes.push(novaReuniao);
     },
 
-    async atualizarReuniao(id, payload) {
-      const r = await reuniaoService.atualizar(id, payload)
-      await this.listarReunioes()
-      return r
-    },
-
-    async deletarReuniao(id) {
-      await reuniaoService.remover(id)
-      await this.listarReunioes()
+    async atualizarReuniao(id, dadosAtualizados) {
+      const index = this.reunioes.findIndex(r => r.id === id);
+      if (index !== -1) {
+        this.reunioes[index] = { ...this.reunioes[index], ...dadosAtualizados };
+      }
     }
   }
-})
+});

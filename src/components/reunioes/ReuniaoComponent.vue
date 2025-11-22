@@ -1,158 +1,107 @@
+<!-- src/components/reunioes/ReuniaoComponent.vue -->
 <template>
-  <div class="container-reuniao">
+  <div class="main-container">
+    <div class="grid-reunioes">
+      <div
+        v-for="item in reunioes"
+        :key="item.id"
+        class="grid-item"
+      >
+        <div class="card-reuniao">
+          <div class="card-header" @click="toggle(item.id)">
+            <div>
+              <strong>{{ formatData(item.data_iso) }}</strong>
+              — {{ item.pauta }}
+            </div>
+            <span>
+              <i :class="opened[item.id] ? 'bi bi-chevron-up' : 'bi bi-chevron-down'"></i>
+            </span>
+          </div>
 
-    <!-- Input de busca -->
-    <input
-      v-model="busca"
-      class="input-busca"
-      placeholder="Buscar por data ou pauta..."
-    />
+          <div v-if="opened[item.id]" class="card-body">
+            <p><strong>Pauta:</strong> {{ item.pauta }}</p>
+            <p><strong>Tipo:</strong> {{ item.tipo }}</p>
+            <p><strong>Status:</strong> {{ item.status }}</p>
+            <p><strong>Descrição:</strong> {{ item.descricao || '—' }}</p>
 
-    <!-- Cards -->
-    <div
-      class="card-reuniao"
-      v-for="item in reunioesFiltradas"
-      :key="item.id_reuniao"
-    >
-      <div class="card-header" @click="toggle(item.id_reuniao)">
-        <div>
-          <strong>{{ formatData(item.data_iso || item.data) }}</strong>
-          — {{ item.pauta }}
+            <div class="acoes-card">
+              <button class="btn-relatorio"> <i class="bi bi-upload"></i> Enviar relatório </button>
+              <button class="btn-download"> <i class="bi bi-download"></i> Download </button>
+              <button class="btn-edit" @click.stop="$emit('editar', item)"> <i class="bi bi-pencil"></i> Editar </button>
+              <button class="btn-delete" @click.stop="$emit('excluir', item.id)"> <i class="bi bi-trash"></i> Excluir </button>
+            </div>
+          </div>
         </div>
-        <span>
-          <i :class="item.aberto ? 'bi bi-chevron-up' : 'bi bi-chevron-down'"></i>
-        </span>
-      </div>
-
-      <div v-if="item.aberto" class="card-body">
-
-        <p><strong>Pauta:</strong> {{ item.pauta }}</p>
-        <p><strong>Tipo:</strong> {{ item.tipo }}</p>
-        <p><strong>Status:</strong> {{ item.status }}</p>
-        <p><strong>Descrição:</strong> {{ item.desc || '—' }}</p>
-
-        <div class="acoes-card">
-          <button class="btn-relatorio">
-            <i class="bi bi-upload"></i> Enviar relatório
-          </button>
-
-          <button class="btn-download">
-            <i class="bi bi-download"></i> Download
-          </button>
-
-          <button class="btn-edit" @click.stop="$emit('editar', item)">
-            <i class="bi bi-pencil"></i> Editar
-          </button>
-        </div>
-
       </div>
     </div>
 
-    <!-- Botão flutuante -->
-    <button class="btn-add" @click="$emit('abrir-modal')">
-      <i class="bi bi-plus"></i>
-    </button>
-
+    <!-- pequeno fallback se array vazio -->
+    <div v-if="!reunioes || reunioes.length === 0" class="vazio">
+      Nenhuma reunião encontrada.
+    </div>
   </div>
 </template>
 
 <script>
 export default {
   name: "ReuniaoComponent",
-
   props: {
-    itens: { type: Array, default: () => [] }
+    reunioes: { type: Array, default: () => [] }
   },
-
   data() {
     return {
-      busca: "",
-      mocks: [
-        {
-          id_reuniao: 1,
-          data_iso: "2025-11-18T10:00:00.000Z",
-          pauta: "Apresentação dos relatórios financeiros",
-          tipo: "online",
-          status: "agendada",
-          desc: "",
-          aberto: false
-        },
-        {
-          id_reuniao: 2,
-          data_iso: "2025-11-20T14:00:00.000Z",
-          pauta: "Revisão contratual",
-          tipo: "presencial",
-          status: "concluída",
-          desc: "",
-          aberto: false
-        }
-      ]
-    };
-  },
-
-  computed: {
-    reunioesCompletas() {
-      return [...this.mocks, ...this.itens];
-    },
-
-    reunioesFiltradas() {
-      const termo = this.busca.toLowerCase();
-
-      return this.reunioesCompletas.filter(r =>
-        r.pauta.toLowerCase().includes(termo) ||
-        this.formatData(r.data_iso || r.data).includes(termo)
-      );
+      opened: {}
     }
   },
-
   methods: {
     toggle(id) {
-      this.mocks = this.mocks.map(r =>
-        r.id_reuniao === id ? { ...r, aberto: !r.aberto } : r
-      );
-
-      this.$emit("toggle-extra", id);
+      this.$set ? this.$set(this.opened, id, !this.opened[id]) : (this.opened = { ...this.opened, [id]: !this.opened[id] })
     },
-
     formatData(iso) {
-      const d = new Date(iso);
-      return d.toLocaleDateString("pt-BR");
+      if (!iso) return '—'
+      const d = new Date(iso)
+      if (isNaN(d.getTime())) return '—'
+      return d.toLocaleDateString('pt-BR')
     }
   }
-};
+}
 </script>
 
 <style scoped>
-.container-reuniao {
+.main-container {
   width: 85vw;
-  margin: 20px auto;
+  margin: 0 auto;
 }
 
-.input-busca {
+/* Grid duas colunas, cai para 1 coluna em telas menores */
+.grid-reunioes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+/* garante que cada item ocupe 100% do grid cell */
+.grid-item {
   width: 100%;
-  padding: 12px;
-  margin-bottom: 20px;
-  border-radius: 12px;
-  background: #334155;
-  border: 1px solid #475569;
-  color: white;
 }
 
+/* Mantive os estilos visuais aproximados dos seus cards anteriores */
 .card-reuniao {
   background: #1e293b;
   border: 1px solid #475569;
   border-radius: 12px;
-  margin-bottom: 16px;
   color: white;
   box-shadow: 0 2px 6px #0004;
+  overflow: hidden;
 }
 
 .card-header {
-  padding: 16px;
+  padding: 14px;
   cursor: pointer;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
 }
 
 .card-header:hover {
@@ -160,50 +109,44 @@ export default {
 }
 
 .card-body {
-  padding: 16px;
+  padding: 14px;
   border-top: 1px solid #384454;
 }
 
 .acoes-card {
   margin-top: 12px;
   display: flex;
-  gap: 12px;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .btn-relatorio,
 .btn-download,
-.btn-edit {
+.btn-edit,
+.btn-delete {
   background: #14bfa4;
   border: none;
-  padding: 8px 14px;
+  padding: 6px 10px;
   border-radius: 8px;
   color: #11343e;
   cursor: pointer;
+  font-size: 0.9rem;
 }
 
-.btn-download {
-  background: #64748b;
-  color: white;
+.btn-download { background: #64748b; color: #fff; }
+.btn-edit { background: #0ea5e9; color: #fff; }
+.btn-delete { background: #dc2626; color: #fff; }
+
+/* mensagem vazio */
+.vazio {
+  margin-top: 16px;
+  color: #9ca3af;
 }
 
-.btn-edit {
-  background: #0ea5e9;
-  color: white;
-}
-
-.btn-add {
-  position: fixed;
-  bottom: 20px;
-  right: 25px;
-  width: 55px;
-  height: 55px;
-  background: #14bfa4;
-  border-radius: 50%;
-  border: none;
-  color: #11343e;
-  font-size: 1.8rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+/* responsividade */
+@media (max-width: 900px) {
+  .grid-reunioes {
+    grid-template-columns: 1fr;
+  }
 }
 </style>

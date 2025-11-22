@@ -1,18 +1,22 @@
+// src/services/reuniaoService.js
 import { api } from '@/services/api/api'
 
 export const reuniaoService = {
   async listar() {
     try {
-      return await api.get('/reunioes')
+      const res = await api.get('/reunioes')
+      // assumindo que a camada api retorna diretamente data (como no seu padrão)
+      return res
     } catch (e) {
       console.warn('[reuniaoService] erro listar:', e.message)
-      return []
+      return null
     }
   },
 
   async criar(payload) {
     try {
-      return await api.post('/reunioes', payload)
+      const res = await api.post('/reunioes', payload)
+      return res
     } catch (e) {
       console.warn('[reuniaoService] erro criar:', e.message)
       return null
@@ -21,7 +25,8 @@ export const reuniaoService = {
 
   async atualizar(id, payload) {
     try {
-      return await api.put(`/reunioes/${id}`, payload)
+      const res = await api.put(`/reunioes/${id}`, payload)
+      return res
     } catch (e) {
       console.warn('[reuniaoService] erro atualizar:', e.message)
       return null
