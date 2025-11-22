@@ -1,38 +1,70 @@
-<!-- src/views/ReuniaoView.vue -->
 <template>
   <div class="container gradient-bg">
     <NavBar />
-    
-    <h2 class="text-white col-12">Reuniões</h2>
 
-    <!-- filtros no topo (mesmo padrão da página de contratos) -->
-    <div class="filtros">
-      <!-- usar FormPesquisa se existir, senão fallback input -->
-      <FormPesquisa v-if="hasFormPesquisa" @search="onSearch" />
-      <div v-else class="buscar-wrapper">
-        <i class="bi bi-search"></i>
-        <input v-model="busca" placeholder="buscar por data ou pauta" class="input-pesquisa" />
+    <div class="top-area">
+      <div class="top-row">
+        <h2 class="title">Reuniões</h2>
+
+        <div class="right-controls">
+          <button class="btn-agendar" @click="abrirModal">Agendar Reunião</button>
+        </div>
       </div>
 
-      <FiltroDropdown v-if="hasFiltroDropdown" @filter="onFilter" />
-      <select v-else class="select-filtro" v-model="filtroStatus">
-        <option value="todos">Status</option>
-        <option value="agendada">Agendada</option>
-        <option value="concluída">Concluída</option>
-      </select>
+      <div class="actions-top">
+        <div class="search-and-filters">
+          <ReuniaoFormPesquisa @search="onSearch" />
+          <ReuniaoFiltroDropdown @filter="onFilter" />
+          <div class="toggle-view">
+            <button :class="['btn-toggle', viewMode === 'cards' ? 'active' : '']" @click="viewMode = 'cards'">Cards</button>
+            <button :class="['btn-toggle', viewMode === 'list' ? 'active' : '']" @click="viewMode = 'list'">Lista</button>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <!-- container principal (grid de 2 colunas) -->
-    <ReuniaoComponent
-      :reunioes="reunioesFiltradas"
-      @editar="onEditar"
-      @excluir="onExcluir"
-    />
+    <div v-if="viewMode === 'cards'">
+      <ReuniaoComponent
+        :reunioes="reunioesFiltradas"
+        @editar="onEditar"
+        @excluir="onExcluir"
+        @upload="onUpload"
+        @download="onDownload"
+      />
+    </div>
 
-    <!-- botão flutuante -->
-    <button class="btn-add" @click="abrirModal()"> <i class="bi bi-plus"></i> </button>
+    <div v-else class="list-view">
+      <table class="table-list">
+        <thead>
+          <tr>
+            <th>Data / Hora</th>
+            <th>Pauta</th>
+            <th>Cliente</th>
+            <th>Tipo</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="r in reunioesFiltradas" :key="r.id">
+            <td>{{ formatHora(r.data_iso) }}</td>
+            <td>{{ r.pauta }}</td>
+            <td>{{ r.cliente }}</td>
+            <td>{{ r.tipo }}</td>
+            <td><span :class="['status-badge', statusClass(r.status)]">{{ displayStatus(r.status) }}</span></td>
+            <td>
+              <button class="mini" @click="onEditar(r)">Editar</button>
+              <button class="mini danger" @click="confirmDeleteList(r.id)">Excluir</button>
+              <button class="mini" @click="onDownload(r)">Download</button>
+              <button class="mini" @click="onUpload(r)">Upload</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
-    <!-- modal -->
+    <input ref="fileInput" type="file" style="display:none" @change="handleFileChange" />
+
     <ModalReuniao
       v-if="modalAberto"
       :reuniao="reuniaoSelecionada"
@@ -43,205 +75,276 @@
 </template>
 
 <script>
-import NavBar from '@/components/NavBar.vue'
-import ReuniaoComponent from '@/components/reunioes/ReuniaoComponent.vue'
-import ModalReuniao from '@/components/reunioes/ModalReuniao.vue'
-import { useReuniaoStore } from '@/stores/reuniaoStore'
-
-// tentar usar os componentes de filtros do módulo Contratos se existirem
-let FormPesquisa = null
-let FiltroDropdown = null
-try {
-  FormPesquisa = require('@/components/contratos/FormPesquisa.vue').default
-  FiltroDropdown = require('@/components/contratos/FiltroDropdown.vue').default
-} catch (e) {
-  // não existe; ficar sem erro
-  FormPesquisa = null
-  FiltroDropdown = null
-}
+import NavBar from '@/components/NavBar.vue';
+import ReuniaoComponent from '@/components/reunioes/ReuniaoComponent.vue';
+import ModalReuniao from '@/components/reunioes/ModalReuniao.vue';
+import ReuniaoFiltroDropdown from '@/components/reunioes/ReuniaoFiltroDropdown.vue';
+import ReuniaoFormPesquisa from '@/components/reunioes/ReuniaoFormPesquisa.vue';
+import { useReuniaoStore } from '@/stores/reuniaoStore';
 
 export default {
   name: 'ReuniaoView',
-  components: { NavBar, ReuniaoComponent, ModalReuniao, FormPesquisa, FiltroDropdown },
-
+  components: {
+    NavBar,
+    ReuniaoComponent,
+    ModalReuniao,
+    ReuniaoFiltroDropdown,
+    ReuniaoFormPesquisa
+  },
   data() {
     return {
       busca: '',
       filtroStatus: 'todos',
       modalAberto: false,
-      reuniaoSelecionada: null
-    }
+      reuniaoSelecionada: null,
+      viewMode: 'cards',
+      uploadTarget: null
+    };
   },
-
   computed: {
-    store() { return useReuniaoStore() },
-
+    store() {
+      return useReuniaoStore();
+    },
     reunioesFiltradas() {
-      const filtro = (this.filtroStatus || '').toLowerCase()
-      const termo = (this.busca || '').toLowerCase().trim()
-
-      let lista = (this.store.reunioes || []).slice()
-
+      const termo = (this.busca || '').toLowerCase().trim();
+      const filtro = (this.filtroStatus || '').toLowerCase();
+      let lista = (this.store.reunioes || []).slice();
       if (filtro && filtro !== 'todos') {
-        lista = lista.filter(r => String(r.status || '').toLowerCase() === filtro)
+        lista = lista.filter((r) => String(r.status || '').toLowerCase() === filtro);
       }
-
       if (termo) {
-        lista = lista.filter(r => {
-          const texto = `${r.pauta} ${r.tipo} ${this.formatData(r.data_iso)}`.toLowerCase()
-          return texto.includes(termo)
-        })
+        lista = lista.filter((r) => {
+          const texto = `${r.pauta} ${r.tipo} ${r.cliente} ${this.formatData(r.data_iso)}`.toLowerCase();
+          return texto.includes(termo);
+        });
       }
-
-      // ordenar por data asc
       lista.sort((a, b) => {
-        const da = new Date(a.data_iso).getTime() || 0
-        const db = new Date(b.data_iso).getTime() || 0
-        return da - db
-      })
-
-      return lista
-    },
-
-    hasFormPesquisa() {
-      return !!FormPesquisa
-    },
-    hasFiltroDropdown() {
-      return !!FiltroDropdown
+        const da = new Date(a.data_iso).getTime() || 0;
+        const db = new Date(b.data_iso).getTime() || 0;
+        return da - db;
+      });
+      return lista;
     }
   },
-
   async created() {
-    await this.store.fetchReunioes()
+    await this.store.fetchReunioes();
   },
-
   methods: {
     formatData(iso) {
-      if (!iso) return ''
-      const d = new Date(iso)
-      if (isNaN(d.getTime())) return ''
-      const dd = String(d.getDate()).padStart(2,'0')
-      const mm = String(d.getMonth()+1).padStart(2,'0')
-      const yyyy = d.getFullYear()
-      return `${dd}/${mm}/${yyyy}`
+      if (!iso) return '';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const yyyy = d.getFullYear();
+      return `${dd}/${mm}/${yyyy}`;
     },
-
+    formatHora(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      const hh = String(d.getHours()).padStart(2,'0');
+      const mm = String(d.getMinutes()).padStart(2,'0');
+      return `${hh}:${mm} • ${this.formatData(iso)}`;
+    },
     onSearch(value) {
-      this.busca = value
+      this.busca = value;
     },
     onFilter(value) {
-      this.filtroStatus = value || 'todos'
+      this.filtroStatus = value || 'todos';
     },
-
     abrirModal() {
-      this.reuniaoSelecionada = null
-      this.modalAberto = true
+      this.reuniaoSelecionada = null;
+      this.modalAberto = true;
     },
     fecharModal() {
-      this.modalAberto = false
-      this.reuniaoSelecionada = null
+      this.modalAberto = false;
+      this.reuniaoSelecionada = null;
     },
     onEditar(item) {
-      this.reuniaoSelecionada = item
-      this.modalAberto = true
+      this.reuniaoSelecionada = item;
+      this.modalAberto = true;
     },
-
     async handleSalvar(payload) {
-      // payload já contém data_iso e demais campos (construído no modal)
       if (payload.id) {
-        await this.store.atualizarReuniao(payload.id, payload)
+        await this.store.atualizarReuniao(payload.id, payload);
       } else {
-        await this.store.adicionarReuniao(payload)
+        await this.store.adicionarReuniao(payload);
       }
-      this.fecharModal()
+      this.fecharModal();
+    },
+    async onExcluir(id) {
+      await this.store.removerReuniao(id);
     },
 
-    async onExcluir(id) {
-      if (!confirm('Deseja realmente excluir esta reunião?')) return
-      await this.store.removerReuniao(id)
+    // list-view delete uses popover in cards; list view uses confirm popover-like modal here
+    confirmDeleteList(id) {
+      if (!confirm('Deseja realmente excluir esta reunião?')) return;
+      this.onExcluir(id);
+    },
+
+    // upload/download: open file selector or create demo download
+    onUpload(item) {
+      this.uploadTarget = item;
+      this.$refs.fileInput.click();
+    },
+    handleFileChange(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      // placeholder: apenas log e alerta visual
+      console.log('Upload selecionado para reunião', this.uploadTarget, file);
+      alert(`Arquivo selecionado: ${file.name} (não será enviado enquanto API não existir)`);
+      // limpar input
+      e.target.value = '';
+      this.uploadTarget = null;
+    },
+    onDownload(item) {
+      // criar arquivo demo e baixar
+      const content = `Relatório da reunião: ${item.pauta}\nData: ${item.data_iso}\nDescrição: ${item.descricao || ''}`;
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      const safeName = (item.pauta || 'relatorio').replace(/\s+/g, '_').toLowerCase();
+      a.download = `${safeName}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    },
+
+    statusClass(status) {
+      const s = (status || '').toLowerCase();
+      if (s.includes('agend')) return 's-agendada';
+      if (s.includes('pend')) return 's-pendente';
+      if (s.includes('concl')) return 's-concluida';
+      if (s.includes('cancel')) return 's-cancelada';
+      return 's-default';
+    },
+    displayStatus(status) {
+      if (!status) return '';
+      const s = String(status);
+      return s.charAt(0).toUpperCase() + s.slice(1);
     }
   }
-}
+};
 </script>
 
 <style scoped>
 .container {
   margin: 0;
+  padding: 24px 0 48px 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-height: 100vh;
-  gap: 20px;
+  gap: 18px;
   min-width: 100vw;
   overflow-x: hidden;
 }
-
-/* filtros no topo - estilo equivalente à tela de contratos */
-.filtros {
+.top-area {
+  width: 85vw;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.title {
+  color: #e6f0f6;
+  margin: 0;
+  font-size: 1.6rem;
+  text-align: left;
+}
+.actions-top {
   display: flex;
   justify-content: center;
+  align-items: center;
+}
+.search-and-filters {
+  display: flex;
   gap: 12px;
   align-items: center;
-  margin-bottom: 12px;
-  width: 85vw;
 }
-
-.buscar-wrapper {
+.toggle-view {
   display: flex;
+  gap: 6px;
+}
+.btn-toggle {
+  background: transparent;
+  border: 1px solid #334155;
+  color: #cbd5e1;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.btn-toggle.active {
+  background: #0b1220;
+  border-color: #3b82f6;
+  color: #fff;
+}
+.right-controls {
+  display: flex;
+  gap: 12px;
   align-items: center;
-  border: solid 0.2px #475569;
-  border-radius: 25px;
-  background-color: #1e293b6f;
-  padding-left: 10px;
-  flex: 1;
 }
-
-.buscar-wrapper i {
-  color: #ffffff8c;
-  margin: 0 8px;
-}
-
-.input-pesquisa {
-  min-width: 250px;
-  width: 100%;
-  background-color: transparent;
-  border: none;
-  border-radius: 25px;
-  color: white;
-  padding: 10px;
-}
-
-.select-filtro {
-  padding: 8px 12px;
-  border-radius: 8px;
-  border: solid 0.2px #475569;
-  background-color: #1e293b6f;
-  color: white;
-}
-
-/* botao flutuante (igual ao contrato) */
-.btn-add {
-  position: fixed;
-  right: 24px;
-  bottom: 20px;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
+.btn-agendar {
   background: #14bfa4;
-  color: #11343e;
   border: none;
-  font-size: 1.8rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 2px 14px rgba(29, 233, 182, 0.22);
+  color: #11343e;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(20,191,164,0.12);
 }
-
-/* responsividade */
-@media (max-width: 600px) {
-  .filtros {
-    flex-direction: column;
-    width: 94vw;
-  }
+.list-view {
+  width: 85vw;
+  max-width: 1200px;
+}
+.table-list {
+  width: 100%;
+  border-collapse: collapse;
+  background: #1e293b;
+  color: #e6eef8;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.table-list thead {
+  background: rgba(255,255,255,0.02);
+}
+.table-list th, .table-list td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255,255,255,0.02);
+}
+.status-badge {
+  padding: 6px 8px;
+  border-radius: 999px;
+  color: white;
+  font-weight: 600;
+}
+.s-agendada { background: #14bfa4; color: #082725; }
+.s-pendente { background: #f59e0b; color: #3b2300; }
+.s-concluida { background: #60a5fa; color: #05233a; }
+.s-cancelada { background: #ef4444; color: #3f0c0c; }
+.mini {
+  background: transparent;
+  border: 1px solid #334155;
+  color: #cbd5e1;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 6px;
+}
+.mini.danger {
+  border-color: rgba(220,38,38,0.6);
+  color: #fecaca;
+}
+@media (max-width: 900px) {
+  .search-and-filters { flex-direction: column; width: 100%; }
+  .right-controls { width: 100%; justify-content: center; }
+  .top-area { width: 94vw; }
 }
 </style>

@@ -1,41 +1,50 @@
-<!-- src/components/reunioes/ModalReuniao.vue -->
 <template>
   <div class="overlay" @click.self="emitirFechar">
     <div class="card-modal" role="dialog" aria-modal="true">
-      <h3>{{ isEdit ? 'Editar Reunião' : 'Nova Reunião' }}</h3>
+      <h3 class="modal-title">{{ isEdit ? 'Editar Reunião' : 'Agendar Nova Reunião' }}</h3>
 
-      <label>Data:</label>
-      <input type="date" v-model="form.data" class="input" :class="{ erro: erro.data }" />
-      <small class="msg-erro" v-if="erro.data">Selecione a data</small>
+      <div class="row">
+        <div class="col">
+          <label>Data</label>
+          <input type="date" v-model="form.data" class="input" :class="{ erro: erro.data }" />
+          <small class="msg-erro" v-if="erro.data">Selecione a data</small>
+        </div>
+        <div class="col">
+          <label>Hora de início</label>
+          <input type="time" v-model="form.hora" class="input" />
+        </div>
+      </div>
 
-      <label>Hora de início:</label>
-      <input type="time" v-model="form.hora" class="input" />
-
-      <label>Pauta:</label>
+      <label>Pauta</label>
       <input type="text" v-model="form.pauta" class="input" :class="{ erro: erro.pauta }" />
       <small class="msg-erro" v-if="erro.pauta">Pauta obrigatória</small>
 
-      <label>Tipo:</label>
-      <select v-model="form.tipo" class="input">
-        <option value="online">Online</option>
-        <option value="presencial">Presencial</option>
-      </select>
+      <div class="row">
+        <div class="col">
+          <label>Tipo</label>
+          <select v-model="form.tipo" class="input">
+            <option value="online">Online</option>
+            <option value="presencial">Presencial</option>
+          </select>
+        </div>
+        <div class="col">
+          <label>Status</label>
+          <select v-model="form.status" class="input">
+            <option value="agendada">Agendada</option>
+            <option value="concluída">Concluída</option>
+          </select>
+        </div>
+      </div>
 
-      <label>Status:</label>
-      <select v-model="form.status" class="input">
-        <option value="agendada">Agendada</option>
-        <option value="concluída">Concluída</option>
-      </select>
+      <label>Cliente</label>
+      <input type="text" v-model="form.cliente" class="input" />
 
-      <label>Descrição:</label>
+      <label>Descrição</label>
       <textarea v-model="form.desc" class="input" rows="3"></textarea>
 
       <div class="actions">
-        <button class="btn-cancelar" @click="emitirFechar">Cancelar</button>
-
-        <button class="btn-salvar" @click="onSalvar">
-          {{ isEdit ? 'Salvar' : 'Agendar' }}
-        </button>
+        <button type="button" class="btn-cancelar" @click="emitirFechar">Cancelar</button>
+        <button type="button" class="btn-salvar" @click="onSalvar">{{ isEdit ? 'Salvar' : 'Agendar Reunião' }}</button>
       </div>
     </div>
   </div>
@@ -43,7 +52,7 @@
 
 <script>
 export default {
-  name: "ModalReuniao",
+  name: 'ModalReuniao',
   props: {
     reuniao: { type: Object, default: null }
   },
@@ -57,83 +66,77 @@ export default {
         pauta: '',
         tipo: 'online',
         status: 'agendada',
-        desc: ''
+        desc: '',
+        cliente: ''
       },
       erro: {
         data: false,
         pauta: false
       }
-    }
+    };
   },
   computed: {
     isEdit() {
-      return !!(this.reuniao && (this.reuniao.id || this.reuniao.id_reuniao))
+      return !!(this.reuniao && (this.reuniao.id || this.reuniao.id_reuniao));
     }
   },
   created() {
     if (this.reuniao) {
-      // preenche form com dados passados
-      this.form.id = this.reuniao.id ?? this.reuniao.id_reuniao ?? null
+      this.form.id = this.reuniao.id ?? this.reuniao.id_reuniao ?? null;
       if (this.reuniao.data_iso) {
-        // preencher data (YYYY-MM-DD) e hora separado se possível
-        const d = new Date(this.reuniao.data_iso)
+        const d = new Date(this.reuniao.data_iso);
         if (!isNaN(d.getTime())) {
-          const yyyy = d.getFullYear()
-          const mm = String(d.getMonth() + 1).padStart(2, '0')
-          const dd = String(d.getDate()).padStart(2, '0')
-          this.form.data = `${yyyy}-${mm}-${dd}`
-
-          const hh = String(d.getHours()).padStart(2,'0')
-          const min = String(d.getMinutes()).padStart(2,'0')
-          this.form.hora = `${hh}:${min}`
+          const yyyy = d.getFullYear();
+          const mm = String(d.getMonth() + 1).padStart(2, '0');
+          const dd = String(d.getDate()).padStart(2, '0');
+          this.form.data = `${yyyy}-${mm}-${dd}`;
+          const hh = String(d.getHours()).padStart(2, '0');
+          const min = String(d.getMinutes()).padStart(2, '0');
+          this.form.hora = `${hh}:${min}`;
         }
       } else if (this.reuniao.data) {
-        // se vier somente data no formato ISO simplificado
         try {
-          const d = new Date(this.reuniao.data)
+          const d = new Date(this.reuniao.data);
           if (!isNaN(d.getTime())) {
-            const yyyy = d.getFullYear()
-            const mm = String(d.getMonth() + 1).padStart(2, '0')
-            const dd = String(d.getDate()).padStart(2, '0')
-            this.form.data = `${yyyy}-${mm}-${dd}`
+            const yyyy = d.getFullYear();
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            this.form.data = `${yyyy}-${mm}-${dd}`;
           }
         } catch {}
       }
-      this.form.pauta = this.reuniao.pauta ?? this.reuniao.titulo ?? ''
-      this.form.tipo = this.reuniao.tipo ?? 'online'
-      this.form.status = this.reuniao.status ?? 'agendada'
-      this.form.desc = this.reuniao.descricao ?? this.reuniao.desc ?? ''
+      this.form.pauta = this.reuniao.pauta ?? this.reuniao.titulo ?? '';
+      this.form.tipo = this.reuniao.tipo ?? 'online';
+      this.form.status = this.reuniao.status ?? 'agendada';
+      this.form.desc = this.reuniao.descricao ?? this.reuniao.desc ?? '';
+      this.form.cliente = this.reuniao.cliente ?? '';
     }
   },
   methods: {
     emitirFechar() {
-      this.$emit('fechar')
+      this.$emit('fechar');
     },
     validar() {
-      this.erro.data = !this.form.data
-      this.erro.pauta = !this.form.pauta
-      return !(this.erro.data || this.erro.pauta)
+      this.erro.data = !this.form.data;
+      this.erro.pauta = !this.form.pauta;
+      return !(this.erro.data || this.erro.pauta);
     },
     onSalvar() {
-      if (!this.validar()) return
-      // construir payload com data_iso (se hora fornecida, junta)
-      const dataIso = this.form.hora
-        ? new Date(`${this.form.data}T${this.form.hora}`).toISOString()
-        : new Date(`${this.form.data}T00:00:00`).toISOString()
-
+      if (!this.validar()) return;
+      const dataIso = this.form.hora ? new Date(`${this.form.data}T${this.form.hora}`).toISOString() : new Date(`${this.form.data}T00:00:00`).toISOString();
       const payload = {
         id: this.form.id ?? undefined,
         data_iso: dataIso,
         pauta: this.form.pauta,
         tipo: this.form.tipo,
         status: this.form.status,
-        descricao: this.form.desc
-      }
-
-      this.$emit('salvar', payload)
+        descricao: this.form.desc,
+        cliente: this.form.cliente
+      };
+      this.$emit('salvar', payload);
     }
   }
-}
+};
 </script>
 
 <style scoped>
@@ -146,52 +149,63 @@ export default {
   align-items: center;
   z-index: 60;
 }
-
 .card-modal {
   background: #1e293b;
-  padding: 22px;
-  width: 560px;
+  padding: 20px;
+  width: 480px;
   max-width: 95vw;
-  border-radius: 12px;
+  border-radius: 8px;
   color: white;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  border: 1px solid #475569;
+  border: 1px solid #334155;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.45);
 }
-
+.modal-title {
+  margin-bottom: 6px;
+  font-size: 1.05rem;
+}
+.row {
+  display: flex;
+  gap: 10px;
+}
+.col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
 .input {
-  background: #334155;
-  border: 1px solid #475569;
+  background: #0f1724;
+  border: 1px solid #263246;
   padding: 8px;
-  border-radius: 8px;
+  border-radius: 6px;
   color: white;
 }
-
 .input.erro { border-color: #ff6b6b; }
 .msg-erro { color: #ff6b6b; font-size: 0.85rem; margin-top: -4px; }
-
 .actions {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
-  margin-top: 8px;
+  margin-top: 6px;
 }
-
 .btn-cancelar {
-  background: #64748b;
-  border: none;
-  padding: 8px 14px;
-  border-radius: 8px;
-  color: white;
-  cursor: pointer;
+  background: transparent;
+  border: 1px solid #334155;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: #cbd5e1;
 }
 .btn-salvar {
   background: #14bfa4;
   border: none;
-  padding: 8px 14px;
-  border-radius: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
   color: #11343e;
-  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(20,191,164,0.16);
+}
+@media (max-width: 520px) {
+  .row { flex-direction: column; }
 }
 </style>
