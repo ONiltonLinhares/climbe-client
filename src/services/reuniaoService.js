@@ -1,19 +1,26 @@
+// serviço responsável por falar com a API (stubs; implementar fetch/axios quando houver backend)
+import { api } from '@/services/api/api' // mantenha se existir; caso contrário, remova esta linha
+
 const reuniaoService = {
   async listar() {
-    return null;
+    // quando a API estiver disponível, retorne await api.get('/reunioes')
+    return null
   },
 
   async criar(payload) {
-    return null;
+    // quando a API estiver disponível, retorne await api.post('/reunioes', payload)
+    return null
   },
 
   async atualizar(id, payload) {
-    return null;
+    // quando a API estiver disponível, retorne await api.put(`/reunioes/${id}`, payload)
+    return null
   },
 
   async remover(id) {
-    return null;
+    // quando a API estiver disponível, retorne await api.delete(`/reunioes/${id}`)
+    return null
   }
-};
+}
 
-export default reuniaoService;
+export default reuniaoService

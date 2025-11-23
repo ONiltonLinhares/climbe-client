@@ -1,10 +1,9 @@
 <template>
   <div class="filtro-select">
-    <select @change="onChange" class="select-filtro">
+    <select @change="onChange" class="select-filtro" aria-label="Filtro de status">
       <option value="todos">Status</option>
       <option value="agendada">Agendada</option>
-      <option value="pendente">Pendente</option>
-      <option value="concluída">Concluída</option>
+      <option value="concluida">Concluída</option>
       <option value="cancelada">Cancelada</option>
     </select>
   </div>
@@ -16,10 +15,10 @@ export default {
   emits: ['filter'],
   methods: {
     onChange(e) {
-      this.$emit('filter', e.target.value);
+      this.$emit('filter', e.target.value)
     }
   }
-};
+}
 </script>
 
 <style scoped>

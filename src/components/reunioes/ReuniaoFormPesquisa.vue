@@ -1,12 +1,13 @@
 <template>
-  <form class="form-pesquisa" @submit.prevent>
+  <form  @submit.prevent>
     <div class="input-group">
       <i class="bi bi-search"></i>
       <input
         type="text"
         :placeholder="placeholder"
         @input="onInput"
-        class="input-pesquisa"
+        class="input-pesquisa form-control mr-sm-2"
+        aria-label="Pesquisar reuniões"
       />
     </div>
   </form>
@@ -21,36 +22,42 @@ export default {
   emits: ['search'],
   methods: {
     onInput(e) {
-      this.$emit('search', e.target.value);
+      this.$emit('search', e.target.value)
     }
   }
-};
+}
 </script>
 
 <style scoped>
+.input-pesquisa {
+  min-width: 250px;
+  width: 35vw;
+  background-color: #1e293b6f;
+  border: none;
+  border-radius: 25px;
+  color: white;
+}
+
+.form-control::placeholder {
+  color: rgba(255, 255, 255, 0.688);
+}
+
 .input-group {
-  display: flex;
+  color: #fff;
   align-items: center;
-  gap: 10px;
-  padding: 8px 14px;
+  justify-content: space-evenly;
+  border: solid 0.2px #475569;
   border-radius: 25px;
   background-color: #1e293b6f;
-  border: 1px solid #475569;
-  color: white;
-  min-width: 420px;
-  width: 42vw;
-  max-width: 640px;
+  padding-left: 10px;
 }
+
 .input-group i {
   color: #ffffff8c;
-  margin-left: 4px;
 }
-.input-pesquisa {
-  background: transparent;
-  border: none;
-  outline: none;
-  color: white;
-  width: 100%;
+
+.form-control:focus {
+  box-shadow: none;
 }
 @media (max-width: 900px) {
   .input-group { width: 100%; min-width: 0; }

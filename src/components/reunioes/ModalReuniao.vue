@@ -7,7 +7,7 @@
         <div class="col">
           <label>Data</label>
           <input type="date" v-model="form.data" class="input" :class="{ erro: erro.data }" />
-          <small class="msg-erro" v-if="erro.data">Selecione a data</small>
+          <small class="msg-erro" v-if="erro.data">{{ erroMsg.data }}</small>
         </div>
         <div class="col">
           <label>Hora de início</label>
@@ -17,7 +17,7 @@
 
       <label>Pauta</label>
       <input type="text" v-model="form.pauta" class="input" :class="{ erro: erro.pauta }" />
-      <small class="msg-erro" v-if="erro.pauta">Pauta obrigatória</small>
+      <small class="msg-erro" v-if="erro.pauta">{{ erroMsg.pauta }}</small>
 
       <div class="row">
         <div class="col">
@@ -31,8 +31,10 @@
           <label>Status</label>
           <select v-model="form.status" class="input">
             <option value="agendada">Agendada</option>
-            <option value="concluída">Concluída</option>
+            <option value="concluida">Concluída</option>
+            <option value="cancelada" v-if="isEdit">Cancelada</option>
           </select>
+          <small class="msg-erro" v-if="erro.status">{{ erroMsg.status }}</small>
         </div>
       </div>
 
@@ -71,59 +73,100 @@ export default {
       },
       erro: {
         data: false,
-        pauta: false
+        pauta: false,
+        status: false
+      },
+      erroMsg: {
+        data: '',
+        pauta: '',
+        status: ''
       }
-    };
+    }
   },
   computed: {
     isEdit() {
-      return !!(this.reuniao && (this.reuniao.id || this.reuniao.id_reuniao));
+      return !!(this.reuniao && (this.reuniao.id || this.reuniao.id_reuniao))
     }
   },
   created() {
     if (this.reuniao) {
-      this.form.id = this.reuniao.id ?? this.reuniao.id_reuniao ?? null;
+      this.form.id = this.reuniao.id ?? this.reuniao.id_reuniao ?? null
       if (this.reuniao.data_iso) {
-        const d = new Date(this.reuniao.data_iso);
+        const d = new Date(this.reuniao.data_iso)
         if (!isNaN(d.getTime())) {
-          const yyyy = d.getFullYear();
-          const mm = String(d.getMonth() + 1).padStart(2, '0');
-          const dd = String(d.getDate()).padStart(2, '0');
-          this.form.data = `${yyyy}-${mm}-${dd}`;
-          const hh = String(d.getHours()).padStart(2, '0');
-          const min = String(d.getMinutes()).padStart(2, '0');
-          this.form.hora = `${hh}:${min}`;
+          const yyyy = d.getFullYear()
+          const mm = String(d.getMonth() + 1).padStart(2, '0')
+          const dd = String(d.getDate()).padStart(2, '0')
+          this.form.data = `${yyyy}-${mm}-${dd}`
+          const hh = String(d.getHours()).padStart(2, '0')
+          const min = String(d.getMinutes()).padStart(2, '0')
+          this.form.hora = `${hh}:${min}`
         }
       } else if (this.reuniao.data) {
         try {
-          const d = new Date(this.reuniao.data);
+          const d = new Date(this.reuniao.data)
           if (!isNaN(d.getTime())) {
-            const yyyy = d.getFullYear();
-            const mm = String(d.getMonth() + 1).padStart(2, '0');
-            const dd = String(d.getDate()).padStart(2, '0');
-            this.form.data = `${yyyy}-${mm}-${dd}`;
+            const yyyy = d.getFullYear()
+            const mm = String(d.getMonth() + 1).padStart(2, '0')
+            const dd = String(d.getDate()).padStart(2, '0')
+            this.form.data = `${yyyy}-${mm}-${dd}`
           }
         } catch {}
       }
-      this.form.pauta = this.reuniao.pauta ?? this.reuniao.titulo ?? '';
-      this.form.tipo = this.reuniao.tipo ?? 'online';
-      this.form.status = this.reuniao.status ?? 'agendada';
-      this.form.desc = this.reuniao.descricao ?? this.reuniao.desc ?? '';
-      this.form.cliente = this.reuniao.cliente ?? '';
+      this.form.pauta = this.reuniao.pauta ?? this.reuniao.titulo ?? ''
+      this.form.tipo = this.reuniao.tipo ?? 'online'
+      this.form.status = this.reuniao.status ?? 'agendada'
+      this.form.desc = this.reuniao.descricao ?? this.reuniao.desc ?? ''
+      this.form.cliente = this.reuniao.cliente ?? ''
     }
   },
   methods: {
     emitirFechar() {
-      this.$emit('fechar');
+      this.$emit('fechar')
     },
+
     validar() {
-      this.erro.data = !this.form.data;
-      this.erro.pauta = !this.form.pauta;
-      return !(this.erro.data || this.erro.pauta);
+      // reset
+      this.erro.data = this.erro.pauta = this.erro.status = false
+      this.erroMsg.data = this.erroMsg.pauta = this.erroMsg.status = ''
+
+      // pauta obrigatória
+      if (!this.form.pauta || !String(this.form.pauta).trim()) {
+        this.erro.pauta = true
+        this.erroMsg.pauta = 'Pauta obrigatória'
+      }
+
+      // data obrigatória e não anterior ao dia atual
+      if (!this.form.data) {
+        this.erro.data = true
+        this.erroMsg.data = 'Selecione a data'
+      } else {
+        // comparar apenas datas (sem horário)
+        const selected = new Date(this.form.data)
+        selected.setHours(0, 0, 0, 0)
+        const today = new Date()
+        today.setHours(0, 0, 0, 0)
+        if (selected < today) {
+          this.erro.data = true
+          this.erroMsg.data = 'Data não pode ser anterior ao dia atual'
+        }
+      }
+
+      // não permitir criar com status "cancelada"
+      if (!this.isEdit && String(this.form.status || '').toLowerCase() === 'cancelada') {
+        this.erro.status = true
+        this.erroMsg.status = 'Não é possível criar reunião com status cancelada'
+      }
+
+      return !(this.erro.data || this.erro.pauta || this.erro.status)
     },
+
     onSalvar() {
-      if (!this.validar()) return;
-      const dataIso = this.form.hora ? new Date(`${this.form.data}T${this.form.hora}`).toISOString() : new Date(`${this.form.data}T00:00:00`).toISOString();
+      if (!this.validar()) return
+      const dataIso = this.form.hora
+        ? new Date(`${this.form.data}T${this.form.hora}`).toISOString()
+        : new Date(`${this.form.data}T00:00:00`).toISOString()
+
       const payload = {
         id: this.form.id ?? undefined,
         data_iso: dataIso,
@@ -132,11 +175,12 @@ export default {
         status: this.form.status,
         descricao: this.form.desc,
         cliente: this.form.cliente
-      };
-      this.$emit('salvar', payload);
+      }
+
+      this.$emit('salvar', payload)
     }
   }
-};
+}
 </script>
 
 <style scoped>

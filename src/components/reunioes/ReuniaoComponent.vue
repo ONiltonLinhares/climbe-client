@@ -45,21 +45,27 @@
               </button>
 
               <div class="popover-container" @click.stop>
-                <button class="btn-delete" @click.stop="togglePopover(item.id)">
+                <button class="btn-delete" @click.stop="togglePopover(item.id, $event)">
                   <i class="bi bi-trash"></i> Excluir
                 </button>
-
-                <div v-if="openPopoverId === item.id" class="popover">
-                  <div class="popover-text">Excluir reunião?</div>
-                  <div class="popover-actions">
-                    <button class="btn-pop-cancel" @click="closePopover">Cancelar</button>
-                    <button class="btn-pop-del" @click="confirmDelete(item.id)">Excluir</button>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
         </div>
+
+        <Teleport to="body">
+          <div
+            v-if="openPopoverId === item.id"
+            class="popover popover-fixed"
+            :style="popoverPosition"
+          >
+            <div class="popover-text">Excluir reunião?</div>
+            <div class="popover-actions">
+              <button class="btn-pop-cancel" @click="closePopover">Cancelar</button>
+              <button class="btn-pop-del" @click="confirmDelete(item.id)">Excluir</button>
+            </div>
+          </div>
+        </Teleport>
       </div>
     </div>
 
@@ -78,7 +84,8 @@ export default {
   data() {
     return {
       opened: {},
-      openPopoverId: null
+      openPopoverId: null,
+      popoverPosition: { top: "0px", left: "0px" }
     };
   },
   methods: {
@@ -104,10 +111,10 @@ export default {
     },
     statusClass(status) {
       const s = (status || '').toLowerCase();
-      if (s.includes('agend')) return 's-agendada';
+      if (s.includes('agendada')) return 's-agendada';
       if (s.includes('pend')) return 's-pendente';
-      if (s.includes('concl')) return 's-concluida';
-      if (s.includes('cancel')) return 's-cancelada';
+      if (s.includes('concluida') || s.includes('concl')) return 's-concluida';
+      if (s.includes('cancelada') || s.includes('cancel')) return 's-cancelada';
       return 's-default';
     },
     displayStatus(status) {
@@ -115,10 +122,24 @@ export default {
       const s = String(status);
       return s.charAt(0).toUpperCase() + s.slice(1);
     },
+    togglePopover(id, event) {
+      if (this.openPopoverId === id) {
+        this.openPopoverId = null;
+        return;
+      }
+      const rect = (event.currentTarget || event.target).getBoundingClientRect();
+      const width = 180; // largura do popover em px
+      let left = rect.right - width + window.scrollX;
+      if (left < 8) left = 8 + window.scrollX;
+      let top = rect.bottom + 8 + window.scrollY;
+      const maxBottom = window.innerHeight - 80;
+      if (top > maxBottom) top = rect.top - 8 - 60 + window.scrollY;
 
-    // popover delete
-    togglePopover(id) {
-      this.openPopoverId = this.openPopoverId === id ? null : id;
+      this.popoverPosition = {
+        top: `${top}px`,
+        left: `${left}px`
+      };
+      this.openPopoverId = id;
     },
     closePopover() {
       this.openPopoverId = null;
@@ -127,8 +148,6 @@ export default {
       this.closePopover();
       this.$emit('excluir', id);
     },
-
-    // upload/download actions (emit to parent)
     onUpload(item) {
       this.$emit('upload', item);
     },
@@ -136,14 +155,19 @@ export default {
       this.$emit('download', item);
     }
   }
-}
+};
 </script>
 
 <style scoped>
 .main-container {
+  padding: 20px;
+  border-radius: 12px;
   width: 85vw;
-  margin: 0 auto;
+  overflow: hidden;
+  background-color: #1e293b4a;
+  font-family: 'Poppins', sans-serif;
 }
+
 .grid-reunioes {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -158,7 +182,6 @@ export default {
   border-radius: 12px;
   color: white;
   box-shadow: 0 6px 18px rgba(2,6,23,0.2);
-  overflow: hidden;
   display: flex;
   flex-direction: column;
 }
@@ -192,7 +215,6 @@ export default {
 .s-concluida { background: #60a5fa; color: #05233a; }
 .s-cancelada { background: #ef4444; color: #3f0c0c; }
 .s-default { background: rgba(255,255,255,0.04); color: #fff; }
-
 .card-header {
   padding: 8px 14px;
   cursor: pointer;
@@ -204,19 +226,16 @@ export default {
 .card-header .meta { display: flex; gap: 12px; align-items: center; }
 .hora { color: #9ca3af; font-size: 0.9rem; }
 .cliente { color: #cbd5e1; font-size: 0.9rem; }
-
 .card-body {
   padding: 12px 14px 16px 14px;
   border-top: 1px solid rgba(255,255,255,0.02);
 }
-
 .acoes-card {
   margin-top: 12px;
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
 }
-
 .btn-relatorio,
 .btn-download,
 .btn-edit,
@@ -230,45 +249,27 @@ export default {
   font-size: 0.9rem;
 }
 .btn-relatorio { border-color: rgba(20,191,164,0.18); color: #baeede; }
-.btn-download { border-color: rgba(100,116,139,0.6); color: #cfe3ff; }
-.btn-edit { border-color: rgba(14,165,233,0.6); color: #bfe9ff; }
-.btn-delete { border-color: rgba(220,38,38,0.6); color: #fecaca; }
-
-/* popover */
-.popover-container {
-  display: inline-block;
-  position: relative;
-}
-.popover {
-  position: absolute;
-  right: 0;
-  top: 36px;
+.btn-download  { border-color: rgba(100,116,139,0.6); color: #cfe3ff; }
+.btn-edit      { border-color: rgba(14,165,233,0.6); color: #bfe9ff; }
+.btn-delete    { border-color: rgba(220,38,38,0.6); color: #fecaca; }
+.popover-container { display: inline-block; position: relative; }
+/* popover rendered via teleport */
+.popover-fixed {
+  position: fixed;
+  width: 180px;
   background: #0b1220;
-  color: #fff;
   border: 1px solid #334155;
-  padding: 8px;
   border-radius: 8px;
-  z-index: 60;
-  min-width: 160px;
+  padding: 8px;
+  z-index: 9999;
   box-shadow: 0 6px 18px rgba(2,6,23,0.45);
 }
 .popover-text { margin-bottom: 8px; color: #cbd5e1; }
 .popover-actions { display: flex; justify-content: flex-end; gap: 8px; }
-.btn-pop-cancel {
-  background: #334155; color: #fff; border: none; padding: 6px 10px; border-radius: 6px;
-}
-.btn-pop-del {
-  background: #ef4444; color: white; border: none; padding: 6px 10px; border-radius: 6px;
-}
-
-.vazio {
-  margin-top: 16px;
-  color: #9ca3af;
-}
-
+.btn-pop-cancel { background: #334155; color: #fff; border: none; padding: 6px 10px; border-radius: 6px; }
+.btn-pop-del { background: #ef4444; color: white; border: none; padding: 6px 10px; border-radius: 6px; }
+.vazio { margin-top: 16px; color: #9ca3af; }
 @media (max-width: 900px) {
-  .grid-reunioes {
-    grid-template-columns: 1fr;
-  }
+  .grid-reunioes { grid-template-columns: 1fr; }
 }
 </style>

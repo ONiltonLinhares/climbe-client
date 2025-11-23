@@ -23,14 +23,17 @@ export default {
 </script>
 
 <style scoped>
+.filtro-select {
+  display: inline-block;
+}
 .select-filtro {
-  padding: 6px 10px;
-  border-radius: 6px;
-  border: solid 0.2px #475569;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #475569;
   background-color: #1e293b6f;
-  font-size: 14px;
-  cursor: pointer;
   color: white;
+  font-size: 0.95rem;
+  min-width: 150px;
 }
 
 .select-filtro:focus {
