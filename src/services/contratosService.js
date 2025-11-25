@@ -1,4 +1,4 @@
-// Serviço que fala com a API (GET/POST/PUT/DELETE) - logs para debug
+// /services/contratosService.js
 import { api } from '@/services/api/api'
 
 export const contratosService = {
@@ -6,10 +6,7 @@ export const contratosService = {
     console.log('[contratosService] GET /contratos')
     try {
       const data = await api.get('/contratos')
-      console.log(
-        '[contratosService] listar response length:',
-        Array.isArray(data) ? data.length : 'non-array',
-      )
+      console.log('[contratosService] listar response length:', Array.isArray(data) ? data.length : 'non-array')
       return data
     } catch (e) {
       console.warn('[contratosService] erro listar:', e.message)
@@ -56,8 +53,7 @@ export const contratosService = {
   async listarEmpresas() {
     console.log('[contratosService] GET /empresas')
     try {
-      const data = await api.get('/empresas')
-      return data
+      return await api.get('/empresas')
     } catch (e) {
       console.warn('[contratosService] erro listarEmpresas:', e.message)
       return null
@@ -67,8 +63,7 @@ export const contratosService = {
   async listarPropostas() {
     console.log('[contratosService] GET /propostas')
     try {
-      const data = await api.get('/propostas')
-      return data
+      return await api.get('/propostas')
     } catch (e) {
       console.warn('[contratosService] erro listarPropostas:', e.message)
       return null

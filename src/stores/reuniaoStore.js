@@ -1,3 +1,4 @@
+// /stores/reuniaoStore.js
 import { defineStore } from 'pinia'
 import reuniaoService from '@/services/reuniaoService'
 
@@ -35,57 +36,54 @@ export const useReuniaoStore = defineStore('reuniaoStore', {
         cliente: 'Cliente Beta'
       })
     ],
-    carregando: false
+    carregando: false,
+    erro: null
   }),
 
   actions: {
     async fetchReunioes() {
       this.carregando = true
+      this.erro = null
+
       try {
         const res = await reuniaoService.listar()
-        if (Array.isArray(res) && res.length) {
+        if (Array.isArray(res) && res.length > 0) {
           this.reunioes = res.map(normalize)
         }
       } catch (e) {
-        // fallback: manter mocks locais
-        console.warn('[reuniaoStore] fetchReunioes fallback', e?.message ?? e)
+        console.warn('[reuniaoStore] fetchReunioes fallback:', e.message)
+        this.erro = e
       } finally {
         this.carregando = false
       }
     },
 
     async adicionarReuniao(payload) {
-      // validação adicional no store (proteção dupla)
       if (!payload) return null
       if (!payload.data_iso && !payload.data) return null
+
       if ((payload.status || '').toLowerCase() === 'cancelada' && !payload.id) {
-        // não permitir criar com status cancelada
         console.warn('[reuniaoStore] tentativa de criar reunião cancelada bloqueada')
         return null
       }
 
-      // tentar via service
       try {
         const created = await reuniaoService.criar(payload)
         if (created && created.id) {
-          const n = normalize(created)
-          this.reunioes.push(n)
-          return n
+          const normalized = normalize(created)
+          this.reunioes.push(normalized)
+          return normalized
         }
       } catch (e) {
-        console.warn('[reuniaoStore] criar via service falhou, fallback para local', e?.message ?? e)
+        console.warn('[reuniaoStore] criar via service falhou:', e.message)
       }
 
       // fallback local
       const novo = normalize({
         id: Date.now(),
-        data_iso: payload.data_iso ?? payload.data ?? new Date().toISOString(),
-        pauta: payload.pauta ?? '—',
-        tipo: payload.tipo ?? 'online',
-        status: payload.status ?? 'agendada',
-        descricao: payload.descricao ?? payload.desc ?? '',
-        cliente: payload.cliente ?? '—'
+        ...payload
       })
+
       this.reunioes.push(novo)
       return novo
     },
@@ -96,39 +94,41 @@ export const useReuniaoStore = defineStore('reuniaoStore', {
       try {
         const updated = await reuniaoService.atualizar(id, payload)
         if (updated && updated.id) {
-          const idx = this.reunioes.findIndex((r) => r.id === id)
-          if (idx !== -1) this.reunioes.splice(idx, 1, normalize(updated))
+          const idx = this.reunioes.findIndex(r => r.id === id)
+          if (idx !== -1) {
+            this.reunioes.splice(idx, 1, normalize(updated))
+          }
           return normalize(updated)
         }
       } catch (e) {
-        console.warn('[reuniaoStore] atualizar via service falhou, fallback local', e?.message ?? e)
+        console.warn('[reuniaoStore] atualizar via service falhou:', e.message)
       }
 
-      // fallback local update
-      const idx = this.reunioes.findIndex((r) => r.id === id)
+      // fallback local
+      const idx = this.reunioes.findIndex(r => r.id === id)
       if (idx !== -1) {
         this.reunioes[idx] = {
           ...this.reunioes[idx],
-          data_iso: payload.data_iso ?? this.reunioes[idx].data_iso,
-          pauta: payload.pauta ?? this.reunioes[idx].pauta,
-          tipo: payload.tipo ?? this.reunioes[idx].tipo,
-          status: payload.status ?? this.reunioes[idx].status,
-          descricao: payload.descricao ?? payload.desc ?? this.reunioes[idx].descricao,
-          cliente: payload.cliente ?? this.reunioes[idx].cliente
+          ...payload,
+          descricao: payload.descricao ?? payload.desc ?? this.reunioes[idx].descricao
         }
         return this.reunioes[idx]
       }
+
       return null
     },
 
     async removerReuniao(id) {
       if (!id) return false
+
       try {
         await reuniaoService.remover(id)
       } catch (e) {
-        console.warn('[reuniaoStore] remover via service falhou, removendo localmente', e?.message ?? e)
+        console.warn('[reuniaoStore] remover via service falhou:', e.message)
       }
-      this.reunioes = this.reunioes.filter((r) => r.id !== id)
+
+      // sempre remove local
+      this.reunioes = this.reunioes.filter(r => r.id !== id)
       return true
     }
   }
