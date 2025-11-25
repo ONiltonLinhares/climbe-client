@@ -6,7 +6,10 @@ export const contratosService = {
     console.log('[contratosService] GET /contratos')
     try {
       const data = await api.get('/contratos')
-      console.log('[contratosService] listar response length:', Array.isArray(data) ? data.length : 'non-array')
+      console.log(
+        '[contratosService] listar response length:',
+        Array.isArray(data) ? data.length : 'non-array',
+      )
       return data
     } catch (e) {
       console.warn('[contratosService] erro listar:', e.message)

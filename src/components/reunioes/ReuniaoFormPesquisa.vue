@@ -1,5 +1,5 @@
 <template>
-  <form  @submit.prevent>
+  <form @submit.prevent>
     <div class="input-group">
       <i class="bi bi-search"></i>
       <input
@@ -17,14 +17,14 @@
 export default {
   name: 'ReuniaoFormPesquisa',
   props: {
-    placeholder: { type: String, default: 'buscar por data ou pauta' }
+    placeholder: { type: String, default: 'buscar por data ou pauta' },
   },
   emits: ['search'],
   methods: {
     onInput(e) {
       this.$emit('search', e.target.value)
-    }
-  }
+    },
+  },
 }
 </script>
 
@@ -60,6 +60,9 @@ export default {
   box-shadow: none;
 }
 @media (max-width: 900px) {
-  .input-group { width: 100%; min-width: 0; }
+  .input-group {
+    width: 100%;
+    min-width: 0;
+  }
 }
 </style>

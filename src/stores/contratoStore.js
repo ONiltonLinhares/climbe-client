@@ -50,7 +50,7 @@ export const useContratoStore = defineStore('contrato', {
       try {
         const updated = await contratosService.atualizar(id_contrato, payload)
         if (updated && updated.id_contrato) {
-          const idx = this.contratos.findIndex(c => c.id_contrato === id_contrato)
+          const idx = this.contratos.findIndex((c) => c.id_contrato === id_contrato)
           if (idx !== -1) this.contratos.splice(idx, 1, updated)
           return updated
         }
@@ -66,7 +66,7 @@ export const useContratoStore = defineStore('contrato', {
       try {
         const ok = await contratosService.remover(id_contrato)
         if (ok) {
-          this.contratos = this.contratos.filter(c => c.id_contrato !== id_contrato)
+          this.contratos = this.contratos.filter((c) => c.id_contrato !== id_contrato)
         }
         return ok
       } catch (e) {

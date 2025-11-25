@@ -46,7 +46,9 @@
 
       <div class="actions">
         <button type="button" class="btn-cancelar" @click="emitirFechar">Cancelar</button>
-        <button type="button" class="btn-salvar" @click="onSalvar">{{ isEdit ? 'Salvar' : 'Agendar Reunião' }}</button>
+        <button type="button" class="btn-salvar" @click="onSalvar">
+          {{ isEdit ? 'Salvar' : 'Agendar Reunião' }}
+        </button>
       </div>
     </div>
   </div>
@@ -56,7 +58,7 @@
 export default {
   name: 'ModalReuniao',
   props: {
-    reuniao: { type: Object, default: null }
+    reuniao: { type: Object, default: null },
   },
   emits: ['fechar', 'salvar'],
   data() {
@@ -69,24 +71,24 @@ export default {
         tipo: 'online',
         status: 'agendada',
         desc: '',
-        cliente: ''
+        cliente: '',
       },
       erro: {
         data: false,
         pauta: false,
-        status: false
+        status: false,
       },
       erroMsg: {
         data: '',
         pauta: '',
-        status: ''
-      }
+        status: '',
+      },
     }
   },
   computed: {
     isEdit() {
       return !!(this.reuniao && (this.reuniao.id || this.reuniao.id_reuniao))
-    }
+    },
   },
   created() {
     if (this.reuniao) {
@@ -174,12 +176,12 @@ export default {
         tipo: this.form.tipo,
         status: this.form.status,
         descricao: this.form.desc,
-        cliente: this.form.cliente
+        cliente: this.form.cliente,
       }
 
       this.$emit('salvar', payload)
-    }
-  }
+    },
+  },
 }
 </script>
 
@@ -204,7 +206,7 @@ export default {
   flex-direction: column;
   gap: 8px;
   border: 1px solid #334155;
-  box-shadow: 0 6px 18px rgba(2,6,23,0.45);
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.45);
 }
 .modal-title {
   margin-bottom: 6px;
@@ -226,8 +228,14 @@ export default {
   border-radius: 6px;
   color: white;
 }
-.input.erro { border-color: #ff6b6b; }
-.msg-erro { color: #ff6b6b; font-size: 0.85rem; margin-top: -4px; }
+.input.erro {
+  border-color: #ff6b6b;
+}
+.msg-erro {
+  color: #ff6b6b;
+  font-size: 0.85rem;
+  margin-top: -4px;
+}
 .actions {
   display: flex;
   justify-content: flex-end;
@@ -247,9 +255,11 @@ export default {
   padding: 8px 12px;
   border-radius: 6px;
   color: #11343e;
-  box-shadow: 0 6px 14px rgba(20,191,164,0.16);
+  box-shadow: 0 6px 14px rgba(20, 191, 164, 0.16);
 }
 @media (max-width: 520px) {
-  .row { flex-direction: column; }
+  .row {
+    flex-direction: column;
+  }
 }
 </style>
