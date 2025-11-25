@@ -180,6 +180,7 @@ export default {
         }
       } catch (e) {
         // ignore parse error; modal já valida
+        console.log(e)
       }
 
       if (payload.id) {
@@ -292,7 +293,7 @@ export default {
   background: #0b1220;
   border-color: #3b82f6;
   color: #fff;
-  
+
 }
 .right-controls {
   display: flex;
