@@ -1,97 +1,80 @@
 <template>
   <div class="container gradient-bg">
     <NavBar />
-    <h2 class="text-white">Contratos</h2>
+    <h2 class="text-white col-12">Contratos</h2>
 
-    <TabelaContratos :items="items" />
+    <TabelaContratos
+      :items="contratos"
+      @add-contrato="handleAddContrato"
+      @delete-contrato="handleDeleteContrato"
+    />
   </div>
 </template>
 
 <script>
 import NavBar from '@/components/NavBar.vue'
 import TabelaContratos from '@/components/contratos/TabelaContratos.vue'
+import { useContratoStore } from '@/stores/contratoStore'
 
 export default {
-  components: {
-    NavBar,
-    TabelaContratos,
-  },
+  name: 'ContratosView',
+  components: { NavBar, TabelaContratos },
 
   data() {
     return {
-      items: [
-        {
-          id: '001',
-          cliente: 'Cliente 1',
-          criacao: '2023-08-22',
-          vencimento: '2026-09-22',
-          status: 'Ativo',
-        },
-        {
-          id: '002',
-          cliente: 'Cliente 2',
-          criacao: '2023-08-23',
-          vencimento: '2023-09-23',
-          status: 'Inativo',
-        },
-        {
-          id: '003',
-          cliente: 'Cliente 3',
-          criacao: '2023-08-24',
-          vencimento: '2026-09-24',
-          status: 'Em Análise',
-        },
-        {
-          id: '004',
-          cliente: 'Cliente 4',
-          criacao: '2023-08-25',
-          vencimento: '2024-09-25',
-          status: 'Expirado',
-        },
-        {
-          id: '005',
-          cliente: 'Cliente 5',
-          criacao: '2023-08-26',
-          vencimento: '2026-09-26',
-          status: 'Ativo',
-        },
-        {
-          id: '006',
-          cliente: 'Cliente 6',
-          criacao: '2023-08-27',
-          vencimento: '2026-09-27',
-          status: 'Ativo',
-        },
-        {
-          id: '007',
-          cliente: 'Cliente 7',
-          criacao: '2023-08-28',
-          vencimento: '2026-09-28',
-          status: 'Ativo',
-        },
-        {
-          id: '008',
-          cliente: 'Cliente 8',
-          criacao: '2023-08-29',
-          vencimento: '2026-09-29',
-          status: 'Ativo',
-        },
-        {
-          id: '009',
-          cliente: 'Cliente 9',
-          criacao: '2023-08-30',
-          vencimento: '2026-09-30',
-          status: 'Ativo',
-        },
-        {
-          id: '010',
-          cliente: 'Cliente 10',
-          criacao: '2023-08-31',
-          vencimento: '2026-09-31',
-          status: 'Ativo',
-        },
-      ],
+      contratoStore: null,
     }
+  },
+
+  created() {
+    this.contratoStore = useContratoStore()
+  },
+
+  async mounted() {
+    // carregar dados via store (Pinia)
+    await this.contratoStore.listarEmpresas()
+    await this.contratoStore.listarPropostas()
+    await this.contratoStore.listarContratos()
+  },
+
+  computed: {
+    contratos() {
+      return this.contratoStore ? this.contratoStore.contratos : []
+    },
+  },
+
+  methods: {
+    async handleAddContrato(payload) {
+      console.log('[ContratosView] add-contrato recebido:', payload)
+
+      // Se payload já tem id_contrato (retorno do backend), recarregar lista para manter consistência
+      if (payload && payload.id_contrato) {
+        await this.contratoStore.listarContratos()
+        return
+      }
+
+      // Senão, tentar criar via store
+      try {
+        const created = await this.contratoStore.criarContrato(payload)
+        if (!created) {
+          console.warn(
+            '[ContratosView] Não foi possível persistir no backend; atualizando lista localmente',
+          )
+          await this.contratoStore.listarContratos()
+        }
+      } catch (e) {
+        console.error('[ContratosView] erro handleAddContrato:', e)
+      }
+    },
+
+    async handleDeleteContrato(id_contrato) {
+      console.log('[ContratosView] delete solicitado id_contrato:', id_contrato)
+      const ok = await this.contratoStore.removerContrato(id_contrato)
+      if (!ok) {
+        console.warn('[ContratosView] exclusão falhou no backend; recarregando lista')
+        await this.contratoStore.listarContratos()
+      }
+    },
   },
 }
 </script>
@@ -102,21 +85,12 @@ export default {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   min-height: 100vh;
   gap: 20px;
   min-width: 100vw;
   overflow-x: hidden;
 }
-
 .gradient-bg {
-  background: linear-gradient(
-    -150deg,
-    #101729 0%,
-    #15243b 30%,
-    #173548 70%,
-    #1a4458 85%,
-    #26a199 100%
-  );
+  background: transparent;
 }
 </style>
