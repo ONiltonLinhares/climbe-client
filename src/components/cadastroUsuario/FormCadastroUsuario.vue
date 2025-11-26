@@ -92,31 +92,7 @@
             <div v-if="errors.senha" class="invalid-feedback">{{ errors.senha }}</div>
           </div>
         </div>
-
-        <div>
-          <div class="form-label mt-3">Situação da conta</div>
-          <label class="switch">
-            <input type="checkbox" v-model="userData.ativo" @change="confirmarAlteracaoStatus" />
-            <span class="slider"></span>
-          </label>
-          <span class="status-label">{{ userData.ativo ? 'Ativa' : 'Inativa' }}</span>
-        </div>
-
-        <div v-if="mostrarConfirmacao" class="modal-overlay">
-          <div class="modal-content">
-            <p>Tem certeza que deseja {{ userData.ativo ? 'ativar' : 'inativar' }} esta conta?</p>
-            <div class="modal-actions">
-              <button class="btn btn-secondary" @click.prevent="cancelarAlteracaoStatus">
-                Cancelar
-              </button>
-              <button class="btn btn-primary" @click.prevent="confirmarStatusDefinitivo">
-                Confirmar
-              </button>
-            </div>
-          </div>
-        </div>
       </div>
-
       <div class="d-flex justify-content-end gap-4 mt-3">
         <button type="button" class="btn btn-secondary btn-cancel" @click="onReset">
           Cancelar
@@ -135,18 +111,14 @@ export default {
   data() {
     return {
       userData: {
-        // Reorganizei aqui também para facilitar a leitura, mas mantive todos os campos
         nome_completo: '',
         cargo_id: '',
         cpf: '',
         email: '',
         contato: '',
         senha: '',
-        ativo: true, // Mantido
       },
       errors: {},
-      mostrarConfirmacao: false, // Mantido
-      valorAnteriorStatus: true, // Mantido
     }
   },
 
@@ -155,20 +127,6 @@ export default {
   },
 
   methods: {
-    confirmarAlteracaoStatus() {
-      this.mostrarConfirmacao = true
-    },
-
-    cancelarAlteracaoStatus() {
-      this.userData.ativo = this.valorAnteriorStatus
-      this.mostrarConfirmacao = false
-    },
-
-    confirmarStatusDefinitivo() {
-      this.valorAnteriorStatus = this.userData.ativo
-      this.mostrarConfirmacao = false
-    },
-
     isValidEmail(email) {
       if (!email) return false
       const re = /^\S+@\S+\.\S+$/
@@ -177,7 +135,6 @@ export default {
 
     isValidCpf(cpf) {
       return cpf
-      // Código comentado mantido conforme original
     },
 
     formatCpf() {
@@ -322,15 +279,15 @@ export default {
 
       try {
         await this.cadastroUsuarioStore.cadastrarUsuario(this.userData)
+        alert('Cadastro realizado com sucesso!')
+        this.onReset()
       } catch (error) {
-        console.log(error.mensage)
+        console.error('Erro no componente:', error)
       }
-      this.onReset()
     },
 
     onReset() {
       this.userData = {
-        ativo: true,
         nome_completo: '',
         cargo_id: '',
         cpf: '',
@@ -339,14 +296,12 @@ export default {
         senha: '',
       }
       this.errors = {}
-      this.valorAnteriorStatus = true
     },
   },
 }
 </script>
 
 <style scoped>
-/* Copie o seu Style anterior. Não houve alteração no CSS */
 form {
   color: #fff;
   padding: 20px;
@@ -447,84 +402,6 @@ form {
 .invalid-feedback {
   color: #f87171;
   font-size: 0.8rem;
-}
-
-.switch {
-  position: relative;
-  display: inline-block;
-  width: 52px;
-  height: 26px;
-  margin-right: 12px;
-  cursor: pointer;
-}
-
-.switch input {
-  display: none;
-}
-
-.slider {
-  position: absolute;
-  background-color: #64748b;
-  border-radius: 26px;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  transition: 0.3s;
-}
-
-.slider:before {
-  content: '';
-  position: absolute;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background-color: white;
-  left: 2px;
-  bottom: 2px;
-  transition: 0.3s;
-}
-
-input:checked + .slider {
-  background-color: #14b8a6;
-}
-
-input:checked + .slider:before {
-  transform: translateX(26px);
-}
-
-.status-label {
-  color: #e2e8f0;
-  font-size: 0.95rem;
-  font-weight: 500;
-}
-
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.55);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 2000;
-}
-
-.modal-content {
-  background: #1e293b;
-  padding: 1.5rem;
-  border-radius: 12px;
-  text-align: center;
-  width: 320px;
-  color: #e2e8f0;
-}
-
-.modal-actions {
-  margin-top: 1.3rem;
-  display: flex;
-  justify-content: space-between;
 }
 
 @media (max-width: 768px) {

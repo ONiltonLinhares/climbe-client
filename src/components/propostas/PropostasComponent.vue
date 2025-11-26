@@ -21,8 +21,13 @@
       </select>
     </div>
   </div>
+
   <div class="table-area position-relative">
-    <table class="propostas-table w-100">
+    <div v-if="loading" class="text-center py-5 text-white">
+      <span>Carregando propostas...</span>
+    </div>
+
+    <table v-else class="propostas-table w-100">
       <thead>
         <tr>
           <th>Código</th>
@@ -32,18 +37,32 @@
         </tr>
       </thead>
       <tbody>
-        <tr v-for="proposta in filteredPropostas" :key="proposta.codigo">
-          <td class="codigo-mono">{{ proposta.codigo }}</td>
-          <td>{{ proposta.cliente }}</td>
-          <td>{{ proposta.data }}</td>
+        <tr v-for="proposta in filteredPropostas" :key="proposta.id || proposta.codigo">
+          <td class="codigo-mono">{{ proposta.codigo || proposta.id }}</td>
+
+          <td>{{ proposta.cliente || proposta.cliente_nome }}</td>
+
+          <td>{{ formatDate(proposta.data || proposta.created_at) }}</td>
+
           <td>
             <span :class="['status-badge', statusClass(proposta.status)]">
-              {{ proposta.status.charAt(0).toUpperCase() + proposta.status.slice(1) }}
+              {{
+                proposta.status
+                  ? proposta.status.charAt(0).toUpperCase() + proposta.status.slice(1)
+                  : '-'
+              }}
             </span>
+          </td>
+        </tr>
+
+        <tr v-if="filteredPropostas.length === 0">
+          <td colspan="4" class="text-center py-4" style="color: #a6b6c6">
+            Nenhuma proposta encontrada.
           </td>
         </tr>
       </tbody>
     </table>
+
     <button class="btn-add-proposta" title="Nova Proposta">
       <i class="bi bi-plus"></i>
     </button>
@@ -51,39 +70,44 @@
 </template>
 
 <script>
+import { mapState, mapActions } from 'pinia'
+import { usePropostasStore } from '@/stores/propostaStore'
+
 export default {
   name: 'PropostasComponent',
   data() {
     return {
       search: '',
       selectedStatus: '',
-      propostas: [
-        { codigo: 'P-001', cliente: 'Empresa a', data: '01/01/2025', status: 'aprovada' },
-        { codigo: 'P-002', cliente: 'Empresa a', data: '01/01/2025', status: 'aprovada' },
-        { codigo: 'P-003', cliente: 'Empresa a', data: '01/01/2025', status: 'enviada' },
-        { codigo: 'P-004', cliente: 'Empresa a', data: '01/01/2025', status: 'enviada' },
-        { codigo: 'P-005', cliente: 'Empresa a', data: '01/01/2025', status: 'recusada' },
-      ],
     }
   },
   computed: {
+    ...mapState(usePropostasStore, ['propostas', 'loading']),
+
     filteredPropostas() {
-      let propostas = this.propostas
+      let lista = this.propostas || []
+
       if (this.search) {
         const query = this.search.trim().toLowerCase()
-        propostas = propostas.filter(
-          (p) => p.codigo.toLowerCase().includes(query) || p.cliente.toLowerCase().includes(query),
+        lista = lista.filter(
+          (p) =>
+            (p.codigo && p.codigo.toString().toLowerCase().includes(query)) ||
+            (p.cliente && p.cliente.toLowerCase().includes(query)),
         )
       }
       if (this.selectedStatus) {
-        propostas = propostas.filter((p) => p.status === this.selectedStatus)
+        lista = lista.filter((p) => p.status === this.selectedStatus)
       }
-      return propostas
+      return lista
     },
   },
   methods: {
+    // Traz a ação da store para usar no mounted
+    ...mapActions(usePropostasStore, ['fetchPropostas']),
+
     statusClass(status) {
-      switch (status) {
+      if (!status) return ''
+      switch (status.toLowerCase()) {
         case 'aprovada':
           return 'status-aprovada'
         case 'enviada':
@@ -94,6 +118,23 @@ export default {
           return ''
       }
     },
+
+    // Função auxiliar para formatar datas do backend
+    formatDate(dateString) {
+      if (!dateString) return '-'
+      // Se o backend mandar "2025-01-01", isso converte para "01/01/2025"
+      try {
+        const date = new Date(dateString)
+        return date.toLocaleDateString('pt-BR')
+      } catch (e) {
+        console.log(e)
+        return dateString
+      }
+    },
+  },
+
+  mounted() {
+    this.fetchPropostas()
   },
 }
 </script>

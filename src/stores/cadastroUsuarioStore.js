@@ -2,23 +2,17 @@ import { defineStore } from 'pinia'
 
 import { api } from '@/services/api/api'
 
-// 'cadastroUsuario' é o ID único desta store.
-// export const ... torna isso disponível para ser importado nos componentes.
 export const useCadastroUsuarioStore = defineStore('cadastroUsuario', {
-  // ----------------------------------------------------------------------
-  //  STATE (ESTADO)
+  //  STATE
   // É aqui que ficam as suas variáveis.
-  // Tudo que estiver aqui pode ser lido por qualquer lugar do sistema.
-  // ----------------------------------------------------------------------
   state: () => ({
     // O objeto principal com os dados do formulário
     userData: {
-      ativo: true,
       nome_completo: '',
       cargo_id: '',
       cpf: '',
       email: '',
-      contato: '', // antigo telefone
+      contato: '',
       senha: '',
     },
 
@@ -29,17 +23,9 @@ export const useCadastroUsuarioStore = defineStore('cadastroUsuario', {
     error: null,
   }),
 
-  // ----------------------------------------------------------------------
   //  GETTERS
-  // São como as "computed properties". Usados para filtrar ou formatar dados do State.
   // Eles não alteram os dados, apenas retornam uma versão modificada.
-  // ----------------------------------------------------------------------
   getters: {
-    // Exemplo: Retorna "Ativo" ou "Inativo" baseado no boolean
-    statusFormatado: (state) => {
-      return state.userData.ativo ? 'Usuário Ativo' : 'Usuário Inativo'
-    },
-
     // Exemplo: Verifica se tem nome preenchido (útil para validações simples)
     temNome: (state) => {
       return state.userData.nome_completo.length > 0
@@ -67,19 +53,17 @@ export const useCadastroUsuarioStore = defineStore('cadastroUsuario', {
         // Se deu certo, o formulario é limapado.
         this.resetForm()
 
-        return true // Retorna verdadeiro para o componente saber que deu certo
+        return true
       } catch (err) {
-        // 5. Se deu erro, guardamos a mensagem
         console.error('Erro:', err)
         this.error = 'Falha ao cadastrar. Tente novamente.'
         return false
       } finally {
-        // 6. Independente de erro ou sucesso, o carregamento acabou
         this.loading = false
       }
     },
 
-    // Ação simples para zerar o formulário
+    // Ação para zerar o formulário
     resetForm() {
       this.userData = {
         ativo: true,
