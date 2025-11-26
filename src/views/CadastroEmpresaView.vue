@@ -1,8 +1,8 @@
 <template>
-  <div class="gradient-bg">
+  <div class="gradient-bg container">
     <NavBar />
-    <div class="">
-      <h1 class="text-light">Cadastrar Empresa</h1>
+    <div class="mt-3">
+      <h2 class="text-white col-12">Cadastrar Empresa</h2>
       <CadastroEmpresa />
     </div>
   </div>

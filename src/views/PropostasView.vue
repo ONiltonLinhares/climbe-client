@@ -1,8 +1,8 @@
 <template>
-  <div class="gradient-bg">
+  <div class="gradient-bg container">
     <NavBar />
     <div class="propostas-content">
-      <h1 class="text-light titulo-propostas">Propostas</h1>
+      <h2 class="text-white col-12">Propostas</h2>
       <PropostasComponent />
     </div>
   </div>
@@ -22,20 +22,13 @@ export default {
 
 <style scoped>
 .gradient-bg {
-  background: linear-gradient(
-    -150deg,
-    #101729 0%,
-    #15243b 30%,
-    #173548 70%,
-    #1a4458 85%,
-    #26a199 100%
-  );
+  background: transparent;
   min-height: 100vh;
   min-width: 100vw;
   padding-bottom: 40px;
 }
 
 .propostas-content {
-  margin-top: 36px;
+  margin-top: 20px;
 }
 </style>
