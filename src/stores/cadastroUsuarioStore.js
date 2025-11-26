@@ -53,14 +53,14 @@ export const useCadastroUsuarioStore = defineStore('cadastroUsuario', {
   // ----------------------------------------------------------------------
   actions: {
     // Função assíncrona para enviar os dados para o servidor
-    async cadastrarUsuario() {
+    async cadastrarUsuario(credentials) {
       // 1. Começa o carregamento e limpa erros antigos
       this.loading = true
       this.error = null
 
       try {
         // 2. Faz a chamada POST para a sua API
-        const response = await api.post('/usuarios', this.userData)
+        const response = await api.post('/usuarios', credentials)
 
         console.log('Sucesso:', response.data)
 
