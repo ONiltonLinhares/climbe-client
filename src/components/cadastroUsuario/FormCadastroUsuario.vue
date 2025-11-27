@@ -134,9 +134,21 @@ export default {
     },
 
     isValidCpf(cpf) {
-      return cpf
-    },
+      if (!cpf) return false
+      const digits = cpf.replace(/\D/g, '')
+      if (digits.length !== 11 || /^(\d)\1+$/.test(digits)) return false
 
+      const calcCheck = (len) => {
+        let sum = 0
+        for (let i = 0; i < len; i++) {
+          sum += parseInt(digits[i]) * (len + 1 - i)
+        }
+        const rest = (sum * 10) % 11
+        return rest === 10 ? 0 : rest
+      }
+
+      return calcCheck(9) === parseInt(digits[9]) && calcCheck(10) === parseInt(digits[10])
+    },
     formatCpf() {
       let digits = this.userData.cpf.replace(/\D/g, '')
       if (digits.length > 11) digits = digits.slice(0, 11)
