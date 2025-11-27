@@ -16,8 +16,8 @@ export default {
   methods: {
     onChange(e) {
       this.$emit('filter', e.target.value)
-    }
-  }
+    },
+  },
 }
 </script>
 

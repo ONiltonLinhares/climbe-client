@@ -3,14 +3,23 @@
     <NavBar />
     <h2 class="text-white col-12">Reuniões</h2>
     <div class="top-area">
-
       <div class="actions-top">
         <div class="search-and-filters">
           <ReuniaoFormPesquisa @search="onSearch" />
           <ReuniaoFiltroDropdown @filter="onFilter" />
           <div class="toggle-view">
-            <button :class="['btn-toggle', viewMode === 'cards' ? 'active' : '']" @click="viewMode = 'cards'">Cards</button>
-            <button :class="['btn-toggle', viewMode === 'list' ? 'active' : '']" @click="viewMode = 'list'">Lista</button>
+            <button
+              :class="['btn-toggle', viewMode === 'cards' ? 'active' : '']"
+              @click="viewMode = 'cards'"
+            >
+              Cards
+            </button>
+            <button
+              :class="['btn-toggle', viewMode === 'list' ? 'active' : '']"
+              @click="viewMode = 'list'"
+            >
+              Lista
+            </button>
           </div>
           <button class="btn-agendar" @click="abrirModal">Agendar Reunião</button>
         </div>
@@ -45,7 +54,11 @@
             <td>{{ r.pauta }}</td>
             <td>{{ r.cliente }}</td>
             <td>{{ r.tipo }}</td>
-            <td><span :class="['status-badge', statusClass(r.status)]">{{ displayStatus(r.status) }}</span></td>
+            <td>
+              <span :class="['status-badge', statusClass(r.status)]">{{
+                displayStatus(r.status)
+              }}</span>
+            </td>
             <td>
               <button class="mini" @click="onEditar(r)">Editar</button>
               <button class="mini danger" @click="confirmDeleteList(r.id)">Excluir</button>
@@ -57,7 +70,7 @@
       </table>
     </div>
 
-    <input ref="fileInput" type="file" style="display:none" @change="handleFileChange" />
+    <input ref="fileInput" type="file" style="display: none" @change="handleFileChange" />
 
     <ModalReuniao
       v-if="modalAberto"
@@ -83,7 +96,7 @@ export default {
     ReuniaoComponent,
     ModalReuniao,
     ReuniaoFiltroDropdown,
-    ReuniaoFormPesquisa
+    ReuniaoFormPesquisa,
   },
   data() {
     return {
@@ -92,7 +105,7 @@ export default {
       modalAberto: false,
       reuniaoSelecionada: null,
       viewMode: 'cards',
-      uploadTarget: null
+      uploadTarget: null,
     }
   },
   computed: {
@@ -108,7 +121,8 @@ export default {
       }
       if (termo) {
         lista = lista.filter((r) => {
-          const texto = `${r.pauta} ${r.tipo} ${r.cliente} ${this.formatData(r.data_iso)}`.toLowerCase()
+          const texto =
+            `${r.pauta} ${r.tipo} ${r.cliente} ${this.formatData(r.data_iso)}`.toLowerCase()
           return texto.includes(termo)
         })
       }
@@ -118,7 +132,7 @@ export default {
         return da - db
       })
       return lista
-    }
+    },
   },
   async created() {
     await this.store.fetchReunioes()
@@ -137,8 +151,8 @@ export default {
       if (!iso) return ''
       const d = new Date(iso)
       if (isNaN(d.getTime())) return ''
-      const hh = String(d.getHours()).padStart(2,'0')
-      const mm = String(d.getMinutes()).padStart(2,'0')
+      const hh = String(d.getHours()).padStart(2, '0')
+      const mm = String(d.getMinutes()).padStart(2, '0')
       return `${hh}:${mm} • ${this.formatData(iso)}`
     },
     onSearch(value) {
@@ -164,7 +178,9 @@ export default {
       if (!payload) return
       if (!payload.id && String(payload.status || '').toLowerCase() === 'cancelada') {
         // não cria; apenas alerta localmente
-        alert('Não é permitido criar uma reunião com status "Cancelada". Altere o status para agendada ou concluid a após criação.')
+        alert(
+          'Não é permitido criar uma reunião com status "Cancelada". Altere o status para agendada ou concluid a após criação.',
+        )
         return
       }
 
@@ -172,8 +188,8 @@ export default {
       try {
         const selected = new Date(payload.data_iso)
         const today = new Date()
-        selected.setHours(0,0,0,0)
-        today.setHours(0,0,0,0)
+        selected.setHours(0, 0, 0, 0)
+        today.setHours(0, 0, 0, 0)
         if (selected < today) {
           alert('Data não pode ser anterior ao dia atual.')
           return
@@ -234,8 +250,8 @@ export default {
       if (!status) return ''
       const s = String(status)
       return s.charAt(0).toUpperCase() + s.slice(1)
-    }
-  }
+    },
+  },
 }
 </script>
 
@@ -293,7 +309,6 @@ export default {
   background: #0b1220;
   border-color: #3b82f6;
   color: #fff;
-
 }
 .right-controls {
   display: flex;
@@ -307,7 +322,7 @@ export default {
   padding: 10px 14px;
   border-radius: 8px;
   cursor: pointer;
-  box-shadow: 0 8px 20px rgba(20,191,164,0.12);
+  box-shadow: 0 8px 20px rgba(20, 191, 164, 0.12);
 }
 .list-view {
   width: 85vw;
@@ -322,12 +337,13 @@ export default {
   overflow: hidden;
 }
 .table-list thead {
-  background: rgba(255,255,255,0.02);
+  background: rgba(255, 255, 255, 0.02);
 }
-.table-list th, .table-list td {
+.table-list th,
+.table-list td {
   padding: 12px;
   text-align: left;
-  border-bottom: 1px solid rgba(255,255,255,0.02);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.02);
 }
 .status-badge {
   padding: 6px 8px;
@@ -335,10 +351,22 @@ export default {
   color: white;
   font-weight: 600;
 }
-.s-agendada { background: #14bfa4; color: #082725; }
-.s-pendente { background: #f59e0b; color: #3b2300; }
-.s-concluida { background: #60a5fa; color: #05233a; }
-.s-cancelada { background: #ef4444; color: #3f0c0c; }
+.s-agendada {
+  background: #14bfa4;
+  color: #082725;
+}
+.s-pendente {
+  background: #f59e0b;
+  color: #3b2300;
+}
+.s-concluida {
+  background: #60a5fa;
+  color: #05233a;
+}
+.s-cancelada {
+  background: #ef4444;
+  color: #3f0c0c;
+}
 .mini {
   background: transparent;
   border: 1px solid #334155;
@@ -349,12 +377,20 @@ export default {
   margin-right: 6px;
 }
 .mini.danger {
-  border-color: rgba(220,38,38,0.6);
+  border-color: rgba(220, 38, 38, 0.6);
   color: #fecaca;
 }
 @media (max-width: 900px) {
-  .search-and-filters { flex-direction: column; width: 100%; }
-  .right-controls { width: 100%; justify-content: center; }
-  .top-area { width: 94vw; }
+  .search-and-filters {
+    flex-direction: column;
+    width: 100%;
+  }
+  .right-controls {
+    width: 100%;
+    justify-content: center;
+  }
+  .top-area {
+    width: 94vw;
+  }
 }
 </style>
