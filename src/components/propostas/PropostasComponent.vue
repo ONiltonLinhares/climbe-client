@@ -5,12 +5,7 @@
       <span class="search-icon">
         <i class="bi bi-search"></i>
       </span>
-      <input
-        type="text"
-        class="search-input"
-        placeholder="buscar por Código ou Cliente"
-        v-model="search"
-      />
+      <input type="text" class="search-input" placeholder="buscar por Código ou Título" v-model="search" />
     </div>
     <div>
       <select v-model="selectedStatus" class="status-select">
@@ -18,6 +13,7 @@
         <option value="aprovada">Aprovada</option>
         <option value="enviada">Enviada</option>
         <option value="recusada">Recusada</option>
+        <option value="rascunho">Rascunho</option>
       </select>
     </div>
   </div>
@@ -31,18 +27,19 @@
       <thead>
         <tr>
           <th>Código</th>
-          <th>Cliente</th>
+          <th>Cliente / Título</th>
           <th>Criação</th>
           <th>Status</th>
         </tr>
       </thead>
       <tbody>
-        <tr v-for="proposta in filteredPropostas" :key="proposta.id || proposta.codigo">
-          <td class="codigo-mono">{{ proposta.codigo || proposta.id }}</td>
+        <tr v-for="proposta in filteredPropostas" :key="proposta.id_proposta">
 
-          <td>{{ proposta.cliente || proposta.cliente_nome }}</td>
+          <td class="codigo-mono">P-{{ proposta.id_proposta }}</td>
 
-          <td>{{ formatDate(proposta.data || proposta.created_at) }}</td>
+          <td>{{ proposta.titulo }}</td>
+
+          <td>{{ formatDate(proposta.createdAt) }}</td>
 
           <td>
             <span :class="['status-badge', statusClass(proposta.status)]">
@@ -91,18 +88,21 @@ export default {
         const query = this.search.trim().toLowerCase()
         lista = lista.filter(
           (p) =>
-            (p.codigo && p.codigo.toString().toLowerCase().includes(query)) ||
-            (p.cliente && p.cliente.toLowerCase().includes(query)),
+            // Converte ID para string para poder buscar "1", "2"...
+            (p.id_proposta && String(p.id_proposta).includes(query)) ||
+            (p.titulo && p.titulo.toLowerCase().includes(query))
         )
       }
+
       if (this.selectedStatus) {
-        lista = lista.filter((p) => p.status === this.selectedStatus)
+        lista = lista.filter(
+          (p) => p.status && p.status.toLowerCase() === this.selectedStatus.toLowerCase()
+        )
       }
       return lista
     },
   },
   methods: {
-    // Traz a ação da store para usar no mounted
     ...mapActions(usePropostasStore, ['fetchPropostas']),
 
     statusClass(status) {
@@ -114,15 +114,15 @@ export default {
           return 'status-enviada'
         case 'recusada':
           return 'status-recusada'
+        case 'rascunho':
+          return 'status-rascunho'
         default:
           return ''
       }
     },
 
-    // Função auxiliar para formatar datas do backend
     formatDate(dateString) {
       if (!dateString) return '-'
-      // Se o backend mandar "2025-01-01", isso converte para "01/01/2025"
       try {
         const date = new Date(dateString)
         return date.toLocaleDateString('pt-BR')
@@ -280,6 +280,11 @@ export default {
   color: #000;
 }
 
+.status-rascunho {
+  background: #6c757d;
+  color: #fff;
+}
+
 .btn-add-proposta {
   position: absolute;
   right: 24px;
@@ -304,6 +309,7 @@ export default {
 }
 
 @media (max-width: 900px) {
+
   .propostas-filters,
   .table-area {
     max-width: 99vw;

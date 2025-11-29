@@ -4,6 +4,7 @@ import propostaService from '@/services/propostaService'
 export const usePropostasStore = defineStore('propostas', {
   state: () => ({
     propostas: [],
+    loading: false, // <--- ADICIONADO (Faltava aqui)
     error: null,
   }),
 
@@ -21,7 +22,7 @@ export const usePropostasStore = defineStore('propostas', {
         this.propostas = response.data || response
       } catch (e) {
         console.error('Erro ao buscar propostas: ', e)
-        this.error = 'não foi possivel buscar as propostas'
+        this.error = 'Não foi possível buscar as propostas'
       } finally {
         this.loading = false
       }
