@@ -20,7 +20,7 @@ const reuniaoService = {
   async remover(id) {
     // quando a API estiver disponível, retorne await api.delete(`/reunioes/${id}`)
     return null
-  }
+  },
 }
 
 export default reuniaoService
