@@ -45,6 +45,12 @@ const router = createRouter({
       component: () => import('@/views/CadastroEmpresaView.vue'),
       meta: { requiresAuth: true },
     },
+    {
+      path: '/kanban',
+      name: 'kanban',
+      component: () => import('@/views/KanbanView.vue'),
+      meta: { requiresAuth: true },
+    }
   ],
   linkActiveClass: 'active',
 })
