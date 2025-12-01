@@ -1,9 +1,7 @@
 <template>
   <div class="container gradient-bg">
     <NavBar />
-    <div class="header-row w-100 d-flex align-items-center justify-content-between">
-      <h2 class="page-title">Atividades</h2>
-    </div>
+    <h2 class="text-white col-12">Atividades</h2>
     <div class="board-wrapp w-100">
       <BoardComponent :search="q" />
     </div>
@@ -18,10 +16,8 @@ export default {
   name: 'KanbanView',
   components: { NavBar, BoardComponent },
   data() {
-    return {
-      q: ''
-    }
-  },
+    return { q: '' }
+  }
 }
 </script>
 
@@ -33,32 +29,12 @@ export default {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
-  padding: 18px;
-  box-sizing: border-box;
-}
-
-.header-row {
-  width: 100%;
-  max-width: 1200px;
-}
-
-.page-title {
-  margin: 0;
-  color: #ffffff;
-  font-weight: 700;
-}
-
-.search-box {
-  width: 280px;
+  gap: 20px;
+  overflow-x: hidden;
 }
 
 .board-wrapp {
   width: 100%;
   max-width: 1200px;
-}
-@media (max-width: 900px) {
-  .search-box { width: 160px; }
-  .board-wrapp { padding: 0 8px; }
 }
 </style>

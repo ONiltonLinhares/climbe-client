@@ -187,6 +187,7 @@ export default {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 14px;
+
 }
 
 .filtros-right {
@@ -194,10 +195,8 @@ export default {
   align-items: center;
   justify-content: flex-end;
   margin: auto;
+  gap: 20px;
 
-
-
-  gap: 10px;
 }
 
 .form-control,
