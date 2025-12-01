@@ -1,22 +1,9 @@
 <template>
   <div class="container gradient-bg">
     <NavBar />
-
-    <!-- Cabeçalho igual ao padrão das suas Views -->
     <div class="header-row w-100 d-flex align-items-center justify-content-between">
       <h2 class="page-title">Atividades</h2>
-
-      <!-- busca compacta — opcional, integrada ao BoardComponent via emissão se desejar futuramente -->
-      <div class="search-box">
-        <input
-          v-model="q"
-          class="form-control"
-          placeholder="Buscar atividade..."
-          @input="onSearch"
-        />
-      </div>
     </div>
-
     <div class="board-wrapp w-100">
       <BoardComponent :search="q" />
     </div>
@@ -35,13 +22,6 @@ export default {
       q: ''
     }
   },
-  methods: {
-    onSearch() {
-      // atualmente BoardComponent lê a prop `search` — se preferir, você pode converter para
-      // emitir evento em vez de prop. Ajuste conforme necessidade.
-      // Mantive simples: passamos `q` como prop.
-    }
-  }
 }
 </script>
 

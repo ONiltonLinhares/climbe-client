@@ -19,7 +19,7 @@
         tarefa.id || tarefa.id_tarefa || ''
       }}</small>
       <div>
-        <span class="status-badge" :class="statusClass">{{ statusLabel }}</span>
+
         <small class="ms-2">{{ formattedDate }}</small>
       </div>
     </div>
@@ -60,17 +60,13 @@ export default {
 </script>
 
 <style scoped>
-.task-card { background: #1e293b; border: 1px solid #334155; padding: 10px; border-radius: 8px; color: white; }
+.task-card { background: #334158; border: 1px solid #334155; padding: 10px; border-radius: 8px; color: white; }
 .task-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
 .title { font-weight:700; }
 .icons { display:flex; gap:6px; }
 .icon-btn { background:transparent; border:none; color: #cbd5e1; cursor:pointer; }
-.icon-btn:hover { color:#fff }
+.icon-btn:hover { color:#3677b4 }
 .icon-btn.del { color:#ff7b7b }
 .desc { margin-top:8px; color: #e6eef8; font-size:14px; }
 .meta { margin-top:10px; color: rgba(230,240,246,0.8); display:flex; gap:8px; font-size:12px; justify-content:space-between; align-items:center; }
-.status-badge { display:inline-block; min-width:80px; text-align:center; font-size:0.9rem; border-radius:8px; padding:6px 8px; color:#000; }
-.status-rascunho { background: #ffee009a; }
-.status-suspenso { background: #ffb74d9a; }
-.status-encerrado { background: #ff4741a8; }
 </style>
