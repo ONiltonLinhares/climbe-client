@@ -5,12 +5,7 @@
       <span class="search-icon">
         <i class="bi bi-search"></i>
       </span>
-      <input
-        type="text"
-        class="search-input"
-        placeholder="buscar por Código ou Cliente"
-        v-model="search"
-      />
+      <input type="text" class="search-input" placeholder="buscar por Código ou Título" v-model="search" />
     </div>
     <div>
       <select v-model="selectedStatus" class="status-select">
@@ -18,32 +13,53 @@
         <option value="aprovada">Aprovada</option>
         <option value="enviada">Enviada</option>
         <option value="recusada">Recusada</option>
+        <option value="rascunho">Rascunho</option>
       </select>
     </div>
   </div>
+
   <div class="table-area position-relative">
-    <table class="propostas-table w-100">
+    <div v-if="loading" class="text-center py-5 text-white">
+      <span>Carregando propostas...</span>
+    </div>
+
+    <table v-else class="propostas-table w-100">
       <thead>
         <tr>
           <th>Código</th>
-          <th>Cliente</th>
+          <th>Cliente / Título</th>
           <th>Criação</th>
           <th>Status</th>
         </tr>
       </thead>
       <tbody>
-        <tr v-for="proposta in filteredPropostas" :key="proposta.codigo">
-          <td class="codigo-mono">{{ proposta.codigo }}</td>
-          <td>{{ proposta.cliente }}</td>
-          <td>{{ proposta.data }}</td>
+        <tr v-for="proposta in filteredPropostas" :key="proposta.id_proposta">
+
+          <td class="codigo-mono">P-{{ proposta.id_proposta }}</td>
+
+          <td>{{ proposta.titulo }}</td>
+
+          <td>{{ formatDate(proposta.createdAt) }}</td>
+
           <td>
             <span :class="['status-badge', statusClass(proposta.status)]">
-              {{ proposta.status.charAt(0).toUpperCase() + proposta.status.slice(1) }}
+              {{
+                proposta.status
+                  ? proposta.status.charAt(0).toUpperCase() + proposta.status.slice(1)
+                  : '-'
+              }}
             </span>
+          </td>
+        </tr>
+
+        <tr v-if="filteredPropostas.length === 0">
+          <td colspan="4" class="text-center py-4" style="color: #a6b6c6">
+            Nenhuma proposta encontrada.
           </td>
         </tr>
       </tbody>
     </table>
+
     <button class="btn-add-proposta" title="Nova Proposta">
       <i class="bi bi-plus"></i>
     </button>
@@ -51,49 +67,74 @@
 </template>
 
 <script>
+import { mapState, mapActions } from 'pinia'
+import { usePropostasStore } from '@/stores/propostaStore'
+
 export default {
   name: 'PropostasComponent',
   data() {
     return {
       search: '',
       selectedStatus: '',
-      propostas: [
-        { codigo: 'P-001', cliente: 'Empresa a', data: '01/01/2025', status: 'aprovada' },
-        { codigo: 'P-002', cliente: 'Empresa a', data: '01/01/2025', status: 'aprovada' },
-        { codigo: 'P-003', cliente: 'Empresa a', data: '01/01/2025', status: 'enviada' },
-        { codigo: 'P-004', cliente: 'Empresa a', data: '01/01/2025', status: 'enviada' },
-        { codigo: 'P-005', cliente: 'Empresa a', data: '01/01/2025', status: 'recusada' },
-      ],
     }
   },
   computed: {
+    ...mapState(usePropostasStore, ['propostas', 'loading']),
+
     filteredPropostas() {
-      let propostas = this.propostas
+      let lista = this.propostas || []
+
       if (this.search) {
         const query = this.search.trim().toLowerCase()
-        propostas = propostas.filter(
-          (p) => p.codigo.toLowerCase().includes(query) || p.cliente.toLowerCase().includes(query),
+        lista = lista.filter(
+          (p) =>
+            // Converte ID para string para poder buscar "1", "2"...
+            (p.id_proposta && String(p.id_proposta).includes(query)) ||
+            (p.titulo && p.titulo.toLowerCase().includes(query))
         )
       }
+
       if (this.selectedStatus) {
-        propostas = propostas.filter((p) => p.status === this.selectedStatus)
+        lista = lista.filter(
+          (p) => p.status && p.status.toLowerCase() === this.selectedStatus.toLowerCase()
+        )
       }
-      return propostas
+      return lista
     },
   },
   methods: {
+    ...mapActions(usePropostasStore, ['fetchPropostas']),
+
     statusClass(status) {
-      switch (status) {
+      if (!status) return ''
+      switch (status.toLowerCase()) {
         case 'aprovada':
           return 'status-aprovada'
         case 'enviada':
           return 'status-enviada'
         case 'recusada':
           return 'status-recusada'
+        case 'rascunho':
+          return 'status-rascunho'
         default:
           return ''
       }
     },
+
+    formatDate(dateString) {
+      if (!dateString) return '-'
+      try {
+        const date = new Date(dateString)
+        return date.toLocaleDateString('pt-BR')
+      } catch (e) {
+        console.log(e)
+        return dateString
+      }
+    },
+  },
+
+  mounted() {
+    this.fetchPropostas()
   },
 }
 </script>
@@ -239,6 +280,11 @@ export default {
   color: #000;
 }
 
+.status-rascunho {
+  background: #6c757d;
+  color: #fff;
+}
+
 .btn-add-proposta {
   position: absolute;
   right: 24px;
@@ -263,6 +309,7 @@ export default {
 }
 
 @media (max-width: 900px) {
+
   .propostas-filters,
   .table-area {
     max-width: 99vw;
