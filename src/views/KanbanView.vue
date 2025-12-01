@@ -1,7 +1,7 @@
 <template>
   <div class="container gradient-bg">
     <NavBar />
-    <h2 class="text-white col-12">Atividades</h2>
+    <h2 class="text-white col-12">Tarefas</h2>
     <div class="board-wrapp w-100">
       <BoardComponent :search="q" />
     </div>
