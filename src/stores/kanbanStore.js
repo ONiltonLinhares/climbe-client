@@ -11,11 +11,7 @@ export const useKanbanStore = defineStore('kanban', {
 
   getters: {
     porStatus: (state) => (status) =>
-    state.tarefas.filter(t =>
-    (t.tipo || 'atividade') === 'atividade' &&
-    t.status === status
-  )
-
+      state.tarefas.filter((t) => (t.tipo || 'atividade') === 'atividade' && t.status === status),
   },
 
   actions: {
@@ -27,7 +23,7 @@ export const useKanbanStore = defineStore('kanban', {
 
         // keep only tipo === 'atividade' if present, otherwise accept everything
         const onlyAtividades = Array.isArray(data)
-          ? data.filter(t => (t.tipo ? String(t.tipo).toLowerCase() === 'atividade' : true))
+          ? data.filter((t) => (t.tipo ? String(t.tipo).toLowerCase() === 'atividade' : true))
           : []
 
         this.tarefas = onlyAtividades
@@ -62,8 +58,12 @@ export const useKanbanStore = defineStore('kanban', {
         const updated = await kanbanService.update(id, payload)
         console.log('[kanbanStore.atualizar] response ->', updated)
 
-        if (updated && typeof updated === 'object' && (updated.id || updated.id_tarefa || updated.id_contrato)) {
-          const idx = this.tarefas.findIndex(t => t.id === id || t.id_tarefa === id)
+        if (
+          updated &&
+          typeof updated === 'object' &&
+          (updated.id || updated.id_tarefa || updated.id_contrato)
+        ) {
+          const idx = this.tarefas.findIndex((t) => t.id === id || t.id_tarefa === id)
           if (idx !== -1) this.tarefas[idx] = { ...this.tarefas[idx], ...updated }
           return updated
         } else {
@@ -81,7 +81,9 @@ export const useKanbanStore = defineStore('kanban', {
       try {
         const resp = await kanbanService.remove(id)
         console.log('[kanbanStore.excluir] response ->', resp)
-        this.tarefas = this.tarefas.filter(t => t.id !== id && t.id_tarefa !== id && t.id_contrato !== id)
+        this.tarefas = this.tarefas.filter(
+          (t) => t.id !== id && t.id_tarefa !== id && t.id_contrato !== id,
+        )
       } catch (err) {
         console.error('kanbanStore.excluir', err)
         throw err
@@ -90,7 +92,7 @@ export const useKanbanStore = defineStore('kanban', {
 
     async mudarStatus(id, toStatus) {
       try {
-        const tarefa = this.tarefas.find(t => t.id === id || t.id_tarefa === id)
+        const tarefa = this.tarefas.find((t) => t.id === id || t.id_tarefa === id)
         if (!tarefa) throw new Error('Tarefa não encontrada localmente.')
 
         const payload = { ...tarefa, status: toStatus }
@@ -98,7 +100,7 @@ export const useKanbanStore = defineStore('kanban', {
         console.log('[kanbanStore.mudarStatus] response ->', updated)
 
         if (updated && typeof updated === 'object' && (updated.id || updated.id_tarefa)) {
-          const idx = this.tarefas.findIndex(t => t.id === id || t.id_tarefa === id)
+          const idx = this.tarefas.findIndex((t) => t.id === id || t.id_tarefa === id)
           if (idx !== -1) this.tarefas[idx] = { ...this.tarefas[idx], ...updated }
           return updated
         } else {
@@ -109,6 +111,6 @@ export const useKanbanStore = defineStore('kanban', {
         console.error('kanbanStore.mudarStatus', err)
         throw err
       }
-    }
-  }
+    },
+  },
 })

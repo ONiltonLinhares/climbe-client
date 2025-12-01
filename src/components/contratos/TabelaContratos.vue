@@ -361,7 +361,7 @@ tbody tr:hover {
   border-radius: 8px;
   padding: 8px;
   z-index: 9999;
-  box-shadow: 0 6px 18px rgba(2,6,23,0.45);
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.45);
   color: white;
 }
 .popover-text {

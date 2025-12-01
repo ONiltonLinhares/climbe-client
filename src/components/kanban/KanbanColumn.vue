@@ -18,11 +18,7 @@
       class="list"
     >
       <template #item="{ element }">
-        <KanbanCard
-          :tarefa="element"
-          @editar="emitEdit"
-          @deletar="emitDelete"
-        />
+        <KanbanCard :tarefa="element" @editar="emitEdit" @deletar="emitDelete" />
       </template>
     </draggable>
 
@@ -31,11 +27,11 @@
 </template>
 
 <script>
-import KanbanCard from "./KanbanCard.vue"
-import Draggable from "vuedraggable"
+import KanbanCard from './KanbanCard.vue'
+import Draggable from 'vuedraggable'
 
 export default {
-  name: "KanbanColumn",
+  name: 'KanbanColumn',
   components: { KanbanCard, Draggable },
 
   props: {
@@ -66,22 +62,22 @@ export default {
   methods: {
     normalize(arr) {
       if (!Array.isArray(arr)) return []
-      return arr.map(el => ({
+      return arr.map((el) => ({
         ...el,
         id_tarefa: el.id_tarefa ?? el.id,
       }))
     },
 
     emitEdit(t) {
-      this.$emit("edit", t)
+      this.$emit('edit', t)
     },
 
     emitDelete(t) {
-      this.$emit("delete", t)
+      this.$emit('delete', t)
     },
 
     openCreateHere() {
-      this.$emit("create-here", this.statusKey)
+      this.$emit('create-here', this.statusKey)
     },
 
     onChange(evt) {
@@ -91,7 +87,7 @@ export default {
       const id = moved.id_tarefa
 
       // avisa o componente pai que o status mudou
-      this.$emit("moved", {
+      this.$emit('moved', {
         id,
         toStatus: this.statusKey,
       })

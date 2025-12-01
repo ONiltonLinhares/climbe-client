@@ -24,7 +24,7 @@ const router = createRouter({
     {
       path: '/reuniao',
       name: 'reuniao',
-      component: () => import('@/views/ReuniaoView.vue'),
+      component: () => import('@/views/reuniaoView.vue'),
       meta: { requiresAuth: true },
     },
     {
@@ -50,7 +50,7 @@ const router = createRouter({
       name: 'kanban',
       component: () => import('@/views/KanbanView.vue'),
       meta: { requiresAuth: true },
-    }
+    },
   ],
   linkActiveClass: 'active',
 })

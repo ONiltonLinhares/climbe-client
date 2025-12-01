@@ -7,7 +7,7 @@ import ModalCriarTarefa from './ModalCriarTarefa.vue'
 export default {
   name: 'ModalEditarTarefa',
   components: { ModalCriarTarefa },
-  props: { tarefa: { type: Object, required: true } }
+  props: { tarefa: { type: Object, required: true } },
 }
 </script>
 

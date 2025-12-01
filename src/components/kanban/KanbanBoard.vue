@@ -3,12 +3,7 @@
     <!-- Filtros + Busca -->
     <div class="filtros-row">
       <div class="filtros-right">
-        <input
-          v-model="q"
-          @input="onSearchInput"
-          class="form-control"
-          placeholder="Buscar..."
-        />
+        <input v-model="q" @input="onSearchInput" class="form-control" placeholder="Buscar..." />
 
         <select v-model="filter" @change="onFilterChange" class="form-select">
           <option value="todos">Todos</option>
@@ -71,13 +66,13 @@ export default {
       columns: [
         { key: 'a_fazer', title: 'A Fazer' },
         { key: 'em_andamento', title: 'Em Andamento' },
-        { key: 'concluida', title: 'Concluídas' }
+        { key: 'concluida', title: 'Concluídas' },
       ],
 
       modalOpen: false,
       modalMode: 'create',
       modalStatus: 'a_fazer',
-      editingTask: null
+      editingTask: null,
     }
   },
 
@@ -98,10 +93,11 @@ export default {
 
       if (!search) return list
 
-      return list.filter(t =>
-        (t.titulo || '').toLowerCase().includes(search) ||
-        (t.descricao || '').toLowerCase().includes(search) ||
-        String(t.id || t.id_tarefa).includes(search)
+      return list.filter(
+        (t) =>
+          (t.titulo || '').toLowerCase().includes(search) ||
+          (t.descricao || '').toLowerCase().includes(search) ||
+          String(t.id || t.id_tarefa).includes(search),
       )
     },
 
@@ -158,14 +154,12 @@ export default {
     // --- ATUALIZAÇÃO DE STATUS AO MOVER ---
     async onColumnMoved({ id, toStatus }) {
       try {
-        console.log("Movendo:", id, "->", toStatus)
+        console.log('Movendo:', id, '->', toStatus)
 
-        const tarefa = this.store.tarefas.find(t =>
-          t.id == id || t.id_tarefa == id
-        )
+        const tarefa = this.store.tarefas.find((t) => t.id == id || t.id_tarefa == id)
 
         if (!tarefa) {
-          console.warn("Tarefa não encontrada no store ao mover")
+          console.warn('Tarefa não encontrada no store ao mover')
           return
         }
 
@@ -174,10 +168,10 @@ export default {
         await this.store.mudarStatus(id, toStatus)
         await this.store.carregar()
       } catch (err) {
-        console.error("Erro ao mover tarefa:", err)
+        console.error('Erro ao mover tarefa:', err)
       }
-    }
-  }
+    },
+  },
 }
 </script>
 
@@ -187,7 +181,6 @@ export default {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 14px;
-
 }
 
 .filtros-right {
@@ -196,7 +189,6 @@ export default {
   justify-content: flex-end;
   margin: auto;
   gap: 20px;
-
 }
 
 .form-control,
@@ -222,6 +214,5 @@ export default {
   gap: 18px;
   padding-top: 10px;
   overflow-x: auto;
-
 }
 </style>

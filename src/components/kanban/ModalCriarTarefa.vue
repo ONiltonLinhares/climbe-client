@@ -1,7 +1,7 @@
 <template>
   <div class="modal-overlay" @click.self="close">
     <div class="modal-card">
-      <h3>{{ isEdit ? "Editar Atividade" : "Nova Atividade" }}</h3>
+      <h3>{{ isEdit ? 'Editar Atividade' : 'Nova Atividade' }}</h3>
 
       <label>Título</label>
       <input v-model="form.titulo" class="modal-input" />
@@ -24,7 +24,7 @@
 
         <button class="btn-save" @click="save" :disabled="saving">
           <span v-if="saving" class="spinner-border spinner-border-sm"></span>
-          <span v-else>{{ isEdit ? "Salvar" : "Criar" }}</span>
+          <span v-else>{{ isEdit ? 'Salvar' : 'Criar' }}</span>
         </button>
       </div>
     </div>
@@ -33,48 +33,52 @@
 
 <script>
 export default {
-  name: "ModalCriarTarefa",
+  name: 'ModalCriarTarefa',
   props: {
     tarefa: Object,
-    statusPadrao: String
+    statusPadrao: String,
   },
   data() {
     return {
       saving: false,
       form: {
         id: null,
-        titulo: "",
-        descricao: "",
+        titulo: '',
+        descricao: '',
         responsavel_id: null,
         status: this.statusPadrao,
-        tipo: "atividade"
-      }
+        tipo: 'atividade',
+      },
     }
   },
   computed: {
-    isEdit() { return !!this.form.id }
+    isEdit() {
+      return !!this.form.id
+    },
   },
   watch: {
     tarefa: {
       immediate: true,
       handler(t) {
         if (t) this.form = { ...t }
-      }
-    }
+      },
+    },
   },
   methods: {
-    close() { this.$emit("close") },
+    close() {
+      this.$emit('close')
+    },
     async save() {
-      if (!this.form.titulo.trim()) return alert("Título obrigatório")
+      if (!this.form.titulo.trim()) return alert('Título obrigatório')
 
       this.saving = true
       try {
-        await this.$emit("save", { ...this.form }, this.form.id)
+        await this.$emit('save', { ...this.form }, this.form.id)
       } finally {
         this.saving = false
       }
-    }
-  }
+    },
+  },
 }
 </script>
 
@@ -82,7 +86,7 @@ export default {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.45);
+  background: rgba(0, 0, 0, 0.45);
   display: flex;
   justify-content: center;
   align-items: center;

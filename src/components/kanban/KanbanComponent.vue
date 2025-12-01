@@ -1,9 +1,7 @@
 <template>
   <div class="kanban-wrapper">
     <div class="main-container">
-
       <div class="kanban-columns">
-
         <KanbanColumn
           title="Agendada"
           status="agendada"
@@ -30,14 +28,13 @@
           @edit-task="abrirEdicao"
           @delete-task="removerTarefa"
         />
-
       </div>
 
       <button class="btn-add" @click="modalAberto = true">
         <i class="bi bi-plus"></i>
       </button>
 
-      <ModalCriarTarefa v-if="modalAberto" @close="modalAberto=false" @save="criarTarefa" />
+      <ModalCriarTarefa v-if="modalAberto" @close="modalAberto = false" @save="criarTarefa" />
     </div>
   </div>
 </template>
@@ -64,13 +61,13 @@ export default {
     },
 
     tasksAgendada() {
-      return this.store.tarefas.filter(t => t.status === 'agendada')
+      return this.store.tarefas.filter((t) => t.status === 'agendada')
     },
     tasksEmAndamento() {
-      return this.store.tarefas.filter(t => t.status === 'em_andamento')
+      return this.store.tarefas.filter((t) => t.status === 'em_andamento')
     },
     tasksFinalizada() {
-      return this.store.tarefas.filter(t => t.status === 'finalizada')
+      return this.store.tarefas.filter((t) => t.status === 'finalizada')
     },
   },
 
@@ -88,23 +85,23 @@ export default {
       await this.store.atualizarTarefa(id, { status })
     },
     abrirEdicao(task) {
-    this.tarefaParaEditar = { ...task }
-    this.modalAberto = true
-  },
+      this.tarefaParaEditar = { ...task }
+      this.modalAberto = true
+    },
 
-  async removerTarefa(id) {
-    await this.store.removerTarefa(id)
-  },
+    async removerTarefa(id) {
+      await this.store.removerTarefa(id)
+    },
 
-  async salvarTarefaEditada(data) {
-    if (this.tarefaParaEditar) {
-      await this.store.atualizarTarefa(this.tarefaParaEditar.id, data)
-      this.tarefaParaEditar = null
-    } else {
-      await this.store.criarTarefa(data)
-    }
-    this.modalAberto = false
-  },
+    async salvarTarefaEditada(data) {
+      if (this.tarefaParaEditar) {
+        await this.store.atualizarTarefa(this.tarefaParaEditar.id, data)
+        this.tarefaParaEditar = null
+      } else {
+        await this.store.criarTarefa(data)
+      }
+      this.modalAberto = false
+    },
   },
 }
 </script>
@@ -148,6 +145,6 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 14px rgba(29,233,182,0.22);
+  box-shadow: 0 2px 14px rgba(29, 233, 182, 0.22);
 }
 </style>

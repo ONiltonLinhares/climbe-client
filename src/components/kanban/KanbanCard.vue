@@ -15,11 +15,8 @@
     <div class="desc" v-if="tarefa.descricao">{{ tarefa.descricao }}</div>
 
     <div class="meta d-flex justify-content-between align-items-center">
-      <small>#{{
-        tarefa.id || tarefa.id_tarefa || ''
-      }}</small>
+      <small>#{{ tarefa.id || tarefa.id_tarefa || '' }}</small>
       <div>
-
         <small class="ms-2">{{ formattedDate }}</small>
       </div>
     </div>
@@ -46,7 +43,12 @@ export default {
       return ''
     },
     formattedDate() {
-      const d = this.tarefa.criado_em || this.tarefa.criadoEm || this.tarefa.created_at || this.tarefa.createdAt || null
+      const d =
+        this.tarefa.criado_em ||
+        this.tarefa.criadoEm ||
+        this.tarefa.created_at ||
+        this.tarefa.createdAt ||
+        null
       if (!d) return ''
       try {
         const dt = new Date(d)
@@ -54,19 +56,56 @@ export default {
       } catch (e) {
         return d
       }
-    }
-  }
+    },
+  },
 }
 </script>
 
 <style scoped>
-.task-card { background: #334158; border: 1px solid #334155; padding: 10px; border-radius: 8px; color: white; }
-.task-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
-.title { font-weight:700; }
-.icons { display:flex; gap:6px; }
-.icon-btn { background:transparent; border:none; color: #cbd5e1; cursor:pointer; }
-.icon-btn:hover { color:#3677b4 }
-.icon-btn.del { color:#ff7b7b }
-.desc { margin-top:8px; color: #e6eef8; font-size:14px; }
-.meta { margin-top:10px; color: rgba(230,240,246,0.8); display:flex; gap:8px; font-size:12px; justify-content:space-between; align-items:center; }
+.task-card {
+  background: #334158;
+  border: 1px solid #334155;
+  padding: 10px;
+  border-radius: 8px;
+  color: white;
+}
+.task-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.title {
+  font-weight: 700;
+}
+.icons {
+  display: flex;
+  gap: 6px;
+}
+.icon-btn {
+  background: transparent;
+  border: none;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+.icon-btn:hover {
+  color: #3677b4;
+}
+.icon-btn.del {
+  color: #ff7b7b;
+}
+.desc {
+  margin-top: 8px;
+  color: #e6eef8;
+  font-size: 14px;
+}
+.meta {
+  margin-top: 10px;
+  color: rgba(230, 240, 246, 0.8);
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  justify-content: space-between;
+  align-items: center;
+}
 </style>

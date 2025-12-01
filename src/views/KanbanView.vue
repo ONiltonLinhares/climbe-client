@@ -17,7 +17,7 @@ export default {
   components: { NavBar, BoardComponent },
   data() {
     return { q: '' }
-  }
+  },
 }
 </script>
 

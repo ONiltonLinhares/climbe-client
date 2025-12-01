@@ -10,7 +10,7 @@ function normalize(item) {
     tipo: String(item.tipo ?? 'online'),
     status: String(item.status ?? 'agendada'),
     descricao: item.descricao ?? item.desc ?? '',
-    cliente: item.cliente ?? item.cliente_nome ?? '—'
+    cliente: item.cliente ?? item.cliente_nome ?? '—',
   }
 }
 
@@ -24,7 +24,7 @@ export const useReuniaoStore = defineStore('reuniaoStore', {
         tipo: 'online',
         status: 'agendada',
         descricao: 'Apresentação dos KPIs do trimestre',
-        cliente: 'Cliente Alfa'
+        cliente: 'Cliente Alfa',
       }),
       normalize({
         id: 2,
@@ -33,11 +33,11 @@ export const useReuniaoStore = defineStore('reuniaoStore', {
         tipo: 'presencial',
         status: 'concluida',
         descricao: 'Revisão do contrato com cliente X',
-        cliente: 'Cliente Beta'
-      })
+        cliente: 'Cliente Beta',
+      }),
     ],
     carregando: false,
-    erro: null
+    erro: null,
   }),
 
   actions: {
@@ -81,7 +81,7 @@ export const useReuniaoStore = defineStore('reuniaoStore', {
       // fallback local
       const novo = normalize({
         id: Date.now(),
-        ...payload
+        ...payload,
       })
 
       this.reunioes.push(novo)
@@ -94,7 +94,7 @@ export const useReuniaoStore = defineStore('reuniaoStore', {
       try {
         const updated = await reuniaoService.atualizar(id, payload)
         if (updated && updated.id) {
-          const idx = this.reunioes.findIndex(r => r.id === id)
+          const idx = this.reunioes.findIndex((r) => r.id === id)
           if (idx !== -1) {
             this.reunioes.splice(idx, 1, normalize(updated))
           }
@@ -105,12 +105,12 @@ export const useReuniaoStore = defineStore('reuniaoStore', {
       }
 
       // fallback local
-      const idx = this.reunioes.findIndex(r => r.id === id)
+      const idx = this.reunioes.findIndex((r) => r.id === id)
       if (idx !== -1) {
         this.reunioes[idx] = {
           ...this.reunioes[idx],
           ...payload,
-          descricao: payload.descricao ?? payload.desc ?? this.reunioes[idx].descricao
+          descricao: payload.descricao ?? payload.desc ?? this.reunioes[idx].descricao,
         }
         return this.reunioes[idx]
       }
@@ -128,8 +128,8 @@ export const useReuniaoStore = defineStore('reuniaoStore', {
       }
 
       // sempre remove local
-      this.reunioes = this.reunioes.filter(r => r.id !== id)
+      this.reunioes = this.reunioes.filter((r) => r.id !== id)
       return true
-    }
-  }
+    },
+  },
 })
