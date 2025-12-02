@@ -1,3 +1,4 @@
+<!-- src/views/ContratosView.vue -->
 <template>
   <div class="container gradient-bg">
     <NavBar />
@@ -31,7 +32,6 @@ export default {
   },
 
   async mounted() {
-    // carregar dados via store (Pinia)
     await this.contratoStore.listarEmpresas()
     await this.contratoStore.listarPropostas()
     await this.contratoStore.listarContratos()
@@ -45,21 +45,17 @@ export default {
 
   methods: {
     async handleAddContrato(payload) {
+      // payload pode ser objeto salvo (com id_contrato) ou apenas payload local
       console.log('[ContratosView] add-contrato recebido:', payload)
-
-      // Se payload já tem id_contrato (retorno do backend), recarregar lista para manter consistência
       if (payload && payload.id_contrato) {
+        // recarregar lista para garantir consistência
         await this.contratoStore.listarContratos()
         return
       }
-
-      // Senão, tentar criar via store
       try {
         const created = await this.contratoStore.criarContrato(payload)
         if (!created) {
-          console.warn(
-            '[ContratosView] Não foi possível persistir no backend; atualizando lista localmente',
-          )
+          console.warn('[ContratosView] Não foi possível persistir no backend; atualizando lista localmente')
           await this.contratoStore.listarContratos()
         }
       } catch (e) {
@@ -80,17 +76,6 @@ export default {
 </script>
 
 <style scoped>
-.container {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-height: 100vh;
-  gap: 20px;
-  min-width: 100vw;
-  overflow-x: hidden;
-}
-.gradient-bg {
-  background: transparent;
-}
+.container { margin:0; display:flex; flex-direction:column; align-items:center; min-height:100vh; gap:20px; min-width:100vw; overflow-x:hidden; }
+.gradient-bg { background:transparent; }
 </style>

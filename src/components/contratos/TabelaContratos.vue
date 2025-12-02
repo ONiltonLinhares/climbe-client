@@ -193,10 +193,49 @@ export default {
       return s.charAt(0).toUpperCase() + s.slice(1)
     },
 
-    baixar(item) {
-      console.log('[TabelaContratos] Baixar placeholder clicado:', item)
-      // placeholder sem ação real
+        async baixar(item) {
+      try {
+        if (!item || !item.documento_id) {
+          console.warn('[TabelaContratos] item sem documento_id para download:', item)
+          return
+        }
+        console.log('[TabelaContratos] Iniciando download documento_id:', item.documento_id)
+
+        // primeiro tentar obter metadados (para usar o nome)
+        let filename = `documento-${item.documento_id}`
+        const docMeta = await this.$root.$options?.services
+          ? null
+          : null // placeholder - não usamos essa forma; chamamos direto o service abaixo
+
+        // chama service para receber blob
+        const res = await (await import('@/services/contratosService')).contratosService.downloadDocumentoBlob(item.documento_id)
+        if (!res || !res.blob) {
+          console.warn('[TabelaContratos] download retornou vazio:', res)
+          return
+        }
+
+        // preferir nome vindo nos headers; se não houver, tentar buscar metadados
+        if (res.filename) filename = res.filename
+        else {
+          const meta = await (await import('@/services/contratosService')).contratosService.getDocumento(item.documento_id)
+          if (meta && meta.nome) filename = meta.nome
+        }
+
+        const url = URL.createObjectURL(res.blob)
+        const a = document.createElement('a')
+        a.href = url
+        a.download = filename
+        document.body.appendChild(a)
+        a.click()
+        a.remove()
+        // liberar
+        setTimeout(() => URL.revokeObjectURL(url), 5000)
+        console.log('[TabelaContratos] download iniciado:', filename)
+      } catch (e) {
+        console.error('[TabelaContratos] erro ao baixar documento:', e)
+      }
     },
+
 
     editar(item) {
       this.modalValue = item
