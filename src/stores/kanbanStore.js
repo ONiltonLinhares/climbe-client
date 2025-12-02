@@ -93,22 +93,36 @@ export const useKanbanStore = defineStore('kanban', {
     async mudarStatus(id, toStatus) {
       try {
         const tarefa = this.tarefas.find((t) => t.id === id || t.id_tarefa === id)
+
         if (!tarefa) throw new Error('Tarefa não encontrada localmente.')
 
-        const payload = { ...tarefa, status: toStatus }
-        const updated = await kanbanService.update(id, payload)
+        const idCorreto = tarefa.id ?? tarefa.id_tarefa
+
+        const payload = {
+          titulo: tarefa.titulo,
+          descricao: tarefa.descricao,
+          tipo: tarefa.tipo,
+          responsavel_id: tarefa.responsavel_id,
+          status: toStatus,
+        }
+
+        console.log('[kanbanStore.mudarStatus] payload ->', payload)
+
+        const updated = await kanbanService.update(idCorreto, payload)
+
         console.log('[kanbanStore.mudarStatus] response ->', updated)
 
-        if (updated && typeof updated === 'object' && (updated.id || updated.id_tarefa)) {
-          const idx = this.tarefas.findIndex((t) => t.id === id || t.id_tarefa === id)
-          if (idx !== -1) this.tarefas[idx] = { ...this.tarefas[idx], ...updated }
-          return updated
-        } else {
-          await this.carregar()
-          return null
+        const idx = this.tarefas.findIndex((t) => t.id === idCorreto || t.id_tarefa === idCorreto)
+        if (idx !== -1) {
+          this.tarefas[idx] = {
+            ...this.tarefas[idx],
+            ...updated,
+          }
         }
+
+        return updated
       } catch (err) {
-        console.error('kanbanStore.mudarStatus', err)
+        console.error('kanbanStore.mudarStatus Error:', err)
         throw err
       }
     },

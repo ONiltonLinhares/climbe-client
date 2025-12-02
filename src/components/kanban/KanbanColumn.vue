@@ -18,24 +18,20 @@
       class="list"
     >
       <template #item="{ element }">
-        <KanbanCard
-          :tarefa="element"
-          @editar="emitEdit"
-          @deletar="emitDelete"
-        />
+        <KanbanCard :tarefa="element" @editar="emitEdit" @deletar="emitDelete" />
       </template>
     </draggable>
-
     <div v-if="localList.length === 0" class="vazio">Nenhuma tarefa</div>
+    <button class="bottom-add-button" @click="openCreateHere">+</button>
   </div>
 </template>
 
 <script>
-import KanbanCard from "./KanbanCard.vue"
-import Draggable from "vuedraggable"
+import KanbanCard from './KanbanCard.vue'
+import Draggable from 'vuedraggable'
 
 export default {
-  name: "KanbanColumn",
+  name: 'KanbanColumn',
   components: { KanbanCard, Draggable },
 
   props: {
@@ -66,35 +62,42 @@ export default {
   methods: {
     normalize(arr) {
       if (!Array.isArray(arr)) return []
-      return arr.map(el => ({
+      return arr.map((el) => ({
         ...el,
         id_tarefa: el.id_tarefa ?? el.id,
       }))
     },
 
     emitEdit(t) {
-      this.$emit("edit", t)
+      this.$emit('edit', t)
     },
 
     emitDelete(t) {
-      this.$emit("delete", t)
+      this.$emit('delete', t)
     },
 
     openCreateHere() {
-      this.$emit("create-here", this.statusKey)
+      this.$emit('create-here', this.statusKey)
     },
 
     onChange(evt) {
-      if (!evt || !evt.moved) return
+  
+      if (evt.moved) {
+        const moved = evt.moved.element
+        this.$emit('moved', {
+          id: moved.id_tarefa,
+          toStatus: this.statusKey,
+        })
+        return
+      }
 
-      const moved = evt.moved.element
-      const id = moved.id_tarefa
-
-      // avisa o componente pai que o status mudou
-      this.$emit("moved", {
-        id,
-        toStatus: this.statusKey,
-      })
+      if (evt.added) {
+        const added = evt.added.element
+        this.$emit('moved', {
+          id: added.id_tarefa,
+          toStatus: this.statusKey,
+        })
+      }
     },
   },
 }
@@ -139,6 +142,16 @@ export default {
   color: #cbd5e1;
   padding: 6px 8px;
   border-radius: 6px;
+  cursor: pointer;
+}
+.bottom-add-button {
+  margin-top: 8px;
+  background: #334158;
+  border: 1px solid #334155;
+  color: #cbd5e1;
+  padding: 6px 8px;
+  border-radius: 6px;
+  width: 100%;
   cursor: pointer;
 }
 .badges {
