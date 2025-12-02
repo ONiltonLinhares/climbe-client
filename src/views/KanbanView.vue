@@ -36,5 +36,7 @@ export default {
 .board-wrapp {
   width: 100%;
   max-width: 1200px;
+  display: flex;
+  justify-content: center;
 }
 </style>

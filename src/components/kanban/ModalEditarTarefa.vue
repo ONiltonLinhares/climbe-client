@@ -1,30 +1,34 @@
 <template>
-  <div class="modal-bg" @click.self="$emit('close')">
+  <div class="modal-overlay" @click.self="close">
     <div class="modal-card">
 
-      <h3>Editar Tarefa</h3>
+      <h3>Editar Atividade</h3>
 
-      <div class="form">
+      <label>Título</label>
+      <input v-model="form.titulo" class="modal-input" />
 
-        <label>Título</label>
-        <input v-model="form.titulo" class="form-control" />
+      <label>Descrição</label>
+      <textarea v-model="form.descricao" class="modal-input" rows="3"></textarea>
 
-        <label>Descrição</label>
-        <textarea v-model="form.descricao" class="form-control"></textarea>
+      <label>Responsável (ID)</label>
+      <input type="number" v-model.number="form.responsavel_id" class="modal-input" />
 
-        <label>Status</label>
-        <select v-model="form.status" class="form-control">
-          <option value="a_fazer">A Fazer</option>
-          <option value="em_andamento">Em Andamento</option>
-          <option value="concluida">Concluída</option>
-        </select>
-
-      </div>
+      <label>Status</label>
+      <select v-model="form.status" class="modal-input">
+        <option value="a_fazer">A Fazer</option>
+        <option value="em_andamento">Em Andamento</option>
+        <option value="concluida">Concluída</option>
+      </select>
 
       <div class="actions">
-        <button class="btn-cancelar" @click="$emit('close')">Cancelar</button>
-        <button class="btn-salvar" @click="saveEdit">Salvar</button>
+        <button class="btn-cancel" @click="close">Cancelar</button>
+
+        <button class="btn-save" @click="saveEdit" :disabled="saving">
+          <span v-if="saving" class="spinner-border spinner-border-sm"></span>
+          <span v-else>Salvar</span>
+        </button>
       </div>
+
     </div>
   </div>
 </template>
@@ -39,75 +43,99 @@ export default {
 
   data() {
     return {
+      saving: false,
       form: {
+        id: null,
         titulo: "",
         descricao: "",
-        status: "a_fazer"
+        responsavel_id: null,
+        status: "a_fazer",
+        tipo: "atividade",
       }
     }
   },
 
   mounted() {
     this.form = {
+      id: this.tarefa.id ?? this.tarefa.id_tarefa,
       titulo: this.tarefa.titulo,
       descricao: this.tarefa.descricao,
-      status: this.tarefa.status
+      responsavel_id: this.tarefa.responsavel_id,
+      status: this.tarefa.status,
+      tipo: this.tarefa.tipo ?? "atividade",
     }
   },
 
   methods: {
-    saveEdit() {
-      const id = this.tarefa.id_tarefa ?? this.tarefa.id
+    close() {
+      this.$emit("close")
+    },
 
-      this.$emit("save", { ...this.form }, id)
+    async saveEdit() {
+      if (!this.form.titulo.trim())
+        return alert("Título obrigatório")
+
+      this.saving = true
+      try {
+        await this.$emit("save", { ...this.form }, this.form.id)
+      } finally {
+        this.saving = false
+      }
     }
   }
 }
 </script>
 
 <style scoped>
-.modal-bg {
+
+.modal-overlay {
   position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: rgba(0,0,0,0.45);
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 20px;
 }
+
 .modal-card {
-  background: white;
-  padding: 25px;
-  border-radius: 12px;
-  width: 400px;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-.form {
+  background: #0f1720;
+  padding: 18px;
+  border: 1px solid #475569;
+  border-radius: 10px;
+  width: 480px;
+  color: white;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
+
+.modal-input {
+  background: #334155;
+  border: 1px solid #475569;
+  padding: 8px;
+  border-radius: 8px;
+  color: white;
+}
+
 .actions {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
 }
-.btn-salvar {
+
+.btn-cancel {
+  background: #64748b;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: white;
+}
+
+.btn-save {
   background: #14bfa4;
   border: none;
-  padding: 8px 16px;
+  padding: 8px 12px;
+  border-radius: 8px;
   color: #11343e;
-  border-radius: 6px;
-  cursor: pointer;
-}
-.btn-cancelar {
-  background: #ccc;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 6px;
-  cursor: pointer;
 }
 </style>
