@@ -39,6 +39,25 @@
                 </router-link>
               </li>
               <li class="nav-item">
+                <router-link class="nav-link" :to="{ name: 'kanban' }">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="18"
+                    fill="currentColor"
+                    class="bi bi-kanban-fill"
+                    viewBox="0 0 16 16"
+                  >
+                    <path
+                      d="M2.5 2A1.5 1.5 0 0 0 1 3.5v9A1.5 1.5 0 0 0 2.5 14h2A1.5 1.5 0 0 0 6 12.5v-9A1.5 1.5 0 0 0 4.5 2zm6 0A1.5 1.5 0 0 0 7 3.5v5A1.5 1.5 0 0 0 8.5 10h2A1.5 1.5 0 0 0 12 8.5v-5A1.5 1.5 0 0 0 10.5 2zm-4 1a.5.5 0 0 1 .5.5v8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1-.5-.5v-8a.5.5 0 0 1 .5-.5zm6 0a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1-.5-.5v-4a.5.5 0 0 1 .5-.5z"
+                    />
+                  </svg>
+
+                  <span>Kanban</span>
+                </router-link>
+              </li>
+
+              <li class="nav-item">
                 <router-link class="nav-link" :to="{ name: 'contratos' }">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
