@@ -28,16 +28,20 @@ export const useAuthStore = defineStore('auth', {
 
     async loginComGoogle(tokenGoogle) {
       try {
-        const requestBody = {
-          tokenGoogle: tokenGoogle,
-        }
-        const responseData = await api.post('/auth/login', requestBody)
-        const token = responseData
+        const responseData = await api.post('/auth/login', {
+          googleToken: tokenGoogle,
+        })
+
+        const token = responseData.token || responseData
+
         this.token = token
         localStorage.setItem('token', token)
+        if (this.decodeUserFromToken) {
+          this.decodeUserFromToken(token)
+        }
         router.push(this.returnUrl || '/main')
       } catch (error) {
-        console.log(error)
+        console.error('Erro no login Google:', error)
         throw error
       }
     },
