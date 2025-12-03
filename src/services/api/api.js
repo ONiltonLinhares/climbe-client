@@ -7,11 +7,18 @@ async function apiFetch(endpoint, options = {}) {
   const authStore = useAuthStore()
 
   const headers = {
-    'Content-Type': 'application/json',
     Accept: 'application/json',
     ...options.headers,
   }
-
+  let finalBody = options.body
+  if (!(options.body instanceof FormData)) {
+    headers['Content-Type'] = 'application/json'
+    if (options.body) {
+      finalBody = JSON.stringify(options.body)
+    }
+  } else {
+    delete headers['Content-Type']
+  }
   if (authStore.token) {
     headers['Authorization'] = `Bearer ${authStore.token}`
   }
@@ -19,6 +26,7 @@ async function apiFetch(endpoint, options = {}) {
   const config = {
     ...options,
     headers,
+    body: finalBody,
   }
 
   const response = await fetch(`${API_BASE_URL}${endpoint}`, config)
@@ -34,22 +42,27 @@ async function apiFetch(endpoint, options = {}) {
     throw new Error(errorData.message || `Erro de servidor: ${response.status}`)
   }
 
+  if (options.responseType === 'blob') {
+    return response
+  }
+
   if (response.status === 204) {
     return null
   }
 
   return response.json()
 }
-
 export const api = {
   get(endpoint, options) {
     return apiFetch(endpoint, { ...options, method: 'GET' })
   },
   post(endpoint, data, options) {
-    return apiFetch(endpoint, { ...options, method: 'POST', body: JSON.stringify(data) })
+    // Passa o objeto data diretamente para options.body
+    return apiFetch(endpoint, { ...options, method: 'POST', body: data })
   },
   put(endpoint, data, options) {
-    return apiFetch(endpoint, { ...options, method: 'PUT', body: JSON.stringify(data) })
+    // Passa o objeto data diretamente para options.body
+    return apiFetch(endpoint, { ...options, method: 'PUT', body: data })
   },
   delete(endpoint, options) {
     return apiFetch(endpoint, { ...options, method: 'DELETE' })
