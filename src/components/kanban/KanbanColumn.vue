@@ -81,7 +81,6 @@ export default {
     },
 
     onChange(evt) {
-  
       if (evt.moved) {
         const moved = evt.moved.element
         this.$emit('moved', {
