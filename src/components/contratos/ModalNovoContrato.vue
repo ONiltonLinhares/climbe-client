@@ -55,13 +55,12 @@
       <label>Arquivo do contrato (PDF / DOCX)</label>
       <input
         type="file"
-        name="arquivo"
+        nam
         ref="fileInput"
         accept=".pdf,.doc,.docx"
         class="modal-input"
         @change="onFileChange"
       />
-      <!-- mostra nome do documento atual quando em edição -->
       <small v-if="documentoInfo && documentoInfo.nome" class="msg-info">
         Documento atual: {{ documentoInfo.nome }} (tipo: {{ documentoInfo.tipo }})
       </small>
@@ -86,7 +85,7 @@ export default {
   name: 'ModalNovoContrato',
   props: {
     value: { type: Object, default: () => ({}) },
-    mode: { type: String, default: 'create' }, // 'create' | 'edit'
+    mode: { type: String, default: 'create' },
   },
   data() {
     const store = useContratoStore()
@@ -97,7 +96,7 @@ export default {
       propostasFiltradas: [],
       file: null,
       fileWarning: false,
-      documentoInfo: null, // metadados do documento vinculado (se houver)
+      documentoInfo: null,
       erro: {
         empresa_id: false,
         proposta_id: false,
@@ -107,7 +106,7 @@ export default {
         proposta_id: this.value.proposta_id ?? null,
         empresa_id: this.value.empresa_id ?? null,
         valor_final: this.value.valor_final ?? null,
-        data_assinatura: this.value.data_assinatura ?? null, // ISO string expected by API
+        data_assinatura: this.value.data_assinatura ?? null,
         status: this.value.status ?? 'rascunho',
         observacoes: this.value.observacoes ?? '',
       },
@@ -131,7 +130,6 @@ export default {
         if (!value) {
           this.form.data_assinatura = null
         } else {
-          // keep full ISO (time 00:00:00Z) — API expects datetime; using local midnight
           const iso = new Date(value).toISOString()
           this.form.data_assinatura = iso
         }
@@ -141,9 +139,7 @@ export default {
   mounted() {
     this.loadEmpresas()
     this.loadPropostas()
-    // preencher form a partir de value (em edição)
     this.hydrateFromValue()
-    // sempre exibir todas as propostas
     this.propostasFiltradas = this.propostasAll
   },
   watch: {
@@ -160,7 +156,6 @@ export default {
     },
 
     hydrateFromValue() {
-      // preenche o form quando value mudar (edição)
       if (!this.value) return
       this.form.proposta_id = this.value.proposta_id ?? this.value.proposta?.id_proposta ?? null
       this.form.empresa_id = this.value.empresa_id ?? this.value.empresa?.id_empresa ?? null
@@ -170,10 +165,8 @@ export default {
         (this.value.createdAt ? new Date(this.value.createdAt).toISOString() : null)
       this.form.status = this.value.status ?? 'rascunho'
       this.form.observacoes = this.value.observacoes ?? ''
-      // propostasFiltradas continua sendo todas as propostas
       this.propostasFiltradas = this.propostasAll
 
-      // se temos documento vinculado, buscar metadados para exibir nome/tipo
       if (this.value && this.value.documento_id) {
         this.loadDocumentoInfo(this.value.documento_id)
       } else {
@@ -225,20 +218,17 @@ export default {
       try {
         let documento_id = null
 
-        // se o usuário selecionou arquivo, faz upload primeiro
         if (this.file) {
           const tipoInferido = inferirTipoArquivo(this.file.name)
           const meta = {
             nome: this.file.name,
             tipo: tipoInferido,
             empresa_id: Number(this.form.empresa_id),
-            contrato_id: null, // ainda sem id do contrato
+            contrato_id: null,
           }
           const uploaded = await contratosService.uploadDocumento(this.file, meta)
           if (uploaded && uploaded.id_documento) {
             documento_id = uploaded.id_documento
-          } else {
-            console.warn('[ModalNovoContrato] upload falhou, criando contrato sem documento')
           }
         }
 
@@ -249,8 +239,6 @@ export default {
           this.$emit('save', saved)
           this.emitClose()
         } else {
-          // fallback: emitir payload para pai
-          console.warn('[ModalNovoContrato] criação falhou (API). Emitindo payload localmente.')
           this.$emit('save', payload)
           this.emitClose()
         }
@@ -268,7 +256,6 @@ export default {
       }
 
       try {
-        // se selecionou novo arquivo -> upload e atualizar contrato com novo documento_id
         if (this.file) {
           const tipoInferido = inferirTipoArquivo(this.file.name)
           const meta = {
@@ -281,7 +268,6 @@ export default {
           if (uploaded && uploaded.id_documento) {
             const novoDocId = uploaded.id_documento
 
-            // atualizar contrato com novo documento_id
             const payload = {
               valor_final: Number(this.form.valor_final ?? 0),
               data_assinatura: this.form.data_assinatura ?? null,
@@ -292,32 +278,20 @@ export default {
             console.log(`[ModalNovoContrato] atualizar id_contrato=${id} payload:`, payload)
             const updated = await this.store.atualizarContrato(id, payload)
             if (updated) {
-              // se existia documento antigo, deletar
               if (this.value.documento_id && this.value.documento_id !== novoDocId) {
-                const removed = await contratosService.removerDocumento(this.value.documento_id)
-                if (!removed) {
-                  console.warn(
-                    '[ModalNovoContrato] não foi possível remover documento antigo:',
-                    this.value.documento_id,
-                  )
-                }
+                await contratosService.removerDocumento(this.value.documento_id)
               }
               this.$emit('save', updated)
               this.emitClose()
               return
             } else {
-              console.warn('[ModalNovoContrato] atualização falhou (API). Emitindo payload localmente.')
               this.$emit('save', { id_contrato: id, documento_id: novoDocId, ...payload })
               this.emitClose()
               return
             }
-          } else {
-            console.warn('[ModalNovoContrato] upload do novo arquivo falhou; abortando substituição.')
-            // decide: continuar com atualização sem novo documento? aqui não fazemos alteração de documento
           }
         }
 
-        // sem troca de arquivo: apenas atualizar campos do contrato (preservar documento_id)
         const payload = {
           valor_final: Number(this.form.valor_final ?? 0),
           data_assinatura: this.form.data_assinatura ?? null,
@@ -330,7 +304,6 @@ export default {
           this.$emit('save', updated)
           this.emitClose()
         } else {
-          console.warn('[ModalNovoContrato] atualização falhou (API). Emitindo payload localmente.')
           this.$emit('save', { id_contrato: id, ...payload })
           this.emitClose()
         }
@@ -351,22 +324,21 @@ export default {
   },
 }
 
-/**
- * Inferir tipo conforme enum do backend:
- * 'planilha', 'relatorio', 'pdf', 'imagem', 'outro'
- * Simples heurística pelo sufixo do nome do arquivo.
- */
 function inferirTipoArquivo(filename = '') {
   const name = String(filename).toLowerCase()
   if (name.endsWith('.pdf')) return 'pdf'
   if (name.endsWith('.xls') || name.endsWith('.xlsx') || name.endsWith('.csv')) return 'planilha'
   if (name.endsWith('.doc') || name.endsWith('.docx')) return 'relatorio'
-  if (name.endsWith('.png') || name.endsWith('.jpg') || name.endsWith('.jpeg') || name.endsWith('.gif'))
+  if (
+    name.endsWith('.png') ||
+    name.endsWith('.jpg') ||
+    name.endsWith('.jpeg') ||
+    name.endsWith('.gif')
+  )
     return 'imagem'
   return 'outro'
 }
 </script>
-
 
 <style scoped>
 .modal-overlay {

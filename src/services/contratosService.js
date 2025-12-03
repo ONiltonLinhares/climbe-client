@@ -1,4 +1,3 @@
-// /services/contratosService.js
 import { api } from '@/services/api/api'
 
 export const contratosService = {
@@ -73,37 +72,19 @@ export const contratosService = {
     }
   },
 
-  // -------------------------
-  // DOCUMENTOS (upload / download / CRUD)
-  // -------------------------
-
-  /**
-   * Upload de arquivo físico.
-   * @param {File} file - objeto File do input
-   * @param {Object} meta - { nome, tipo, empresa_id, contrato_id?, tarefa_id? }
-   * @returns {Object|null} documento salvo (inclui id_documento)
-   */
   async uploadDocumento(file, meta = {}) {
     console.log('[contratosService] POST /documentos/upload meta:', meta)
     try {
       const formData = new FormData()
-
-      // campo correto esperado pelo backend
       formData.append('arquivo', file)
+      if (meta.nome) formData.append('nome', String(meta.nome))
+      if (meta.tipo) formData.append('tipo', String(meta.tipo))
+      if (meta.empresa_id) formData.append('empresaId', String(meta.empresa_id))
+      if (meta.contrato_id) formData.append('contratoId', String(meta.contrato_id))
+      if (meta.tarefa_id) formData.append('tarefaId', String(meta.tarefa_id))
 
-      if (meta.nome) formData.append('nome', meta.nome)
-      if (meta.tipo) formData.append('tipo', meta.tipo)
-
-      // Nomes CERTOS para Sequelize / backend
-      if (meta.empresa_id) formData.append('empresa_id', String(meta.empresa_id))
-      if (meta.contrato_id) formData.append('contrato_id', String(meta.contrato_id))
-      if (meta.tarefa_id) formData.append('tarefa_id', String(meta.tarefa_id))
-
-      // NUNCA DEFINA Content-Type AQUI!
-      // o api.js já detecta FormData automaticamente
-
+      const config = { headers: { 'Content-Type': 'multipart/form-data' } }
       const data = await api.post('/documentos/upload', formData)
-
       console.log('[contratosService] uploadDocumento response:', data)
       return data
     } catch (e) {
@@ -111,38 +92,38 @@ export const contratosService = {
       return null
     }
   },
-  /**
-   * Baixa o blob do documento pelo id_documento.
-   * Retorna { blob, filename, contentType } ou null em erro.
-   */
+
   async downloadDocumentoBlob(id_documento) {
     if (!id_documento) return null
     console.log('[contratosService] GET /documentos/download/' + id_documento)
     try {
-      // esperar que api.get aceite terceiro parâmetro com responseType
       const response = await api.get(`/documentos/download/${id_documento}`, {
         responseType: 'blob',
       })
-      // se a camada api retornar só o blob, response deverá ser Blob; mas em muitos wrappers é response object.
-      // tentamos detectar common shapes:
+
       let blob = null
       let filename = `documento-${id_documento}`
       let contentType = ''
 
-      // Caso api.get retorne um axios-like response:
-      if (response && response.data && response.headers) {
-        blob = response.data
-        contentType = response.headers['content-type'] || ''
-        const cd = response.headers['content-disposition']
+      if (response && typeof response.blob === 'function') {
+        blob = await response.blob()
+      }
+
+      if (response && response.headers) {
+        contentType = response.headers.get('content-type') || ''
+        const cd = response.headers.get('content-disposition')
         if (cd) {
-          const m = /filename\*?=(?:UTF-8'')?["']?([^;"']+)["']?/.exec(cd)
-          if (m && m[1]) filename = decodeURIComponent(m[1])
+          let match = cd.match(/filename\*=([^;]+)/i)
+          if (match && match[1]) {
+            let filenameEncoded = match[1].trim()
+            filename = decodeURIComponent(filenameEncoded.replace(/^UTF-8''/i, ''))
+          } else {
+            match = cd.match(/filename\*?=(?:UTF-8'')?["']?([^;"']+)["']?/i)
+            if (match && match[1]) {
+              filename = match[1]
+            }
+          }
         }
-      } else if (response instanceof Blob) {
-        blob = response
-      } else {
-        // fallback: if response is raw blob-like
-        blob = response
       }
 
       if (!blob) {
@@ -157,9 +138,6 @@ export const contratosService = {
     }
   },
 
-  /**
-   * Busca metadados do documento (GET /documentos/{id})
-   */
   async getDocumento(id_documento) {
     if (!id_documento) return null
     console.log('[contratosService] GET /documentos/' + id_documento)
@@ -173,9 +151,6 @@ export const contratosService = {
     }
   },
 
-  /**
-   * Atualiza metadados do documento (PUT /documentos/{id})
-   */
   async atualizarDocumento(id_documento, payload) {
     if (!id_documento) return null
     console.log('[contratosService] PUT /documentos/' + id_documento, payload)
@@ -189,9 +164,6 @@ export const contratosService = {
     }
   },
 
-  /**
-   * Remove documento (DELETE /documentos/{id})
-   */
   async removerDocumento(id_documento) {
     if (!id_documento) return false
     console.log('[contratosService] DELETE /documentos/' + id_documento)
