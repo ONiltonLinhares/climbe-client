@@ -5,7 +5,12 @@
       <span class="search-icon">
         <i class="bi bi-search"></i>
       </span>
-      <input type="text" class="search-input" placeholder="buscar por Código ou Título" v-model="search" />
+      <input
+        type="text"
+        class="search-input"
+        placeholder="buscar por Código ou Título"
+        v-model="search"
+      />
     </div>
     <div>
       <select v-model="selectedStatus" class="status-select">
@@ -34,7 +39,6 @@
       </thead>
       <tbody>
         <tr v-for="proposta in filteredPropostas" :key="proposta.id_proposta">
-
           <td class="codigo-mono">P-{{ proposta.id_proposta }}</td>
 
           <td>{{ proposta.titulo }}</td>
@@ -90,13 +94,13 @@ export default {
           (p) =>
             // Converte ID para string para poder buscar "1", "2"...
             (p.id_proposta && String(p.id_proposta).includes(query)) ||
-            (p.titulo && p.titulo.toLowerCase().includes(query))
+            (p.titulo && p.titulo.toLowerCase().includes(query)),
         )
       }
 
       if (this.selectedStatus) {
         lista = lista.filter(
-          (p) => p.status && p.status.toLowerCase() === this.selectedStatus.toLowerCase()
+          (p) => p.status && p.status.toLowerCase() === this.selectedStatus.toLowerCase(),
         )
       }
       return lista
@@ -309,7 +313,6 @@ export default {
 }
 
 @media (max-width: 900px) {
-
   .propostas-filters,
   .table-area {
     max-width: 99vw;

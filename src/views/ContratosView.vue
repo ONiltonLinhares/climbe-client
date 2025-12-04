@@ -31,7 +31,6 @@ export default {
   },
 
   async mounted() {
-    // carregar dados via store (Pinia)
     await this.contratoStore.listarEmpresas()
     await this.contratoStore.listarPropostas()
     await this.contratoStore.listarContratos()
@@ -46,14 +45,10 @@ export default {
   methods: {
     async handleAddContrato(payload) {
       console.log('[ContratosView] add-contrato recebido:', payload)
-
-      // Se payload já tem id_contrato (retorno do backend), recarregar lista para manter consistência
       if (payload && payload.id_contrato) {
         await this.contratoStore.listarContratos()
         return
       }
-
-      // Senão, tentar criar via store
       try {
         const created = await this.contratoStore.criarContrato(payload)
         if (!created) {

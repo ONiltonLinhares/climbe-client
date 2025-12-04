@@ -1,7 +1,6 @@
 <template>
   <div class="modal-overlay" @click.self="close">
     <div class="modal-card">
-
       <h3>Editar Atividade</h3>
 
       <label>Título</label>
@@ -28,17 +27,16 @@
           <span v-else>Salvar</span>
         </button>
       </div>
-
     </div>
   </div>
 </template>
 
 <script>
 export default {
-  name: "ModalEditarTarefa",
+  name: 'ModalEditarTarefa',
 
   props: {
-    tarefa: { type: Object, required: true }
+    tarefa: { type: Object, required: true },
   },
 
   data() {
@@ -46,12 +44,12 @@ export default {
       saving: false,
       form: {
         id: null,
-        titulo: "",
-        descricao: "",
+        titulo: '',
+        descricao: '',
         responsavel_id: null,
-        status: "a_fazer",
-        tipo: "atividade",
-      }
+        status: 'a_fazer',
+        tipo: 'atividade',
+      },
     }
   },
 
@@ -62,32 +60,30 @@ export default {
       descricao: this.tarefa.descricao,
       responsavel_id: this.tarefa.responsavel_id,
       status: this.tarefa.status,
-      tipo: this.tarefa.tipo ?? "atividade",
+      tipo: this.tarefa.tipo ?? 'atividade',
     }
   },
 
   methods: {
     close() {
-      this.$emit("close")
+      this.$emit('close')
     },
 
     async saveEdit() {
-      if (!this.form.titulo.trim())
-        return alert("Título obrigatório")
+      if (!this.form.titulo.trim()) return alert('Título obrigatório')
 
       this.saving = true
       try {
-        await this.$emit("save", { ...this.form }, this.form.id)
+        await this.$emit('save', { ...this.form }, this.form.id)
       } finally {
         this.saving = false
       }
-    }
-  }
+    },
+  },
 }
 </script>
 
 <style scoped>
-
 .modal-overlay {
   position: fixed;
   inset: 0;

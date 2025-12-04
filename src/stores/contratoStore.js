@@ -1,4 +1,3 @@
-// /stores/contratoStore.js
 import { defineStore } from 'pinia'
 import { contratosService } from '@/services/contratosService'
 

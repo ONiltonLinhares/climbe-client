@@ -97,7 +97,7 @@ export default {
       filtroDeStatus: '',
       modalAberto: false,
       modalValue: null,
-      modalMode: 'create', // 'create' | 'edit'
+      modalMode: 'create',
       openPopoverId: null,
     }
   },
@@ -106,7 +106,6 @@ export default {
     filteredItems() {
       let lista = (this.items || []).slice()
 
-      // filtrar por status se necessário
       if (this.filtroDeStatus && this.filtroDeStatus !== 'todos') {
         const filtro = String(this.filtroDeStatus).toLowerCase()
         lista = lista.filter((item) => String(item.status || '').toLowerCase() === filtro)
@@ -130,7 +129,6 @@ export default {
         })
       }
 
-      // ordenação crescente por id_contrato
       lista.sort((a, b) => (a.id_contrato ?? 0) - (b.id_contrato ?? 0))
       return lista
     },
@@ -193,9 +191,46 @@ export default {
       return s.charAt(0).toUpperCase() + s.slice(1)
     },
 
-    baixar(item) {
-      console.log('[TabelaContratos] Baixar placeholder clicado:', item)
-      // placeholder sem ação real
+    async baixar(item) {
+      try {
+        if (!item || !item.documento_id) {
+          console.warn('[TabelaContratos] item sem documento_id para download:', item)
+          return
+        }
+        console.log('[TabelaContratos] Iniciando download documento_id:', item.documento_id)
+
+        let filename = `documento-${item.documento_id}`
+
+        const docMeta = (await this.$root.$options?.services) ? null : null
+
+        const res = await (
+          await import('@/services/contratosService')
+        ).contratosService.downloadDocumentoBlob(item.documento_id)
+        if (!res || !res.blob) {
+          console.warn('[TabelaContratos] download retornou vazio:', res)
+          return
+        }
+
+        if (res.filename) filename = res.filename
+        else {
+          const meta = await (
+            await import('@/services/contratosService')
+          ).contratosService.getDocumento(item.documento_id)
+          if (meta && meta.nome) filename = meta.nome
+        }
+
+        const url = URL.createObjectURL(res.blob)
+        const a = document.createElement('a')
+        a.href = url
+        a.download = filename
+        document.body.appendChild(a)
+        a.click()
+        a.remove()
+        setTimeout(() => URL.revokeObjectURL(url), 5000)
+        console.log('[TabelaContratos] download iniciado:', filename)
+      } catch (e) {
+        console.error('[TabelaContratos] erro ao baixar documento:', e)
+      }
     },
 
     editar(item) {
@@ -226,7 +261,6 @@ export default {
 
     onSaveFromModal(payloadOrSaved) {
       console.log('[TabelaContratos] evento save vindo do modal:', payloadOrSaved)
-      // repassar para a view pai para que a store seja atualizada centralmente
       this.$emit('add-contrato', payloadOrSaved)
       this.fecharModal()
     },
@@ -288,13 +322,11 @@ td {
   text-align: left;
 }
 
-/* hover acende a linha inteira */
 tbody tr:hover {
   background: #caced3;
   color: black;
 }
 
-/* arredondar bordas nas extremidades da tabela */
 .id-col {
   border-bottom-left-radius: 10px;
   border-top-left-radius: 10px;
@@ -304,7 +336,6 @@ tbody tr:hover {
   border-top-right-radius: 10px;
 }
 
-/* badges */
 .status-badge {
   display: inline-block;
   min-width: 100px;
@@ -330,7 +361,6 @@ tbody tr:hover {
   background: #ff4741a8;
 }
 
-/* ações */
 .btn-acao {
   background: transparent;
   border: none;
@@ -348,7 +378,6 @@ tbody tr:hover {
   color: #dc2626;
 }
 
-/* popover */
 .popover-container {
   display: inline-block;
   position: relative;
@@ -387,7 +416,6 @@ tbody tr:hover {
   border-radius: 6px;
 }
 
-/* add button */
 .btn-add-contrato {
   position: fixed;
   right: 24px;
