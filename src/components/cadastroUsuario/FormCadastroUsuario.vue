@@ -349,7 +349,12 @@ form {
 
 .display {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  justify-content: center; 
+  max-width: 800px; 
+  margin: 0 auto;
+  padding: 0 2rem;
 }
 
 .form-control::placeholder {

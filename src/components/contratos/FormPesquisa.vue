@@ -1,5 +1,10 @@
 <template>
+<<<<<<< HEAD
+  <form class="my-2 my-lg-0">
+    <label for="pesquisa" class="sr-only mt-2"></label>
+=======
   <form class="">
+>>>>>>> 2b55c685b0ad485d593bc559ecfa8218476f5f21
     <div class="input-group">
       <i class="bi bi-search"></i>
       <input
