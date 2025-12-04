@@ -1,10 +1,12 @@
 import { defineStore } from 'pinia'
 import { api } from '@/services/api/api'
 import router from '@/router'
+import { jwtDecode } from 'jwt-decode'
 
 export const useAuthStore = defineStore('auth', {
   state: () => ({
     token: localStorage.getItem('token') || null,
+    user: null,
     returnUrl: null,
   }),
 
@@ -13,12 +15,30 @@ export const useAuthStore = defineStore('auth', {
   },
 
   actions: {
+    decodeUser() {
+      if (this.token) {
+        try {
+          const decoded = jwtDecode(this.token)
+          this.user = decoded
+          console.log('Usuário decodificado:', this.user)
+        } catch (error) {
+          console.error('Erro ao decodificar token:', error)
+          this.logout()
+        }
+      }
+    },
+
     async login(credentials) {
       try {
         const responseData = await api.post('/auth/login', credentials)
-        const token = responseData
+
+        const token = responseData.token || responseData
+
         this.token = token
         localStorage.setItem('token', token)
+
+        this.decodeUser()
+
         router.push(this.returnUrl || '/main')
       } catch (error) {
         console.error('Falha no login:', error)
@@ -36,9 +56,9 @@ export const useAuthStore = defineStore('auth', {
 
         this.token = token
         localStorage.setItem('token', token)
-        if (this.decodeUserFromToken) {
-          this.decodeUserFromToken(token)
-        }
+
+        this.decodeUser()
+
         router.push(this.returnUrl || '/main')
       } catch (error) {
         console.error('Erro no login Google:', error)
@@ -57,6 +77,7 @@ export const useAuthStore = defineStore('auth', {
 
     logout() {
       this.token = null
+      this.user = null
       localStorage.removeItem('token')
       router.push('/')
     },
@@ -64,6 +85,9 @@ export const useAuthStore = defineStore('auth', {
     checkAuth() {
       if (!this.token && localStorage.getItem('token')) {
         this.token = localStorage.getItem('token')
+      }
+      if (this.token && !this.user) {
+        this.decodeUser()
       }
     },
   },
