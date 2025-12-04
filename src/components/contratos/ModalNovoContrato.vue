@@ -352,6 +352,7 @@ function inferirTipoArquivo(filename = '') {
 }
 .modal-card {
   background: #1e293b;
+  margin-top: 10vh;
   padding: 24px;
   width: 560px;
   max-width: 94vw;
