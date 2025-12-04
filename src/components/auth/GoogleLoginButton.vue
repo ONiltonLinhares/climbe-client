@@ -18,8 +18,8 @@ export default {
     handleLoginSuccess(response) {
       const authStore = useAuthStore()
 
-      const tokenGoogle = response.credential
-      authStore.loginComGoogle(tokenGoogle)
+      const googleToken = response.credential
+      authStore.loginComGoogle(googleToken)
     },
   },
 }
